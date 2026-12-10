@@ -1,0 +1,6534 @@
+{
+  "wikiSha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+  "version": "4.4.0",
+  "pages": {
+    "Downloads": {
+      "anchors": [
+        {
+          "id": "current-downloads",
+          "text": "Current downloads",
+          "depth": 2,
+          "line": 5
+        },
+        {
+          "id": "previous-versions",
+          "text": "Previous versions",
+          "depth": 2,
+          "line": 17
+        }
+      ],
+      "codeBlocks": [],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "66bb19d13714ba96",
+          "text": "Files are hosted at Bintray."
+        },
+        {
+          "line": 3,
+          "hash": "9f6ebd3011a56468",
+          "text": "Note: It's recommended to use a build tool such as Maven or "
+        },
+        {
+          "line": 7,
+          "hash": "50009ce1da4d15e1",
+          "text": "File"
+        },
+        {
+          "line": 7,
+          "hash": "526e0087cc3f254d",
+          "text": "Description"
+        },
+        {
+          "line": 9,
+          "hash": "db42755779fb8571",
+          "text": "awaitility-4.4.0.zip"
+        },
+        {
+          "line": 9,
+          "hash": "24a59309abf7be0a",
+          "text": "Awaitility Java DSL 4.4.0 (including javadocs and source)"
+        },
+        {
+          "line": 10,
+          "hash": "536ba3752a63dba1",
+          "text": "awaitility-groovy-4.4.0.zip"
+        },
+        {
+          "line": 10,
+          "hash": "7bd025648069c005",
+          "text": "Awaitility Groovy DSL 4.4.0 (including javadocs and source, "
+        },
+        {
+          "line": 11,
+          "hash": "c3ca9ba4fd2eda59",
+          "text": "awaitility-scala-4.4.0.zip"
+        },
+        {
+          "line": 11,
+          "hash": "65a7c983b10a3f60",
+          "text": "Awaitility Scala DSL 4.4.0 (including javadocs and source, r"
+        },
+        {
+          "line": 12,
+          "hash": "15bbb93b6837a9e0",
+          "text": "awaitility-kotlin-4.4.0.zip"
+        },
+        {
+          "line": 12,
+          "hash": "8f77710673e64dd0",
+          "text": "Awaitility Kotlin DSL 4.4.0 (including javadocs and source, "
+        },
+        {
+          "line": 13,
+          "hash": "d31b3e8779384c90",
+          "text": "awaitility-jfokus-2012.pdf"
+        },
+        {
+          "line": 13,
+          "hash": "9fd3e7a70c58a04c",
+          "text": "Presentation from JFokus 2012"
+        },
+        {
+          "line": 15,
+          "hash": "70e2601e696d679f",
+          "text": "Note that you also need to download Hamcrest 2.1 and put it "
+        },
+        {
+          "line": 18,
+          "hash": "1c835b2e438d57a6",
+          "text": "Go to Bintray for older versions of Awaitility."
+        }
+      ],
+      "links": [
+        {
+          "line": 3,
+          "page": "Getting_started",
+          "anchor": null
+        }
+      ],
+      "versionHits": [
+        {
+          "line": 9,
+          "kind": "html"
+        },
+        {
+          "line": 9,
+          "kind": "text"
+        },
+        {
+          "line": 9,
+          "kind": "text"
+        },
+        {
+          "line": 10,
+          "kind": "html"
+        },
+        {
+          "line": 10,
+          "kind": "text"
+        },
+        {
+          "line": 10,
+          "kind": "text"
+        },
+        {
+          "line": 11,
+          "kind": "html"
+        },
+        {
+          "line": 11,
+          "kind": "text"
+        },
+        {
+          "line": 11,
+          "kind": "text"
+        },
+        {
+          "line": 12,
+          "kind": "html"
+        },
+        {
+          "line": 12,
+          "kind": "text"
+        },
+        {
+          "line": 12,
+          "kind": "text"
+        }
+      ]
+    },
+    "Getting_started": {
+      "anchors": [
+        {
+          "id": "installation",
+          "text": "Installation",
+          "depth": 1,
+          "line": 1
+        },
+        {
+          "id": "java-dsl",
+          "text": "Java DSL",
+          "depth": 2,
+          "line": 3
+        },
+        {
+          "id": "kotlin-dsl",
+          "text": "Kotlin DSL",
+          "depth": 2,
+          "line": 23
+        },
+        {
+          "id": "scala-dsl",
+          "text": "Scala DSL",
+          "depth": 2,
+          "line": 42
+        },
+        {
+          "id": "groovy-dsl",
+          "text": "Groovy DSL",
+          "depth": 2,
+          "line": 63
+        },
+        {
+          "id": "clojure",
+          "text": "Clojure",
+          "depth": 2,
+          "line": 86
+        },
+        {
+          "id": "non-maven--gradle-users",
+          "text": "Non-Maven / Gradle users",
+          "depth": 2,
+          "line": 89
+        },
+        {
+          "id": "documentation",
+          "text": "Documentation",
+          "depth": 1,
+          "line": 92
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 6,
+          "lang": "xml",
+          "hash": "fb9b7de951cc5aba"
+        },
+        {
+          "line": 16,
+          "lang": "groovy",
+          "hash": "a5e87475e3fc9e3b"
+        },
+        {
+          "line": 28,
+          "lang": "xml",
+          "hash": "5eef295910e04bd2"
+        },
+        {
+          "line": 38,
+          "lang": "groovy",
+          "hash": "ef915a9bc4061cbb"
+        },
+        {
+          "line": 44,
+          "lang": "xml",
+          "hash": "843b10de6bab4259"
+        },
+        {
+          "line": 54,
+          "lang": "scala",
+          "hash": "97c4c20b54ff9c6e"
+        },
+        {
+          "line": 59,
+          "lang": "groovy",
+          "hash": "b593514e518e5915"
+        },
+        {
+          "line": 65,
+          "lang": "xml",
+          "hash": "788cd6498f47db0b"
+        },
+        {
+          "line": 75,
+          "lang": "groovy",
+          "hash": "dbd613dec1ff1bbd"
+        },
+        {
+          "line": 82,
+          "lang": "groovy",
+          "hash": "03c2894cfc708ec7"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 4,
+          "hash": "41ca73efb302ebb5",
+          "text": "Maven:"
+        },
+        {
+          "line": 15,
+          "hash": "617742ac0166e36e",
+          "text": "Gradle:"
+        },
+        {
+          "line": 20,
+          "hash": "26f0b845a28ca785",
+          "text": "Note that Android developers may wish to replace testImpleme"
+        },
+        {
+          "line": 25,
+          "hash": "b7103ca8de3bcddf",
+          "text": "The Kotlin DSL adds some useful extension functions (it's no"
+        },
+        {
+          "line": 27,
+          "hash": "41ca73efb302ebb5",
+          "text": "Maven:"
+        },
+        {
+          "line": 37,
+          "hash": "617742ac0166e36e",
+          "text": "Gradle:"
+        },
+        {
+          "line": 43,
+          "hash": "41ca73efb302ebb5",
+          "text": "Maven:"
+        },
+        {
+          "line": 53,
+          "hash": "3245fe1b5caf53df",
+          "text": "SBT:"
+        },
+        {
+          "line": 58,
+          "hash": "617742ac0166e36e",
+          "text": "Gradle:"
+        },
+        {
+          "line": 64,
+          "hash": "41ca73efb302ebb5",
+          "text": "Maven:"
+        },
+        {
+          "line": 74,
+          "hash": "331de987958e1649",
+          "text": "Grapes:"
+        },
+        {
+          "line": 81,
+          "hash": "617742ac0166e36e",
+          "text": "Gradle:"
+        },
+        {
+          "line": 87,
+          "hash": "c4bec0f17804ad5c",
+          "text": "There's a community-maintained Clojure wrapper, awaitility-c"
+        },
+        {
+          "line": 90,
+          "hash": "e9a773e2af3a5842",
+          "text": "Download Awaitility and put it in your class-path. You may a"
+        },
+        {
+          "line": 93,
+          "hash": "727e5cd96e305e79",
+          "text": "When you've successfully downloaded and configured Awaitilit"
+        }
+      ],
+      "links": [
+        {
+          "line": 21,
+          "page": "Usage",
+          "anchor": "android"
+        },
+        {
+          "line": 25,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 90,
+          "page": "Downloads",
+          "anchor": null
+        },
+        {
+          "line": 93,
+          "page": "Usage",
+          "anchor": null
+        }
+      ],
+      "versionHits": [
+        {
+          "line": 6,
+          "kind": "code"
+        },
+        {
+          "line": 16,
+          "kind": "code"
+        },
+        {
+          "line": 28,
+          "kind": "code"
+        },
+        {
+          "line": 38,
+          "kind": "code"
+        },
+        {
+          "line": 44,
+          "kind": "code"
+        },
+        {
+          "line": 54,
+          "kind": "code"
+        },
+        {
+          "line": 59,
+          "kind": "code"
+        },
+        {
+          "line": 65,
+          "kind": "code"
+        },
+        {
+          "line": 75,
+          "kind": "code"
+        },
+        {
+          "line": 82,
+          "kind": "code"
+        },
+        {
+          "line": 90,
+          "kind": "html"
+        },
+        {
+          "line": 90,
+          "kind": "html"
+        },
+        {
+          "line": 90,
+          "kind": "html"
+        },
+        {
+          "line": 90,
+          "kind": "html"
+        }
+      ]
+    },
+    "Groovy": {
+      "anchors": [
+        {
+          "id": "prior-to-200-using-groovy-23-and-above",
+          "text": "Prior to 2.0.0 (using Groovy 2.3 and above)",
+          "depth": 2,
+          "line": 9
+        },
+        {
+          "id": "groovy-22-and-below",
+          "text": "Groovy 2.2 and below",
+          "depth": 2,
+          "line": 24
+        },
+        {
+          "id": "use-the-following-maven-dependency",
+          "text": "Use the following Maven dependency",
+          "depth": 2,
+          "line": 40
+        },
+        {
+          "id": "example",
+          "text": "Example",
+          "depth": 1,
+          "line": 50
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 3,
+          "lang": "groovy",
+          "hash": "abb3a444029abd6c"
+        },
+        {
+          "line": 12,
+          "lang": "groovy",
+          "hash": "54ee2e299bb2c0c7"
+        },
+        {
+          "line": 27,
+          "lang": "groovy",
+          "hash": "867ec31f6453fee4"
+        },
+        {
+          "line": 42,
+          "lang": "xml",
+          "hash": "0659dc625ad6ae7d"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "eca084d5c4f844fa",
+          "text": "Awaitility has a Groovy API that allows you to write"
+        },
+        {
+          "line": 7,
+          "hash": "bb350b69ca7da17a",
+          "text": "All you have to do is to depend on the awaitility-groovy-3.1"
+        },
+        {
+          "line": 10,
+          "hash": "4aa4392c0a29af39",
+          "text": "Implement the AwaitilityTrait that is provided in the awaiti"
+        },
+        {
+          "line": 25,
+          "hash": "4529a8bee1334cc0",
+          "text": "Extend or mixin the AwaitilitySupport class that is provided"
+        },
+        {
+          "line": 51,
+          "hash": "3da28e0506190766",
+          "text": "Groovy Trait Example"
+        },
+        {
+          "line": 52,
+          "hash": "ce31ff2101ff9b11",
+          "text": "Groovy Mixin Example"
+        }
+      ],
+      "links": [],
+      "versionHits": []
+    },
+    "Home": {
+      "anchors": [
+        {
+          "id": "menu",
+          "text": "Menu",
+          "depth": 1,
+          "line": 3
+        }
+      ],
+      "codeBlocks": [],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "5a1680d6fcb08915",
+          "text": "Awaitility"
+        },
+        {
+          "line": 4,
+          "hash": "d00eca1bae674280",
+          "text": "Getting Started"
+        },
+        {
+          "line": 5,
+          "hash": "d5fdc1af021e2d36",
+          "text": "Downloads"
+        },
+        {
+          "line": 6,
+          "hash": "deccdccda985fd77",
+          "text": "Usage Guide (Still using Awaitility 3 or below? Refer to thi"
+        },
+        {
+          "line": 7,
+          "hash": "21dce3f82b9db890",
+          "text": "Groovy Support"
+        },
+        {
+          "line": 8,
+          "hash": "dc7c4ebe5c6cd16d",
+          "text": "Scala Support"
+        },
+        {
+          "line": 9,
+          "hash": "c56a0f6e08b6c7c2",
+          "text": "Kotlin Support"
+        },
+        {
+          "line": 10,
+          "hash": "bd4702c187a9a655",
+          "text": "Release Notes"
+        },
+        {
+          "line": 11,
+          "hash": "6fd553132e7785dc",
+          "text": "Change Log"
+        },
+        {
+          "line": 12,
+          "hash": "d902033ce4314f5b",
+          "text": "Old News"
+        }
+      ],
+      "links": [
+        {
+          "line": 4,
+          "page": "Getting_started",
+          "anchor": null
+        },
+        {
+          "line": 5,
+          "page": "Downloads",
+          "anchor": null
+        },
+        {
+          "line": 6,
+          "page": "Usage",
+          "anchor": null
+        },
+        {
+          "line": 6,
+          "page": "Usage-(Legacy)",
+          "anchor": null
+        },
+        {
+          "line": 7,
+          "page": "Groovy",
+          "anchor": null
+        },
+        {
+          "line": 8,
+          "page": "Scala",
+          "anchor": null
+        },
+        {
+          "line": 9,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 10,
+          "page": "Release-Notes",
+          "anchor": null
+        },
+        {
+          "line": 12,
+          "page": "OldNews",
+          "anchor": null
+        }
+      ],
+      "versionHits": []
+    },
+    "How_to_release": {
+      "anchors": [],
+      "codeBlocks": [],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "0f56ae803cf8141f",
+          "text": "Update the change log indicating the date of the release"
+        },
+        {
+          "line": 2,
+          "hash": "be77d4bfd5a067a6",
+          "text": "Switch to Java 8"
+        },
+        {
+          "line": 3,
+          "hash": "6ba56abd62fa69f8",
+          "text": "Run ./mvn_release.sh and follow the instructions."
+        },
+        {
+          "line": 4,
+          "hash": "67c852ae8cf54fb1",
+          "text": "If build fails because of missing dependencies do:"
+        },
+        {
+          "line": 5,
+          "hash": "9f223677a7de956f",
+          "text": "mvn install -Prelease -DskipTests=true"
+        },
+        {
+          "line": 6,
+          "hash": "d1b84b0b211f58d3",
+          "text": "mvn release:prepare -Prelease -Dresume"
+        },
+        {
+          "line": 7,
+          "hash": "105cb880bd6d1593",
+          "text": "mvn release:perform -Prelease"
+        },
+        {
+          "line": 8,
+          "hash": "4bb92f0b4ce167f4",
+          "text": "Or just do: mvn install -Prelease -DskipTests=true && mvn re"
+        },
+        {
+          "line": 9,
+          "hash": "933b0cb95d334bac",
+          "text": "The test-only modules are excluded from Sonatype deployment "
+        },
+        {
+          "line": 10,
+          "hash": "3bfbfe200991cad2",
+          "text": "Generate javadoc by running the ./generate_javadoc.sh script"
+        },
+        {
+          "line": 11,
+          "hash": "ea5534e32c59d7b5",
+          "text": "Update the wiki by running the ./update_wiki.sh script and e"
+        },
+        {
+          "line": 12,
+          "hash": "0428a9f519870802",
+          "text": "Update the README.md file to indicate that a new version was"
+        },
+        {
+          "line": 13,
+          "hash": "17bc2de167257093",
+          "text": "Send a message to the mailing-list and twitter announcing th"
+        },
+        {
+          "line": 15,
+          "hash": "4073e4e2af74c609",
+          "text": "The release is automatically synced to Maven central (the sy"
+        }
+      ],
+      "links": [],
+      "versionHits": []
+    },
+    "Kotlin": {
+      "anchors": [
+        {
+          "id": "untilcallto",
+          "text": "untilCallTo",
+          "depth": 3,
+          "line": 3
+        },
+        {
+          "id": "untilnulluntilnotnull",
+          "text": "untilNull/untilNotNull",
+          "depth": 3,
+          "line": 36
+        },
+        {
+          "id": "other-examples",
+          "text": "Other Examples",
+          "depth": 3,
+          "line": 50
+        },
+        {
+          "id": "during",
+          "text": "during",
+          "depth": 3,
+          "line": 71
+        },
+        {
+          "id": "timeout-message",
+          "text": "Timeout message",
+          "depth": 3,
+          "line": 86
+        },
+        {
+          "id": "ontimeout",
+          "text": "onTimeout",
+          "depth": 3,
+          "line": 96
+        },
+        {
+          "id": "untilortimeout-and-untilassertedortimeout",
+          "text": "untilOrTimeout and untilAssertedOrTimeout",
+          "depth": 3,
+          "line": 112
+        },
+        {
+          "id": "untilthrown-and-untilthrownexactly",
+          "text": "untilThrown and untilThrownExactly",
+          "depth": 3,
+          "line": 137
+        },
+        {
+          "id": "fail-fast",
+          "text": "Fail fast",
+          "depth": 3,
+          "line": 147
+        },
+        {
+          "id": "example",
+          "text": "Example",
+          "depth": 2,
+          "line": 187
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 7,
+          "lang": "kotlin",
+          "hash": "d84093671baca891"
+        },
+        {
+          "line": 16,
+          "lang": "kotlin",
+          "hash": "1be3e2aea36a48bb"
+        },
+        {
+          "line": 22,
+          "lang": "kotlin",
+          "hash": "83c2c6fa8c706c69"
+        },
+        {
+          "line": 30,
+          "lang": "kotlin",
+          "hash": "5616c76de958a665"
+        },
+        {
+          "line": 40,
+          "lang": "kotlin",
+          "hash": "32eed2319e951911"
+        },
+        {
+          "line": 46,
+          "lang": "kotlin",
+          "hash": "d30d6fb1ff591d65"
+        },
+        {
+          "line": 54,
+          "lang": "kotlin",
+          "hash": "de797aafc7c3307a"
+        },
+        {
+          "line": 62,
+          "lang": "kotlin",
+          "hash": "8f3435c1905608ff"
+        },
+        {
+          "line": 75,
+          "lang": "kotlin",
+          "hash": "9fc20691dac625be"
+        },
+        {
+          "line": 81,
+          "lang": "kotlin",
+          "hash": "95972e392299c7e5"
+        },
+        {
+          "line": 90,
+          "lang": "kotlin",
+          "hash": "38974301768de3ca"
+        },
+        {
+          "line": 100,
+          "lang": "kotlin",
+          "hash": "8fab269cb3360cb2"
+        },
+        {
+          "line": 106,
+          "lang": "kotlin",
+          "hash": "787fbd40824a9700"
+        },
+        {
+          "line": 116,
+          "lang": "kotlin",
+          "hash": "d2d9843befccd199"
+        },
+        {
+          "line": 131,
+          "lang": "kotlin",
+          "hash": "1fb8b2c26eb4820c"
+        },
+        {
+          "line": 141,
+          "lang": "kotlin",
+          "hash": "13b02ef16f027bc9"
+        },
+        {
+          "line": 151,
+          "lang": "kotlin",
+          "hash": "cd8e4d225fe8c9b6"
+        },
+        {
+          "line": 159,
+          "lang": "kotlin",
+          "hash": "50f005e5a825d64d"
+        },
+        {
+          "line": 165,
+          "lang": "kotlin",
+          "hash": "10c481b70f1a4d2b"
+        },
+        {
+          "line": 179,
+          "lang": "xml",
+          "hash": "95bf0d349dcd64cb"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "5737bfb4c1511b0d",
+          "text": "Awaitility has a support module called awaitility-kotlin tha"
+        },
+        {
+          "line": 5,
+          "hash": "644b5a91957e7cc1",
+          "text": "Import this extension function (import org.awaitility.kotlin"
+        },
+        {
+          "line": 14,
+          "hash": "7a06f2e8e437a2cc",
+          "text": "As of 3.1.5 you can also use the has function in combination"
+        },
+        {
+          "line": 20,
+          "hash": "dbbe9252e185c17a",
+          "text": "Then you can test e.g. that state is updated to \"hello\":"
+        },
+        {
+          "line": 28,
+          "hash": "67b7a3018db47472",
+          "text": "This is the same as doing this:"
+        },
+        {
+          "line": 38,
+          "hash": "03c32cf3ed6eb66a",
+          "text": "Import extension function untilNull (import org.awaitility.k"
+        },
+        {
+          "line": 44,
+          "hash": "1e134945c6c7bc49",
+          "text": "Likewise import extension function untilNotNull (import org."
+        },
+        {
+          "line": 52,
+          "hash": "0ab9a53bd44278e2",
+          "text": "As of version 3.1.2 you can also do for example:"
+        },
+        {
+          "line": 60,
+          "hash": "7175517a370b5cd2",
+          "text": "or"
+        },
+        {
+          "line": 69,
+          "hash": "c1e8a230d2e661aa",
+          "text": "The examples below use import org.awaitility.kotlin.* and im"
+        },
+        {
+          "line": 73,
+          "hash": "99f706d91a4eea82",
+          "text": "during checks that a condition holds continuously for a peri"
+        },
+        {
+          "line": 79,
+          "hash": "3eab5a2c9eecff0c",
+          "text": "As of 4.4.0 this works with the default timeout. If you don'"
+        },
+        {
+          "line": 88,
+          "hash": "819811f81e9ca3cc",
+          "text": "As of 4.4.0 you can add your own text to the timeout message"
+        },
+        {
+          "line": 94,
+          "hash": "5814983199b65573",
+          "text": "See Timeout message for the details."
+        },
+        {
+          "line": 98,
+          "hash": "f653b4520e1d94b2",
+          "text": "As of 4.4.0 you can run code once when an await times out, j"
+        },
+        {
+          "line": 104,
+          "hash": "955a37abb154c489",
+          "text": "The lambda gets a TimeoutEvent, so you can also use the mess"
+        },
+        {
+          "line": 110,
+          "hash": "bc6d7263d51b4c9d",
+          "text": "It is not called when the condition throws, or when a fail-f"
+        },
+        {
+          "line": 114,
+          "hash": "5c4b2b0f2143a081",
+          "text": "As of 4.4.0 you can wait without getting an exception on tim"
+        },
+        {
+          "line": 127,
+          "hash": "7c39fde88cba63ef",
+          "text": "For untilOrTimeout, result.value is the last Boolean the lam"
+        },
+        {
+          "line": 129,
+          "hash": "a09f01d3e47ff024",
+          "text": "For a supplier and a predicate, call the Java method directl"
+        },
+        {
+          "line": 135,
+          "hash": "68a399ad27dcf7ae",
+          "text": "See Awaiting without throwing on timeout."
+        },
+        {
+          "line": 139,
+          "hash": "4b196dcdf02ba497",
+          "text": "As of 4.4.0 you can wait until some code throws an exception"
+        },
+        {
+          "line": 145,
+          "hash": "45ddf23e8998289b",
+          "text": "untilThrown<T> also matches subclasses of T. untilThrownExac"
+        },
+        {
+          "line": 149,
+          "hash": "ae1b8f1e5ae0a7e4",
+          "text": "As of 4.4.0 the Kotlin DSL supports fail-fast conditions. If"
+        },
+        {
+          "line": 155,
+          "hash": "9966ce772ea93234",
+          "text": "The fail-fast condition is true when the workflow is in a st"
+        },
+        {
+          "line": 157,
+          "hash": "9e6715831d1f9483",
+          "text": "To add a reason to the exception, use failFastWithReason. Th"
+        },
+        {
+          "line": 163,
+          "hash": "23a93893a8dd1546",
+          "text": "You can also use an assertion library. Here the await fails "
+        },
+        {
+          "line": 173,
+          "hash": "466a5c887c40668b",
+          "text": "This form takes a reason too: await.failFastAsserted(\"Workfl"
+        },
+        {
+          "line": 175,
+          "hash": "6c2444eba2ae9326",
+          "text": "Why the different names? In Kotlin, await.failFast { .. } an"
+        },
+        {
+          "line": 177,
+          "hash": "1292df87f5c1b019",
+          "text": "Use the following Maven dependency:"
+        },
+        {
+          "line": 188,
+          "hash": "b4799eae6a5724a2",
+          "text": "Kotlin Example"
+        }
+      ],
+      "links": [
+        {
+          "line": 73,
+          "page": "Usage",
+          "anchor": "assert-that-a-value-is-maintained"
+        },
+        {
+          "line": 94,
+          "page": "Usage",
+          "anchor": "timeout-message"
+        },
+        {
+          "line": 110,
+          "page": "Usage",
+          "anchor": "run-code-when-an-await-times-out"
+        },
+        {
+          "line": 135,
+          "page": "Usage",
+          "anchor": "awaiting-without-throwing-on-timeout"
+        },
+        {
+          "line": 145,
+          "page": "Usage",
+          "anchor": "wait-until-an-exception-is-thrown"
+        },
+        {
+          "line": 149,
+          "page": "Usage",
+          "anchor": "fail-fast-conditions"
+        }
+      ],
+      "versionHits": [
+        {
+          "line": 79,
+          "kind": "text"
+        },
+        {
+          "line": 88,
+          "kind": "text"
+        },
+        {
+          "line": 98,
+          "kind": "text"
+        },
+        {
+          "line": 114,
+          "kind": "text"
+        },
+        {
+          "line": 139,
+          "kind": "text"
+        },
+        {
+          "line": 149,
+          "kind": "text"
+        }
+      ]
+    },
+    "OldNews": {
+      "anchors": [],
+      "codeBlocks": [
+        {
+          "line": 25,
+          "lang": "xml",
+          "hash": "e686fb5aa948a9e8"
+        },
+        {
+          "line": 35,
+          "lang": "java",
+          "hash": "67eab1f9ad64b807"
+        },
+        {
+          "line": 42,
+          "lang": "java",
+          "hash": "b171b1d14e808b92"
+        },
+        {
+          "line": 48,
+          "lang": "java",
+          "hash": "cd45cccf0d42af39"
+        },
+        {
+          "line": 54,
+          "lang": "xml",
+          "hash": "90cb6b849164c102"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "ccffa10a33953c76",
+          "text": "2024-08-07: Awaitility 4.2.2 is released with support for \"e"
+        },
+        {
+          "line": 2,
+          "hash": "8831e4a2c662e26f",
+          "text": "2024-03-15: Awaitility 4.2.1 is released. It allows for easi"
+        },
+        {
+          "line": 3,
+          "hash": "12b0053f782cc230",
+          "text": "2022-03-04: Awaitility 4.2.0 is released. It allows the use "
+        },
+        {
+          "line": 4,
+          "hash": "8e2ec992e2c5e730",
+          "text": "2021-10-25: Awaitility 4.1.1 is released. This release inclu"
+        },
+        {
+          "line": 5,
+          "hash": "89d8fbeefb4dda6d",
+          "text": "2021-05-08: Awaitility 4.1.0 is released. This release inclu"
+        },
+        {
+          "line": 6,
+          "hash": "eedd71f658ce0464",
+          "text": "2020-05-19: Awaitility 4.0.3 is released. This release inclu"
+        },
+        {
+          "line": 8,
+          "hash": "e2c53aff8fb97b6f",
+          "text": "2020-01-03: Awaitility 4.0.2 is released. This release inclu"
+        },
+        {
+          "line": 9,
+          "hash": "45c142f3a1041e3a",
+          "text": "2019-09-06: Awaitility 4.0.1 is released and it fixes a regr"
+        },
+        {
+          "line": 10,
+          "hash": "75ee6298b39ff381",
+          "text": "2019-08-30: Awaitility 4.0.0 is released! Java 8+ is now req"
+        },
+        {
+          "line": 11,
+          "hash": "c522f2d7e5df284d",
+          "text": "2019-07-15: Awaitility 4.0.0-rc1 is released. This release r"
+        },
+        {
+          "line": 12,
+          "hash": "7977de7470462efd",
+          "text": "2019-01-25: Awaitility 3.1.6 is released with upgrades to th"
+        },
+        {
+          "line": 13,
+          "hash": "c2bff47a83b4656d",
+          "text": "2018-12-06: Awaitility 3.1.5 is released with two new Kotlin"
+        },
+        {
+          "line": 14,
+          "hash": "5e027d24ce379b36",
+          "text": "2018-12-05: Awaitility 3.1.4 is released with a new Kotlin e"
+        },
+        {
+          "line": 15,
+          "hash": "4047c843b7e12aa2",
+          "text": "2018-11-16: Awaitility 3.1.3 is released with improvements a"
+        },
+        {
+          "line": 16,
+          "hash": "eff159a6fa52688d",
+          "text": "2018-07-24: Awaitility 3.1.2 is released with a new alias me"
+        },
+        {
+          "line": 17,
+          "hash": "345a711b5e826a9a",
+          "text": "2018-06-29: Awaitility 3.1.1 is released with bug fixes, imp"
+        },
+        {
+          "line": 18,
+          "hash": "3358fb36a968ae98",
+          "text": "2018-03-02: Awaitility 3.1.0 is released with several improv"
+        },
+        {
+          "line": 19,
+          "hash": "20731ce7954c9dd2",
+          "text": "2017-04-28: Awaitility 3.0.0 is released with lots of improv"
+        },
+        {
+          "line": 20,
+          "hash": "ee93162d4e8a4c2b",
+          "text": "2017-04-07: Awaitility 3.0.0-rc3 is released. It allows you "
+        },
+        {
+          "line": 21,
+          "hash": "16726030bd448584",
+          "text": "2017-03-31: Awaitility 3.0.0-rc2 is released. It fixes some "
+        },
+        {
+          "line": 22,
+          "hash": "a789a048dec5f9bd",
+          "text": "2017-03-17: Awaitility 3.0.0-rc1 is released. It includes se"
+        },
+        {
+          "line": 24,
+          "hash": "e184766bb72eee2b",
+          "text": "The proxy creation is now done by bytebuddy instead of cglib"
+        },
+        {
+          "line": 33,
+          "hash": "50d27f98550f35a4",
+          "text": "You create a proxy when you do:"
+        },
+        {
+          "line": 39,
+          "hash": "4b7e7b7afd43c0d9",
+          "text": "The to method has been moved to \"org.awaitility.proxy.Awaiti"
+        },
+        {
+          "line": 40,
+          "hash": "6f575683175fe813",
+          "text": "The until(Runnable ...) method in org.awaitility.core.Condit"
+        },
+        {
+          "line": 46,
+          "hash": "3b1ba896d8d1ac36",
+          "text": "you now need to do:"
+        },
+        {
+          "line": 52,
+          "hash": "37d40d08a8fced3f",
+          "text": "To use it depend on:"
+        },
+        {
+          "line": 61,
+          "hash": "2d57e02e730ea397",
+          "text": "2016-06-17: Awaitility 2.0.0 is released with support for at"
+        },
+        {
+          "line": 62,
+          "hash": "02b449199d6e758b",
+          "text": "2016-06-17: Awaitility has a new website, http://www.awaitil"
+        },
+        {
+          "line": 63,
+          "hash": "6702c69b0083b51e",
+          "text": "2015-11-27: Awaitility 1.7.0 is released with support for no"
+        },
+        {
+          "line": 64,
+          "hash": "9d0a372372c3b0bf",
+          "text": "2015-09-27: Awaitility 1.6.5 is released with support for ig"
+        },
+        {
+          "line": 65,
+          "hash": "64e03d9af6cd5d7b",
+          "text": "2015-09-14: Awaitility 1.6.4 is released. See change log for"
+        },
+        {
+          "line": 66,
+          "hash": "2c8e75be8806ce92",
+          "text": "2015-07-20: Awaitility has moved to GitHub. From now on the "
+        },
+        {
+          "line": 67,
+          "hash": "77ae40e6f898a6b5",
+          "text": "2014-11-28: Awaitility 1.6.3 is released. See change log for"
+        },
+        {
+          "line": 68,
+          "hash": "1621ec40a9691094",
+          "text": "2014-10-15: Awaitility 1.6.2 is released with improved suppo"
+        },
+        {
+          "line": 70,
+          "hash": "fdc371cb3e24b799",
+          "text": "2014-07-03: Awaitility 1.6.1 is released with support for Co"
+        },
+        {
+          "line": 71,
+          "hash": "a48ccf470b438e66",
+          "text": "2014-04-23: Awaitility 1.6.0 is released with support for As"
+        },
+        {
+          "line": 72,
+          "hash": "6cb3bc8d77b52acb",
+          "text": "2014-01-27: Awaitility 1.5.0 is released. See change log for"
+        },
+        {
+          "line": 73,
+          "hash": "1f59a5ee4bee05e4",
+          "text": "2013-11-26: Awaitility 1.4.0 is released. See change log for"
+        },
+        {
+          "line": 74,
+          "hash": "356949188d578c15",
+          "text": "2013-02-16: Awaitility 1.3.5 is released. See change log for"
+        },
+        {
+          "line": 75,
+          "hash": "7b26546961c6aa3d",
+          "text": "2012-02-14: Awaitility was presented at JFokus."
+        },
+        {
+          "line": 76,
+          "hash": "d44518601e69069f",
+          "text": "2012-02-13: Awaitility 1.3.4 is released. See change log for"
+        },
+        {
+          "line": 77,
+          "hash": "00ff1ffc16f289ac",
+          "text": "2011-11-16: Awaitility was presented at Devoxx 2011 in Antwe"
+        },
+        {
+          "line": 78,
+          "hash": "8c4dcbd2fc44f106",
+          "text": "2011-09-22: Awaitility 1.3.3 is released with better support"
+        },
+        {
+          "line": 79,
+          "hash": "76c01f6db84841a8",
+          "text": "2011-04-03: Awaitility 1.3.2 is released with a few bugs fix"
+        },
+        {
+          "line": 80,
+          "hash": "299f2a7942508d0a",
+          "text": "2011-04-03: Presentation from Jayway's K-Helg is online."
+        },
+        {
+          "line": 81,
+          "hash": "718a5bcf2e977d9f",
+          "text": "2010-11-14: Awaitility 1.3.1 is released with Groovy support"
+        },
+        {
+          "line": 82,
+          "hash": "69aa6543ef5be0f8",
+          "text": "2010-10-18: Awaitility 1.3 is released with Scala and fieldI"
+        },
+        {
+          "line": 83,
+          "hash": "06465cf0a6ef9e2d",
+          "text": "2010-09-12: Awaitility 1.2.1 is released. See change log for"
+        },
+        {
+          "line": 84,
+          "hash": "d7568122d3acbda9",
+          "text": "2010-08-30: Awaitility 1.2 is released. It improves error me"
+        },
+        {
+          "line": 85,
+          "hash": "a8c73424679e17c2",
+          "text": "2010-08-25: Awaitility 1.1 is released. Main enhancement is "
+        }
+      ],
+      "links": [
+        {
+          "line": 3,
+          "page": "Usage",
+          "anchor": "fail-fast-conditions"
+        },
+        {
+          "line": 5,
+          "page": "Usage",
+          "anchor": "fail-fast-conditions"
+        },
+        {
+          "line": 6,
+          "page": "Usage",
+          "anchor": "condition-evaluation-listener"
+        },
+        {
+          "line": 8,
+          "page": "Usage",
+          "anchor": "assert-that-a-value-is-maintained"
+        },
+        {
+          "line": 8,
+          "page": "Usage",
+          "anchor": "condition-evaluation-listener"
+        },
+        {
+          "line": 10,
+          "page": "ReleaseNotes40",
+          "anchor": null
+        },
+        {
+          "line": 13,
+          "page": "Kotlin",
+          "anchor": "untilnulluntilnotnull"
+        },
+        {
+          "line": 13,
+          "page": "Kotlin",
+          "anchor": "untilcallto"
+        },
+        {
+          "line": 16,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 17,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 19,
+          "page": "ReleaseNotes30",
+          "anchor": null
+        },
+        {
+          "line": 61,
+          "page": "Usage",
+          "anchor": "example-11---at-least"
+        },
+        {
+          "line": 61,
+          "page": "Groovy",
+          "anchor": null
+        },
+        {
+          "line": 61,
+          "page": "Scala",
+          "anchor": null
+        },
+        {
+          "line": 61,
+          "page": "ReleaseNotes20",
+          "anchor": null
+        },
+        {
+          "line": 63,
+          "page": "Usage",
+          "anchor": "polling"
+        },
+        {
+          "line": 63,
+          "page": "Usage",
+          "anchor": "fibonacci-poll-interval"
+        },
+        {
+          "line": 63,
+          "page": "Usage",
+          "anchor": "iterative-poll-interval"
+        },
+        {
+          "line": 63,
+          "page": "Usage",
+          "anchor": "custom-poll-interval"
+        },
+        {
+          "line": 63,
+          "page": "Usage",
+          "anchor": "duration"
+        },
+        {
+          "line": 63,
+          "page": "Usage",
+          "anchor": "example-10---checked-exceptions-in-runnable-lambda-expressions"
+        },
+        {
+          "line": 64,
+          "page": "Usage",
+          "anchor": "example-9---ignoring-exceptions"
+        },
+        {
+          "line": 69,
+          "page": "Usage",
+          "anchor": "condition-evaluation-listener"
+        },
+        {
+          "line": 69,
+          "page": "Groovy",
+          "anchor": "groovy-23-and-above"
+        },
+        {
+          "line": 69,
+          "page": "Usage",
+          "anchor": "deadlock-detection"
+        },
+        {
+          "line": 70,
+          "page": "Usage",
+          "anchor": "condition-evaluation-listener"
+        },
+        {
+          "line": 71,
+          "page": "Usage",
+          "anchor": "Example_8_-_Using_AssertJ_or_Fest_Assert"
+        },
+        {
+          "line": 71,
+          "page": "Usage",
+          "anchor": "example-7---java-8"
+        },
+        {
+          "line": 78,
+          "page": "Usage",
+          "anchor": "example-5---atomic"
+        },
+        {
+          "line": 81,
+          "page": "Groovy",
+          "anchor": null
+        },
+        {
+          "line": 82,
+          "page": "Scala",
+          "anchor": null
+        },
+        {
+          "line": 82,
+          "page": "Usage",
+          "anchor": "example-4---fields"
+        },
+        {
+          "line": 82,
+          "page": "ReleaseNotes13",
+          "anchor": null
+        }
+      ],
+      "versionHits": []
+    },
+    "Release-Notes-4.0.0": {
+      "anchors": [
+        {
+          "id": "release-notes-400",
+          "text": "Release Notes 4.0.0",
+          "depth": 1,
+          "line": 1
+        },
+        {
+          "id": "highlights",
+          "text": "Highlights",
+          "depth": 2,
+          "line": 5
+        },
+        {
+          "id": "backward-incompatible-changes",
+          "text": "Backward incompatible changes",
+          "depth": 2,
+          "line": 18
+        },
+        {
+          "id": "minor-changes",
+          "text": "Minor changes",
+          "depth": 2,
+          "line": 27
+        }
+      ],
+      "codeBlocks": [],
+      "textBlocks": [
+        {
+          "line": 3,
+          "hash": "56658865f86d958d",
+          "text": "2019-08-30"
+        },
+        {
+          "line": 7,
+          "hash": "8a51584d0bbbded1",
+          "text": "Awaitility now requires Java 8+. This means that a lot of co"
+        },
+        {
+          "line": 8,
+          "hash": "3a101858e6aabc21",
+          "text": "Awaitility now uses java.time.Duration (available in Java 8+"
+        },
+        {
+          "line": 9,
+          "hash": "e7006fb7657b9225",
+          "text": "Scala support has been upgraded to Scala 2.13 (requires Java"
+        },
+        {
+          "line": 10,
+          "hash": "b573d005f907213f",
+          "text": "Groovy has been upgraded to 2.5 (requires Java 8+)"
+        },
+        {
+          "line": 11,
+          "hash": "c2b264bcf5912bfe",
+          "text": "Removed the awaitility-proxy module since it's no longer req"
+        },
+        {
+          "line": 12,
+          "hash": "5fece23e01b95536",
+          "text": "Hamcrest is update from version 1.3 to 2.1."
+        },
+        {
+          "line": 13,
+          "hash": "9aa1befc58c2591c",
+          "text": "Better handling of InterruptedException's using code from Gu"
+        },
+        {
+          "line": 14,
+          "hash": "79e0dae51d40e27c",
+          "text": "Added support for Adder's. For example: await().untilAdder(m"
+        },
+        {
+          "line": 15,
+          "hash": "dc0dd8a37641bd9e",
+          "text": "Added support for Accumulators's. For example: await().until"
+        },
+        {
+          "line": 20,
+          "hash": "622eefa57583e3a5",
+          "text": "Removed the awaitility-proxy module since it's no longer req"
+        },
+        {
+          "line": 21,
+          "hash": "687fe06a6e33c3d9",
+          "text": "Removed the org.awaitility.core.Predicate interface, use jav"
+        },
+        {
+          "line": 22,
+          "hash": "02cfdad4b5c1ceb4",
+          "text": "Removed the org.awaitility.core.BiFunction interface, use ja"
+        },
+        {
+          "line": 23,
+          "hash": "997e131962b21748",
+          "text": "Removed the org.awaitility.core.Supplier interface, use java"
+        },
+        {
+          "line": 24,
+          "hash": "fb4f8bc488d80f5d",
+          "text": "Replaced IllegalStateException with IllegalArgumentException"
+        },
+        {
+          "line": 25,
+          "hash": "bea3a6ea5dd57efd",
+          "text": "Removed org.awaitility.Duration, use java.time.Duration inst"
+        },
+        {
+          "line": 28,
+          "hash": "ddd8ee3f5fc00722",
+          "text": "Refer to the change log."
+        }
+      ],
+      "links": [
+        {
+          "line": 8,
+          "page": null,
+          "anchor": "backward-incompatible-changes"
+        }
+      ],
+      "versionHits": []
+    },
+    "Release-Notes": {
+      "anchors": [
+        {
+          "id": "menu",
+          "text": "Menu",
+          "depth": 1,
+          "line": 1
+        }
+      ],
+      "codeBlocks": [],
+      "textBlocks": [
+        {
+          "line": 3,
+          "hash": "4408a699c1ffd826",
+          "text": "Release Notes 4.4.0"
+        },
+        {
+          "line": 4,
+          "hash": "a6dc6660a5b09343",
+          "text": "Release Notes 4.0.0"
+        },
+        {
+          "line": 5,
+          "hash": "4f242bf2b963063c",
+          "text": "Release Notes 3.0.0"
+        },
+        {
+          "line": 6,
+          "hash": "4a99f9ca456f7e23",
+          "text": "Release Notes 2.0.0"
+        },
+        {
+          "line": 7,
+          "hash": "f321257f76358411",
+          "text": "Release Notes 1.3.0"
+        }
+      ],
+      "links": [
+        {
+          "line": 3,
+          "page": "ReleaseNotes44",
+          "anchor": null
+        },
+        {
+          "line": 4,
+          "page": "ReleaseNotes40",
+          "anchor": null
+        },
+        {
+          "line": 5,
+          "page": "ReleaseNotes30",
+          "anchor": null
+        },
+        {
+          "line": 6,
+          "page": "ReleaseNotes20",
+          "anchor": null
+        },
+        {
+          "line": 7,
+          "page": "ReleaseNotes13",
+          "anchor": null
+        }
+      ],
+      "versionHits": [
+        {
+          "line": 3,
+          "kind": "text"
+        }
+      ]
+    },
+    "ReleaseNotes13": {
+      "anchors": [
+        {
+          "id": "release-notes-13",
+          "text": "Release notes 1.3",
+          "depth": 1,
+          "line": 1
+        },
+        {
+          "id": "backward-incompatible-changes",
+          "text": "Backward incompatible changes",
+          "depth": 2,
+          "line": 3
+        },
+        {
+          "id": "other-notable-changes",
+          "text": "Other notable changes",
+          "depth": 2,
+          "line": 15
+        },
+        {
+          "id": "minor-changes",
+          "text": "Minor changes",
+          "depth": 2,
+          "line": 25
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 6,
+          "lang": "java",
+          "hash": "3e92289f9e7b78f2"
+        },
+        {
+          "line": 11,
+          "lang": "java",
+          "hash": "f827958c8ce3a4be"
+        },
+        {
+          "line": 17,
+          "lang": "java",
+          "hash": "82c37aba7d421c0d"
+        },
+        {
+          "line": 21,
+          "lang": "scala",
+          "hash": "fa4946aaa36fc713"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 4,
+          "hash": "cbcdc093dbd45696",
+          "text": "Awaitility.callTo has been renamed to Awaitility.to which sh"
+        },
+        {
+          "line": 9,
+          "hash": "7a5ce64bb9a11f7b",
+          "text": "you write"
+        },
+        {
+          "line": 16,
+          "hash": "514c3eb2a8843215",
+          "text": "Awaitility now supports field suppliers using the new fieldI"
+        },
+        {
+          "line": 20,
+          "hash": "02951227f1d83914",
+          "text": "Awaitility now has Scala support:"
+        },
+        {
+          "line": 26,
+          "hash": "ddd8ee3f5fc00722",
+          "text": "Refer to the change log."
+        }
+      ],
+      "links": [
+        {
+          "line": 20,
+          "page": "Scala",
+          "anchor": null
+        }
+      ],
+      "versionHits": []
+    },
+    "ReleaseNotes20": {
+      "anchors": [
+        {
+          "id": "release-notes-200",
+          "text": "Release Notes 2.0.0",
+          "depth": 1,
+          "line": 1
+        },
+        {
+          "id": "highlights",
+          "text": "Highlights",
+          "depth": 2,
+          "line": 3
+        },
+        {
+          "id": "backward-incompatible-changes",
+          "text": "Backward incompatible changes",
+          "depth": 2,
+          "line": 20
+        },
+        {
+          "id": "minor-changes",
+          "text": "Minor changes",
+          "depth": 2,
+          "line": 43
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 7,
+          "lang": "java",
+          "hash": "8d7f254b0f7061c3"
+        },
+        {
+          "line": 15,
+          "lang": "scala",
+          "hash": "a2b0d15dfc9735e4"
+        },
+        {
+          "line": 25,
+          "lang": "xml",
+          "hash": "3a80031764f15fd2"
+        },
+        {
+          "line": 35,
+          "lang": "xml",
+          "hash": "f30602f721182fae"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 5,
+          "hash": "1c45f6e75792c257",
+          "text": "Added atLeast support, for example:"
+        },
+        {
+          "line": 11,
+          "hash": "19e00913489e5079",
+          "text": "Thanks to Oleksii for helping out."
+        },
+        {
+          "line": 12,
+          "hash": "590073ebb20a8c96",
+          "text": "Updates to the groovy module. org.awaitility.groovy.Awaility"
+        },
+        {
+          "line": 13,
+          "hash": "a5d77aed6b258056",
+          "text": "Improved Scala support. Previously only boolean expressions "
+        },
+        {
+          "line": 18,
+          "hash": "9c921659965c9e37",
+          "text": "Thanks to Grzegorz Ligas for pull request"
+        },
+        {
+          "line": 21,
+          "hash": "219fe1ddcb566014",
+          "text": "Awaitility now requires Java 6 (Java 5 was previously requir"
+        },
+        {
+          "line": 22,
+          "hash": "8099dbc7410e2ef6",
+          "text": "The package name has been changed to org.awaitility from com"
+        },
+        {
+          "line": 23,
+          "hash": "d099078d679e2050",
+          "text": "The groupId has been updated to org.awaitility from com.jayw"
+        },
+        {
+          "line": 33,
+          "hash": "cf5d29d62abe2b03",
+          "text": "you should now change to:"
+        },
+        {
+          "line": 44,
+          "hash": "ddd8ee3f5fc00722",
+          "text": "Refer to the change log."
+        }
+      ],
+      "links": [],
+      "versionHits": []
+    },
+    "ReleaseNotes30": {
+      "anchors": [
+        {
+          "id": "release-notes-300",
+          "text": "Release Notes 3.0.0",
+          "depth": 1,
+          "line": 1
+        },
+        {
+          "id": "highlights",
+          "text": "Highlights",
+          "depth": 2,
+          "line": 3
+        },
+        {
+          "id": "backward-incompatible-changes",
+          "text": "Backward incompatible changes",
+          "depth": 2,
+          "line": 28
+        },
+        {
+          "id": "minor-changes",
+          "text": "Minor changes",
+          "depth": 2,
+          "line": 86
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 13,
+          "lang": "java",
+          "hash": "fff40ae160215ef4"
+        },
+        {
+          "line": 21,
+          "lang": "java",
+          "hash": "bcfc603ebb0a4b3e"
+        },
+        {
+          "line": 37,
+          "lang": "java",
+          "hash": "b171b1d14e808b92"
+        },
+        {
+          "line": 43,
+          "lang": "java",
+          "hash": "cd45cccf0d42af39"
+        },
+        {
+          "line": 49,
+          "lang": "xml",
+          "hash": "822951253d8fe827"
+        },
+        {
+          "line": 59,
+          "lang": "java",
+          "hash": "67eab1f9ad64b807"
+        },
+        {
+          "line": 64,
+          "lang": "java",
+          "hash": "0f40e88e46865ea5"
+        },
+        {
+          "line": 74,
+          "lang": "java",
+          "hash": "a7ef57ebabdc22e5"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 5,
+          "hash": "07a69c82fd853ad7",
+          "text": "Renamed the until(Runnable) method in org.awaitility.core.Co"
+        },
+        {
+          "line": 6,
+          "hash": "3c42a9d83b66b3de",
+          "text": "Moved proxy creation to a new project called \"awaitility-pro"
+        },
+        {
+          "line": 7,
+          "hash": "3ab7144a1c99d8cc",
+          "text": "Migrated from CgLib to ByteBuddy for class proxies"
+        },
+        {
+          "line": 8,
+          "hash": "1627fa1038d57218",
+          "text": "Catching throwable instead of exception in poll-scheduling t"
+        },
+        {
+          "line": 9,
+          "hash": "17fd00e2ede03620",
+          "text": "Added root cause to ConditionTimeoutException when applicabl"
+        },
+        {
+          "line": 10,
+          "hash": "378e033e5ebb97fd",
+          "text": "Removed the need for the Awaitility poll scheduling thread w"
+        },
+        {
+          "line": 11,
+          "hash": "8a6d3e5a80058d6d",
+          "text": "Added ability to specify the executor service or thread to b"
+        },
+        {
+          "line": 17,
+          "hash": "43203fd88c794410",
+          "text": "Awaitility will now use the Thread created by in the Thread:"
+        },
+        {
+          "line": 19,
+          "hash": "4c9979e079052d35",
+          "text": "It's also possible to configure Awaitility poll in the same "
+        },
+        {
+          "line": 25,
+          "hash": "aea914eef1fd406e",
+          "text": "This is an advanced feature and you should be careful when c"
+        },
+        {
+          "line": 29,
+          "hash": "896c9a60d23bfa14",
+          "text": "Renamed the until(Runnable) method in org.awaitility.core.Co"
+        },
+        {
+          "line": 32,
+          "hash": "40ae4c6bfde7bcfe",
+          "text": "Runnable and Callable are ambiguous in other languages such "
+        },
+        {
+          "line": 33,
+          "hash": "d6c90a7dd6148149",
+          "text": "It's not clear (enough) when to use the Callable variant vs "
+        },
+        {
+          "line": 35,
+          "hash": "ad2cdf37d62b896a",
+          "text": "This means that if you previously did:"
+        },
+        {
+          "line": 41,
+          "hash": "3b1ba896d8d1ac36",
+          "text": "you now need to do:"
+        },
+        {
+          "line": 46,
+          "hash": "87beed08b165de60",
+          "text": "The untilAsserted method (previously until(Runnable)) no lon"
+        },
+        {
+          "line": 47,
+          "hash": "327adec0ee248b9a",
+          "text": "Moved proxy creation to a new project called \"awaitility-pro"
+        },
+        {
+          "line": 57,
+          "hash": "50d27f98550f35a4",
+          "text": "You create a proxy when you do:"
+        },
+        {
+          "line": 62,
+          "hash": "f3aea2621910669e",
+          "text": "You can now ignore throwables and not only exceptions. This "
+        },
+        {
+          "line": 72,
+          "hash": "6decbff4282c0b92",
+          "text": "then you now have to change the Predicate to use a Throwable"
+        },
+        {
+          "line": 81,
+          "hash": "fd56a9deec3c09d2",
+          "text": "Removed org.awaitility.Awaitility#matches method since it's "
+        },
+        {
+          "line": 82,
+          "hash": "9b79c4bb32ebc083",
+          "text": "Removed most public constructors in org.awaitility.core.Cond"
+        },
+        {
+          "line": 83,
+          "hash": "50d22da28339a33f",
+          "text": "Moved inner class org.awaitility.pollinterval.IterativePollI"
+        },
+        {
+          "line": 84,
+          "hash": "13854d9032991f7e",
+          "text": "Removed the deprecated value org.awaitility.Duration#SAME_AS"
+        },
+        {
+          "line": 87,
+          "hash": "ddd8ee3f5fc00722",
+          "text": "Refer to the change log."
+        }
+      ],
+      "links": [
+        {
+          "line": 5,
+          "page": null,
+          "anchor": "backward-incompatible-changes"
+        },
+        {
+          "line": 6,
+          "page": "Usage",
+          "anchor": "example-3---proxy-based-conditions"
+        },
+        {
+          "line": 6,
+          "page": null,
+          "anchor": "backward-incompatible-changes"
+        },
+        {
+          "line": 47,
+          "page": "Usage",
+          "anchor": "example-3---proxy-based-conditions"
+        }
+      ],
+      "versionHits": []
+    },
+    "ReleaseNotes40": {
+      "anchors": [
+        {
+          "id": "release-notes-400",
+          "text": "Release Notes 4.0.0",
+          "depth": 1,
+          "line": 1
+        },
+        {
+          "id": "highlights",
+          "text": "Highlights",
+          "depth": 2,
+          "line": 5
+        },
+        {
+          "id": "backward-incompatible-changes",
+          "text": "Backward incompatible changes",
+          "depth": 2,
+          "line": 17
+        },
+        {
+          "id": "minor-changes",
+          "text": "Minor changes",
+          "depth": 2,
+          "line": 25
+        }
+      ],
+      "codeBlocks": [],
+      "textBlocks": [
+        {
+          "line": 3,
+          "hash": "a79bf2744975c0e0",
+          "text": "Released at: 2019-08-30"
+        },
+        {
+          "line": 7,
+          "hash": "4ad2d5667ec4d4bc",
+          "text": "Awaitility now requires Java 8 or above. This means that a l"
+        },
+        {
+          "line": 8,
+          "hash": "832f2cb82c966fd4",
+          "text": "The API has been updated to use java.time.Duration instead o"
+        },
+        {
+          "line": 9,
+          "hash": "c1047f3ca22285d4",
+          "text": "Better handling of InterruptedException using code from Guav"
+        },
+        {
+          "line": 10,
+          "hash": "79e0dae51d40e27c",
+          "text": "Added support for Adder's. For example: await().untilAdder(m"
+        },
+        {
+          "line": 11,
+          "hash": "dc0dd8a37641bd9e",
+          "text": "Added support for Accumulators's. For example: await().until"
+        },
+        {
+          "line": 12,
+          "hash": "f1e2484b126de4af",
+          "text": "Scala version is updated from 2.11.8 to 2.13.0"
+        },
+        {
+          "line": 13,
+          "hash": "3a4c09a968349a33",
+          "text": "Upgraded Groovy from 2.4.11 to 2.5.7"
+        },
+        {
+          "line": 14,
+          "hash": "591d0ec0ec821db7",
+          "text": "Hamcrest is update from version 1.3 to 2.1"
+        },
+        {
+          "line": 15,
+          "hash": "c2b264bcf5912bfe",
+          "text": "Removed the awaitility-proxy module since it's no longer req"
+        },
+        {
+          "line": 19,
+          "hash": "bea3a6ea5dd57efd",
+          "text": "Removed org.awaitility.Duration, use java.time.Duration inst"
+        },
+        {
+          "line": 20,
+          "hash": "687fe06a6e33c3d9",
+          "text": "Removed the org.awaitility.core.Predicate interface, use jav"
+        },
+        {
+          "line": 21,
+          "hash": "02cfdad4b5c1ceb4",
+          "text": "Removed the org.awaitility.core.BiFunction interface, use ja"
+        },
+        {
+          "line": 22,
+          "hash": "997e131962b21748",
+          "text": "Removed the org.awaitility.core.Supplier interface, use java"
+        },
+        {
+          "line": 23,
+          "hash": "fb4f8bc488d80f5d",
+          "text": "Replaced IllegalStateException with IllegalArgumentException"
+        },
+        {
+          "line": 26,
+          "hash": "ddd8ee3f5fc00722",
+          "text": "Refer to the change log."
+        }
+      ],
+      "links": [
+        {
+          "line": 8,
+          "page": null,
+          "anchor": "backward-incompatible-changes"
+        }
+      ],
+      "versionHits": []
+    },
+    "ReleaseNotes44": {
+      "anchors": [
+        {
+          "id": "release-notes-440",
+          "text": "Release Notes 4.4.0",
+          "depth": 1,
+          "line": 1
+        },
+        {
+          "id": "highlights",
+          "text": "Highlights",
+          "depth": 2,
+          "line": 7
+        },
+        {
+          "id": "fixes",
+          "text": "Fixes",
+          "depth": 2,
+          "line": 34
+        },
+        {
+          "id": "changes-that-might-affect-you-when-upgrading",
+          "text": "Changes that might affect you when upgrading",
+          "depth": 2,
+          "line": 46
+        },
+        {
+          "id": "thanks",
+          "text": "Thanks",
+          "depth": 2,
+          "line": 68
+        },
+        {
+          "id": "minor-changes",
+          "text": "Minor changes",
+          "depth": 2,
+          "line": 89
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 11,
+          "lang": "java",
+          "hash": "1a0ff9adddf90731"
+        },
+        {
+          "line": 20,
+          "lang": "java",
+          "hash": "441d5b01387c820c"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 3,
+          "hash": "391bc354ee0a9bda",
+          "text": "Released at: 2026-11-27"
+        },
+        {
+          "line": 5,
+          "hash": "bf0f5e4f9c29c070",
+          "text": "4.3.1 never made it to Maven Central, so there is no 4.3.1. "
+        },
+        {
+          "line": 9,
+          "hash": "2f217e8c9fb027f4",
+          "text": "Wait without throwing on timeout. untilOrTimeout(..) and unt"
+        },
+        {
+          "line": 18,
+          "hash": "cb4385b7420bd9a2",
+          "text": "Wait until code throws. untilThrown(..) and untilThrownExact"
+        },
+        {
+          "line": 24,
+          "hash": "39aa66229aab7adf",
+          "text": "during(..) works with the default timeout. If you don't set "
+        },
+        {
+          "line": 25,
+          "hash": "af55bf5deb0905a3",
+          "text": "Add your own text to the timeout message. timeoutMessage(() "
+        },
+        {
+          "line": 26,
+          "hash": "48a5ffe949bebfaf",
+          "text": "Run code on timeout. onTimeout(event -> ...) runs once just "
+        },
+        {
+          "line": 27,
+          "hash": "130742d8e9e62552",
+          "text": "Fail-fast reason built when it triggers. failFastWithReason("
+        },
+        {
+          "line": 28,
+          "hash": "8e42751704ffde49",
+          "text": "Exponential backoff poll interval. pollInterval(exponential("
+        },
+        {
+          "line": 29,
+          "hash": "9065d2adc62252b5",
+          "text": "Read the defaults. Awaitility.getDefaultTimeout(), getDefaul"
+        },
+        {
+          "line": 30,
+          "hash": "4b88ee05b700a69e",
+          "text": "Defaults from system properties. You can set the default tim"
+        },
+        {
+          "line": 31,
+          "hash": "ad05fd30c2144095",
+          "text": "Kotlin DSL additions: withTimeoutMessage, onTimeout, untilOr"
+        },
+        {
+          "line": 32,
+          "hash": "5b5f4888e6ca8dfc",
+          "text": "Stable module names for JPMS. All four jars now have an Auto"
+        },
+        {
+          "line": 36,
+          "hash": "8df9ab69f056ca16",
+          "text": "When an await times out while a condition evaluation is stil"
+        },
+        {
+          "line": 37,
+          "hash": "9d3e4afcf1e32245",
+          "text": "forever() no longer drops an atLeast(..) or during(..) set e"
+        },
+        {
+          "line": 38,
+          "hash": "7df5a6f6a4d475b3",
+          "text": "fieldIn(..) timeout messages work for fields declared in a s"
+        },
+        {
+          "line": 39,
+          "hash": "43a55935073ad136",
+          "text": "fieldIn(..) no longer reads the compiler's synthetic this$0 "
+        },
+        {
+          "line": 40,
+          "hash": "f50d87299c1118bf",
+          "text": "JavaVersionDetector handles java.version strings like 25+36 "
+        },
+        {
+          "line": 41,
+          "hash": "48a18a89f2a9401b",
+          "text": "FibonacciPollInterval no longer overflows from poll 47 onwar"
+        },
+        {
+          "line": 42,
+          "hash": "cd90ec16216749f3",
+          "text": "Timeout messages no longer show day-scale durations as month"
+        },
+        {
+          "line": 43,
+          "hash": "27568acf5e537f5b",
+          "text": "Awaitility's own polling executor no longer creates a finali"
+        },
+        {
+          "line": 44,
+          "hash": "34cd4cd0607843d4",
+          "text": "awaitility-groovy can now be used on the module path."
+        },
+        {
+          "line": 48,
+          "hash": "6e7375e5f3df1afb",
+          "text": "Duration text in messages. Timeout messages use singular uni"
+        },
+        {
+          "line": 49,
+          "hash": "bc7c4ba8852bbb37",
+          "text": "\"lambda expression\" casing. On JDK 15 and later, 4.3.0 wrote"
+        },
+        {
+          "line": 50,
+          "hash": "81e3b5eee803ca1f",
+          "text": "getCause() on a timeout. In the case above (timeout while an"
+        },
+        {
+          "line": 51,
+          "hash": "25616a4af492bd45",
+          "text": "during(..) timing. Without your own atMost, an await with du"
+        },
+        {
+          "line": 52,
+          "hash": "8a26a712e611a086",
+          "text": "Module names. If you use Awaitility on the module path, the "
+        },
+        {
+          "line": 54,
+          "hash": "4d4734235e43f13c",
+          "text": "Jar"
+        },
+        {
+          "line": 54,
+          "hash": "9bb725005055412c",
+          "text": "Before"
+        },
+        {
+          "line": 54,
+          "hash": "fe18013d93d22f4f",
+          "text": "Now"
+        },
+        {
+          "line": 56,
+          "hash": "33dc96b6c62d44cc",
+          "text": "awaitility"
+        },
+        {
+          "line": 56,
+          "hash": "33dc96b6c62d44cc",
+          "text": "awaitility"
+        },
+        {
+          "line": 56,
+          "hash": "e79d2da11ecb68ca",
+          "text": "org.awaitility"
+        },
+        {
+          "line": 57,
+          "hash": "ea311c32ba4d8f17",
+          "text": "awaitility-kotlin"
+        },
+        {
+          "line": 57,
+          "hash": "cf48ffdff3f26ab0",
+          "text": "awaitility.kotlin"
+        },
+        {
+          "line": 57,
+          "hash": "10684e4d203ffaad",
+          "text": "org.awaitility.kotlin"
+        },
+        {
+          "line": 58,
+          "hash": "cf47ecc7ee91842d",
+          "text": "awaitility-scala"
+        },
+        {
+          "line": 58,
+          "hash": "c6219c836de07281",
+          "text": "awaitility.scala"
+        },
+        {
+          "line": 58,
+          "hash": "a789ca34fb06c3de",
+          "text": "org.awaitility.scala"
+        },
+        {
+          "line": 59,
+          "hash": "8f711268e40c1630",
+          "text": "awaitility-groovy"
+        },
+        {
+          "line": 59,
+          "hash": "e91505c3edcc7197",
+          "text": "(could not be used on the module path)"
+        },
+        {
+          "line": 59,
+          "hash": "42c9ae9d82748f51",
+          "text": "org.awaitility.groovy"
+        },
+        {
+          "line": 61,
+          "hash": "90f52da2b5467c15",
+          "text": "Update requires clauses and command-line options such as --a"
+        },
+        {
+          "line": 62,
+          "hash": "5a0969fb5bf700fe",
+          "text": "setDefaultPollDelay(null) is now allowed and means \"no defau"
+        },
+        {
+          "line": 63,
+          "hash": "7005cd0c6ca666e6",
+          "text": "forever() keeps atLeast and during. For example, await().atL"
+        },
+        {
+          "line": 64,
+          "hash": "2f3e26a02f41602a",
+          "text": "Very long Fibonacci intervals. They are now capped at the lo"
+        },
+        {
+          "line": 65,
+          "hash": "e17c072dbd9a37be",
+          "text": "Groovy extension descriptor. The descriptor in awaitility-gr"
+        },
+        {
+          "line": 66,
+          "hash": "87ad447e33fa3f11",
+          "text": "Building from source needs Maven 3.6.3 or later."
+        },
+        {
+          "line": 70,
+          "hash": "ee60a7bd011c3a14",
+          "text": "Thanks to everyone who reported issues and sent pull request"
+        },
+        {
+          "line": 72,
+          "hash": "f057f244f4a15ca9",
+          "text": "Jaehong Park for the exponential backoff poll interval and t"
+        },
+        {
+          "line": 73,
+          "hash": "7de8bbfdb3632de7",
+          "text": "Burak KALAYCI for the timeout callback that became onTimeout"
+        },
+        {
+          "line": 74,
+          "hash": "29d3d3f60b58f5f1",
+          "text": "James Agnew for the original timeout message pull request."
+        },
+        {
+          "line": 75,
+          "hash": "65c1fd2ee9b73dd6",
+          "text": "Jonatan Ivanov for the pull request that shaped untilOrTimeo"
+        },
+        {
+          "line": 76,
+          "hash": "0542d15b2ccf080e",
+          "text": "arimu1 for the JavaVersionDetector fix and the new during(.."
+        },
+        {
+          "line": 77,
+          "hash": "1fd3086c5d2cb497",
+          "text": "DragonFSKY for keeping the assertion error as the cause on t"
+        },
+        {
+          "line": 78,
+          "hash": "6c02750f5a3f31f9",
+          "text": "Jaya Dileep for the fieldIn(..) superclass fix and the durin"
+        },
+        {
+          "line": 79,
+          "hash": "8a1aa9e7b5875c85",
+          "text": "Shreya Roy Koneri for the duration formatting fix, and for r"
+        },
+        {
+          "line": 80,
+          "hash": "d8c5448e189a3ba8",
+          "text": "xh123637 for the Fibonacci overflow fix."
+        },
+        {
+          "line": 81,
+          "hash": "ed5a9c388458e509",
+          "text": "Alexander Schmidt for the original pull request for the defa"
+        },
+        {
+          "line": 82,
+          "hash": "8199084c4511c29c",
+          "text": "Piotr P. Karwasz for the original pull request for module na"
+        },
+        {
+          "line": 83,
+          "hash": "3fac04967b986ea3",
+          "text": "Henning Hoefer for the system property defaults."
+        },
+        {
+          "line": 84,
+          "hash": "275085b1ecb68cd2",
+          "text": "Mustafa Ulu for the fail-fast documentation fix."
+        },
+        {
+          "line": 85,
+          "hash": "342fdbe0da4cf31c",
+          "text": "Kurt Alfred Kluever for the README example fix."
+        },
+        {
+          "line": 86,
+          "hash": "e75b23f903c50ca7",
+          "text": "Ian Hundere for the assertj-core upgrade."
+        },
+        {
+          "line": 87,
+          "hash": "1cfe450d088f0f8e",
+          "text": "Ben Manes for spotting the finalizable executor and suggesti"
+        },
+        {
+          "line": 90,
+          "hash": "ddd8ee3f5fc00722",
+          "text": "Refer to the change log."
+        }
+      ],
+      "links": [
+        {
+          "line": 9,
+          "page": "Usage",
+          "anchor": "awaiting-without-throwing-on-timeout"
+        },
+        {
+          "line": 18,
+          "page": "Usage",
+          "anchor": "wait-until-an-exception-is-thrown"
+        },
+        {
+          "line": 24,
+          "page": "Usage",
+          "anchor": "assert-that-a-value-is-maintained"
+        },
+        {
+          "line": 25,
+          "page": "Usage",
+          "anchor": "timeout-message"
+        },
+        {
+          "line": 26,
+          "page": "Usage",
+          "anchor": "run-code-when-an-await-times-out"
+        },
+        {
+          "line": 27,
+          "page": "Usage",
+          "anchor": "fail-fast-reason-with-current-state"
+        },
+        {
+          "line": 28,
+          "page": "Usage",
+          "anchor": "exponential-backoff-poll-interval"
+        },
+        {
+          "line": 29,
+          "page": "Usage",
+          "anchor": "reading-the-default-values"
+        },
+        {
+          "line": 30,
+          "page": "Usage",
+          "anchor": "defaults"
+        },
+        {
+          "line": 31,
+          "page": "Kotlin",
+          "anchor": null
+        }
+      ],
+      "versionHits": [
+        {
+          "line": 1,
+          "kind": "text"
+        },
+        {
+          "line": 5,
+          "kind": "text"
+        },
+        {
+          "line": 49,
+          "kind": "text"
+        }
+      ]
+    },
+    "Scala": {
+      "anchors": [
+        {
+          "id": "example",
+          "text": "Example",
+          "depth": 2,
+          "line": 37
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 3,
+          "lang": "scala",
+          "hash": "11e661199bcd3a83"
+        },
+        {
+          "line": 9,
+          "lang": "scala",
+          "hash": "c771892c4a25d178"
+        },
+        {
+          "line": 29,
+          "lang": "xml",
+          "hash": "f58ad85b0fbb1c30"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "359ac249853e406d",
+          "text": "Awaitility has a Scala API that allows you to write"
+        },
+        {
+          "line": 7,
+          "hash": "7dbe04478bdde671",
+          "text": "What you actually provide is a no argument function that ret"
+        },
+        {
+          "line": 27,
+          "hash": "1292df87f5c1b019",
+          "text": "Use the following Maven dependency:"
+        },
+        {
+          "line": 38,
+          "hash": "236d40cd19873bfc",
+          "text": "Scala example"
+        }
+      ],
+      "links": [],
+      "versionHits": []
+    },
+    "Usage-(Legacy)": {
+      "anchors": [
+        {
+          "id": "contents",
+          "text": "Contents",
+          "depth": 1,
+          "line": 10
+        },
+        {
+          "id": "static-imports",
+          "text": "Static imports",
+          "depth": 1,
+          "line": 39
+        },
+        {
+          "id": "usage-examples",
+          "text": "Usage examples",
+          "depth": 1,
+          "line": 50
+        },
+        {
+          "id": "example-1---simple",
+          "text": "Example 1 - Simple",
+          "depth": 2,
+          "line": 52
+        },
+        {
+          "id": "example-2---better-reuse",
+          "text": "Example 2 - Better reuse",
+          "depth": 2,
+          "line": 83
+        },
+        {
+          "id": "example-3---proxy-based-conditions",
+          "text": "Example 3 - Proxy based conditions",
+          "depth": 2,
+          "line": 115
+        },
+        {
+          "id": "example-4---fields",
+          "text": "Example 4 - Fields",
+          "depth": 2,
+          "line": 135
+        },
+        {
+          "id": "example-5---atomic",
+          "text": "Example 5 - Atomic",
+          "depth": 2,
+          "line": 154
+        },
+        {
+          "id": "example-6---advanced",
+          "text": "Example 6 - Advanced",
+          "depth": 2,
+          "line": 172
+        },
+        {
+          "id": "example-7---java-8",
+          "text": "Example 7 - Java 8",
+          "depth": 2,
+          "line": 187
+        },
+        {
+          "id": "example-8---using-assertj-or-fest-assert",
+          "text": "Example 8 - Using AssertJ or Fest Assert",
+          "depth": 2,
+          "line": 214
+        },
+        {
+          "id": "version-3x-and-above",
+          "text": "Version 3.x and above",
+          "depth": 4,
+          "line": 219
+        },
+        {
+          "id": "version-2x-and-below",
+          "text": "Version 2.x and below",
+          "depth": 4,
+          "line": 225
+        },
+        {
+          "id": "example-9---ignoring-exceptions",
+          "text": "Example 9 - Ignoring Exceptions",
+          "depth": 2,
+          "line": 231
+        },
+        {
+          "id": "example-10---checked-exceptions-in-runnable-lambda-expressions",
+          "text": "Example 10 - Checked exceptions in Runnable lambda expressions",
+          "depth": 2,
+          "line": 257
+        },
+        {
+          "id": "version-3x-and-above-1",
+          "text": "Version 3.x and above",
+          "depth": 4,
+          "line": 279
+        },
+        {
+          "id": "version-2x-and-below-1",
+          "text": "Version 2.x and below",
+          "depth": 4,
+          "line": 283
+        },
+        {
+          "id": "example-11---at-least",
+          "text": "Example 11 - At Least",
+          "depth": 2,
+          "line": 294
+        },
+        {
+          "id": "example-12---ignoring-uncaught-exceptions",
+          "text": "Example 12 - Ignoring uncaught exceptions",
+          "depth": 3,
+          "line": 304
+        },
+        {
+          "id": "thread-handling",
+          "text": "Thread Handling",
+          "depth": 1,
+          "line": 338
+        },
+        {
+          "id": "exception-handling",
+          "text": "Exception handling",
+          "depth": 1,
+          "line": 364
+        },
+        {
+          "id": "deadlock-detection",
+          "text": "Deadlock detection",
+          "depth": 1,
+          "line": 371
+        },
+        {
+          "id": "defaults",
+          "text": "Defaults",
+          "depth": 1,
+          "line": 374
+        },
+        {
+          "id": "polling",
+          "text": "Polling",
+          "depth": 1,
+          "line": 385
+        },
+        {
+          "id": "fixed-poll-interval",
+          "text": "Fixed Poll Interval",
+          "depth": 2,
+          "line": 395
+        },
+        {
+          "id": "fibonacci-poll-interval",
+          "text": "Fibonacci Poll Interval",
+          "depth": 2,
+          "line": 404
+        },
+        {
+          "id": "iterative-poll-interval",
+          "text": "Iterative Poll Interval",
+          "depth": 2,
+          "line": 426
+        },
+        {
+          "id": "custom-poll-interval",
+          "text": "Custom Poll Interval",
+          "depth": 2,
+          "line": 445
+        },
+        {
+          "id": "condition-evaluation-listener",
+          "text": "Condition Evaluation Listener",
+          "depth": 1,
+          "line": 461
+        },
+        {
+          "id": "duration",
+          "text": "Duration",
+          "depth": 1,
+          "line": 486
+        },
+        {
+          "id": "important",
+          "text": "Important",
+          "depth": 1,
+          "line": 494
+        },
+        {
+          "id": "links-and-code-examples",
+          "text": "Links and code examples",
+          "depth": 1,
+          "line": 498
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 55,
+          "lang": "java",
+          "hash": "1a37993a300017c3"
+        },
+        {
+          "line": 61,
+          "lang": "java",
+          "hash": "685e686b7c2c3adb"
+        },
+        {
+          "line": 67,
+          "lang": "java",
+          "hash": "7672fa31bf0e0f80"
+        },
+        {
+          "line": 79,
+          "lang": "java",
+          "hash": "8652b70796f3522e"
+        },
+        {
+          "line": 87,
+          "lang": "java",
+          "hash": "e1f6732d302edbd0"
+        },
+        {
+          "line": 92,
+          "lang": "java",
+          "hash": "2c363134b16c2684"
+        },
+        {
+          "line": 106,
+          "lang": "java",
+          "hash": "ea92117483706729"
+        },
+        {
+          "line": 111,
+          "lang": "java",
+          "hash": "23e2e64e9c5dbe09"
+        },
+        {
+          "line": 118,
+          "lang": "java",
+          "hash": "6766815882788a34"
+        },
+        {
+          "line": 126,
+          "lang": "xml",
+          "hash": "220938462038ea99"
+        },
+        {
+          "line": 138,
+          "lang": "java",
+          "hash": "ec16d4c114001c41"
+        },
+        {
+          "line": 144,
+          "lang": "java",
+          "hash": "99427f80f549f61a"
+        },
+        {
+          "line": 150,
+          "lang": "java",
+          "hash": "1422a5fdae5cb8af"
+        },
+        {
+          "line": 158,
+          "lang": "java",
+          "hash": "ed60e4683e6d228b"
+        },
+        {
+          "line": 166,
+          "lang": "java",
+          "hash": "bbd0d609e6cc3586"
+        },
+        {
+          "line": 174,
+          "lang": "java",
+          "hash": "c46e6393613c5c6a"
+        },
+        {
+          "line": 181,
+          "lang": "java",
+          "hash": "e19cfe0706faa9e5"
+        },
+        {
+          "line": 190,
+          "lang": "java",
+          "hash": "3167efaf5a421448"
+        },
+        {
+          "line": 196,
+          "lang": "java",
+          "hash": "48e2fc61b3e4f15e"
+        },
+        {
+          "line": 202,
+          "lang": "java",
+          "hash": "ac1af4234bc195c3"
+        },
+        {
+          "line": 208,
+          "lang": "java",
+          "hash": "7b7f6bdc67da4197"
+        },
+        {
+          "line": 221,
+          "lang": "java",
+          "hash": "77e6d8116e1ed9dc"
+        },
+        {
+          "line": 227,
+          "lang": "java",
+          "hash": "d880f23dd66aa71f"
+        },
+        {
+          "line": 234,
+          "lang": "java",
+          "hash": "257958628e171138"
+        },
+        {
+          "line": 240,
+          "lang": "java",
+          "hash": "3974cf0850343cda"
+        },
+        {
+          "line": 246,
+          "lang": "java",
+          "hash": "718fe2ac395bba7a"
+        },
+        {
+          "line": 251,
+          "lang": "java",
+          "hash": "a4a3d1db0167ac6a"
+        },
+        {
+          "line": 261,
+          "lang": "java",
+          "hash": "36e2b3ba3102b941"
+        },
+        {
+          "line": 267,
+          "lang": "java",
+          "hash": "b767f3ef5db92fa0"
+        },
+        {
+          "line": 287,
+          "lang": "java",
+          "hash": "2bc7e2a7a89a5da8"
+        },
+        {
+          "line": 298,
+          "lang": "java",
+          "hash": "8d7f254b0f7061c3"
+        },
+        {
+          "line": 308,
+          "lang": "java",
+          "hash": "1beece52b1388cd2"
+        },
+        {
+          "line": 342,
+          "lang": "java",
+          "hash": "c0682355222cc3bd"
+        },
+        {
+          "line": 348,
+          "lang": "java",
+          "hash": "144cefa3c1e7b4e1"
+        },
+        {
+          "line": 357,
+          "lang": "java",
+          "hash": "06d5457590d51754"
+        },
+        {
+          "line": 377,
+          "lang": "java",
+          "hash": "a34262c77ce25384"
+        },
+        {
+          "line": 398,
+          "lang": "java",
+          "hash": "5a2a3f82cdfbe2de"
+        },
+        {
+          "line": 408,
+          "lang": "java",
+          "hash": "fbc0a6f5b398f7ef"
+        },
+        {
+          "line": 414,
+          "lang": "java",
+          "hash": "f4747d7bf8c48f7d"
+        },
+        {
+          "line": 420,
+          "lang": "java",
+          "hash": "67d94367a0fbd378"
+        },
+        {
+          "line": 431,
+          "lang": "java",
+          "hash": "f917bf3b2f3e8274"
+        },
+        {
+          "line": 437,
+          "lang": "java",
+          "hash": "a106a43dcad6cce8"
+        },
+        {
+          "line": 449,
+          "lang": "java",
+          "hash": "60dfd69e84eca8f0"
+        },
+        {
+          "line": 455,
+          "lang": "java",
+          "hash": "d0448dea74a7c45f"
+        },
+        {
+          "line": 463,
+          "lang": "java",
+          "hash": "c4f304bb16b0f0e5"
+        },
+        {
+          "line": 469,
+          "lang": "java",
+          "hash": "ceb77cf943fdaf63"
+        },
+        {
+          "line": 480,
+          "lang": "java",
+          "hash": "6d5657dd5d53731d"
+        },
+        {
+          "line": 489,
+          "lang": "java",
+          "hash": "5b021c9832af641e"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "dea653d49c4677aa",
+          "text": "NOTE: This is the documentation for Awaitility 1.x to 3.x an"
+        },
+        {
+          "line": 3,
+          "hash": "134509b37318fab0",
+          "text": "If you're still using a Java version that is less than 8 the"
+        },
+        {
+          "line": 6,
+          "hash": "f9496e0de0edd64c",
+          "text": "For Scala documentation click here. For Groovy documentation"
+        },
+        {
+          "line": 11,
+          "hash": "c6bddc4a4c7dc0cd",
+          "text": "Static imports"
+        },
+        {
+          "line": 12,
+          "hash": "76250eb91058e0d8",
+          "text": "Usage examples"
+        },
+        {
+          "line": 13,
+          "hash": "3fee95da5ab69ebf",
+          "text": "Simple"
+        },
+        {
+          "line": 14,
+          "hash": "70110b6898a3d0b7",
+          "text": "Better reuse"
+        },
+        {
+          "line": 15,
+          "hash": "2d6253f8d6dc18c3",
+          "text": "Proxy based conditions"
+        },
+        {
+          "line": 16,
+          "hash": "616f48c1db195b6f",
+          "text": "Fields"
+        },
+        {
+          "line": 17,
+          "hash": "3a3cdc6b5e921a57",
+          "text": "Atomic"
+        },
+        {
+          "line": 18,
+          "hash": "9f088dbebd6c3c70",
+          "text": "Advanced"
+        },
+        {
+          "line": 19,
+          "hash": "1fa3a6ee50fe3351",
+          "text": "Java 8"
+        },
+        {
+          "line": 20,
+          "hash": "6688d262af4480d7",
+          "text": "Using AssertJ or Fest Assert"
+        },
+        {
+          "line": 21,
+          "hash": "7edd897d83490ce2",
+          "text": "Ignoring Exceptions"
+        },
+        {
+          "line": 22,
+          "hash": "2b42118467710c9a",
+          "text": "Checked exceptions in Runnable lambda expressions"
+        },
+        {
+          "line": 23,
+          "hash": "0622ffbbf62e02ce",
+          "text": "At Least"
+        },
+        {
+          "line": 24,
+          "hash": "6982d8415b648d88",
+          "text": "Ignoring uncaught exceptions"
+        },
+        {
+          "line": 25,
+          "hash": "cf0a8d6322b4c7ce",
+          "text": "Thread Handling"
+        },
+        {
+          "line": 26,
+          "hash": "1408e071af201b75",
+          "text": "Exception handling"
+        },
+        {
+          "line": 27,
+          "hash": "e58449419ea8ae1e",
+          "text": "Deadlock detection"
+        },
+        {
+          "line": 28,
+          "hash": "610b7468ce69872f",
+          "text": "Defaults"
+        },
+        {
+          "line": 29,
+          "hash": "78736a93bedae5ca",
+          "text": "Polling"
+        },
+        {
+          "line": 30,
+          "hash": "1246fc93bca00b90",
+          "text": "Fixed"
+        },
+        {
+          "line": 31,
+          "hash": "016be0f0bc3aacaa",
+          "text": "Fibonacci"
+        },
+        {
+          "line": 32,
+          "hash": "6eecd9cad5360e2b",
+          "text": "Iterative"
+        },
+        {
+          "line": 33,
+          "hash": "494ca78f7374e46f",
+          "text": "Custom"
+        },
+        {
+          "line": 34,
+          "hash": "919a581d7aadd84a",
+          "text": "Condition Evaluation Listener"
+        },
+        {
+          "line": 35,
+          "hash": "4fc52a3c4c558b51",
+          "text": "Duration"
+        },
+        {
+          "line": 36,
+          "hash": "ddca9a57e6760d26",
+          "text": "Important"
+        },
+        {
+          "line": 37,
+          "hash": "307ef6133c9c7728",
+          "text": "Links and code examples"
+        },
+        {
+          "line": 40,
+          "hash": "8abce4dce406824d",
+          "text": "In order to use Awaitility effectively it's recommended to s"
+        },
+        {
+          "line": 41,
+          "hash": "1280bb1e2c608d78",
+          "text": "org.awaitility.Awaitility.*"
+        },
+        {
+          "line": 43,
+          "hash": "bec42ccabf9bdf39",
+          "text": "It may also be useful to import these methods:"
+        },
+        {
+          "line": 45,
+          "hash": "b5f174deae5cc1b2",
+          "text": "org.awaitility.Duration.*"
+        },
+        {
+          "line": 46,
+          "hash": "acab9dd05fe26cc7",
+          "text": "java.util.concurrent.TimeUnit.*"
+        },
+        {
+          "line": 47,
+          "hash": "e43afdea62e9b52f",
+          "text": "org.hamcrest.Matchers.*"
+        },
+        {
+          "line": 48,
+          "hash": "2405e23c9b715b88",
+          "text": "org.junit.Assert.*"
+        },
+        {
+          "line": 53,
+          "hash": "f69f29482b157276",
+          "text": "Let's assume that we send a \"add user\" message to our asynch"
+        },
+        {
+          "line": 59,
+          "hash": "356bc89ba5cd9c36",
+          "text": "In your test case Awaitility can help you to easily verify t"
+        },
+        {
+          "line": 65,
+          "hash": "40bee47efb29f49e",
+          "text": "newUserIsAdded is a method that you implement yourself in yo"
+        },
+        {
+          "line": 77,
+          "hash": "a88f582d5e8a09af",
+          "text": "By default Awaitility will wait for 10 seconds and if the si"
+        },
+        {
+          "line": 85,
+          "hash": "529edbf9b4b2305d",
+          "text": "Awaitility also supports splitting up the condition into a s"
+        },
+        {
+          "line": 91,
+          "hash": "164ef1626cbafa3e",
+          "text": "The userRepositorySize method is now a Callable of type Inte"
+        },
+        {
+          "line": 102,
+          "hash": "a118c815b0580e22",
+          "text": "equalTo is a standard Hamcrest matcher specifiying the match"
+        },
+        {
+          "line": 104,
+          "hash": "a3170424652ecd63",
+          "text": "Now we could reuse the userRepositorySize in a different tes"
+        },
+        {
+          "line": 110,
+          "hash": "130f019650466508",
+          "text": "We now reuse the userRepositorySize supplier and simply upda"
+        },
+        {
+          "line": 116,
+          "hash": "a6273ccde2b76b45",
+          "text": "It's also possible to achieve the same result by building up"
+        },
+        {
+          "line": 122,
+          "hash": "57ecb10c3d33226a",
+          "text": "to is method in org.awaitility.proxy.AwaitilityClassProxy wh"
+        },
+        {
+          "line": 124,
+          "hash": "6bedfb4d65a2eb13",
+          "text": "Important: As of version 3.0.0 proxy conditions are not a pa"
+        },
+        {
+          "line": 136,
+          "hash": "7e51e14ee6c0ae1c",
+          "text": "You can also build the suppling part by referring to a field"
+        },
+        {
+          "line": 142,
+          "hash": "533fd7aab37e48dc",
+          "text": "or:"
+        },
+        {
+          "line": 148,
+          "hash": "533fd7aab37e48dc",
+          "text": "or:"
+        },
+        {
+          "line": 156,
+          "hash": "68b1389102a65d13",
+          "text": "If you're using Atomic structures Awaitility provides a simp"
+        },
+        {
+          "line": 164,
+          "hash": "653309c204de3330",
+          "text": "Waiting for an AtomicBoolean is even simpler:"
+        },
+        {
+          "line": 173,
+          "hash": "432905aae0d00069",
+          "text": "Use a poll interval of 100 milliseconds with an initial dela"
+        },
+        {
+          "line": 179,
+          "hash": "98a6693816bfa13f",
+          "text": "As of 3.1.2 you can also specify an alias like this:"
+        },
+        {
+          "line": 185,
+          "hash": "52a4e6c4fd7adfad",
+          "text": "To use a non-fixed poll interval refer to the poll interval "
+        },
+        {
+          "line": 188,
+          "hash": "f02ba58bf7595351",
+          "text": "If you're using Java 8 you can also use lambda expressions i"
+        },
+        {
+          "line": 194,
+          "hash": "6b04e773290259ed",
+          "text": "Or method references:"
+        },
+        {
+          "line": 200,
+          "hash": "5a90c21f8af3381b",
+          "text": "Or a combination of method references and Hamcrest matchers:"
+        },
+        {
+          "line": 206,
+          "hash": "c380100ff8b3dbef",
+          "text": "As of version 3.1.1 you can also use a predicate:"
+        },
+        {
+          "line": 212,
+          "hash": "94104216aa080f10",
+          "text": "For examples refer to the Jayway team blog."
+        },
+        {
+          "line": 216,
+          "hash": "fbfa394550a092ab",
+          "text": "Starting from version 1.6.0 you can use AssertJ or Fest Asse"
+        },
+        {
+          "line": 232,
+          "hash": "5689fe9371de3a56",
+          "text": "As of Awaitility 1.6.5 you can choose to ignore exceptions w"
+        },
+        {
+          "line": 238,
+          "hash": "7de20014d5dd66f3",
+          "text": "This instruct Awaitility to ignore all caught exceptions dur"
+        },
+        {
+          "line": 244,
+          "hash": "dd20a676fd06f4b2",
+          "text": "or using a Hamcrest matcher:"
+        },
+        {
+          "line": 249,
+          "hash": "0f75d2fa803cebe1",
+          "text": "or a predicate (Java 8):"
+        },
+        {
+          "line": 255,
+          "hash": "4d087ac390910c2c",
+          "text": "As of version 3.0.0 you can also ignore instances of Throwab"
+        },
+        {
+          "line": 259,
+          "hash": "5099bdd5d84051cf",
+          "text": "A Runnable interface in Java doesn't allow you to throw chec"
+        },
+        {
+          "line": 265,
+          "hash": "1c4db68a27602a5b",
+          "text": "that may throw an exception, you also have to catch this exc"
+        },
+        {
+          "line": 277,
+          "hash": "950f8a459814e121",
+          "text": "This is very verbose so Awaitility has a way of improving th"
+        },
+        {
+          "line": 281,
+          "hash": "bd141442815cca05",
+          "text": "In Awaitility 3.x the until method was renamed to untilAsser"
+        },
+        {
+          "line": 285,
+          "hash": "02fc0a7768cd17ba",
+          "text": "Awaitility 1.7.0 introduces a helper method called matches t"
+        },
+        {
+          "line": 291,
+          "hash": "7a09676fd1b12eb0",
+          "text": "which significantly reduces the boiler-plate code and improv"
+        },
+        {
+          "line": 296,
+          "hash": "ff75ec124889154d",
+          "text": "As of version 2.0.0 you can instruct Awaitility wait at leas"
+        },
+        {
+          "line": 302,
+          "hash": "37bef31cee98b90b",
+          "text": "In case the condition is fulfilled before the duration speci"
+        },
+        {
+          "line": 306,
+          "hash": "b13a515e6a85c3cb",
+          "text": "If you're migrating code from using Thread.sleep(..) to Awai"
+        },
+        {
+          "line": 340,
+          "hash": "0ccc77ec3008ace5",
+          "text": "Awaitility 3.0.0 introduced a more fine-grained way for conf"
+        },
+        {
+          "line": 346,
+          "hash": "0391580cc6479e03",
+          "text": "another way is to specify an ExecutorService:"
+        },
+        {
+          "line": 353,
+          "hash": "53a5ee9d44739f27",
+          "text": "This is useful for example if you need to wait for condition"
+        },
+        {
+          "line": 355,
+          "hash": "02f722a1e4ac594e",
+          "text": "In some situations it's important to be able to instruct Awa"
+        },
+        {
+          "line": 361,
+          "hash": "56af7584d74fc139",
+          "text": "This is an advanced feature and you should be careful when c"
+        },
+        {
+          "line": 365,
+          "hash": "511dfa1db3df35cc",
+          "text": "By default Awaitility catches uncaught throwables in all thr"
+        },
+        {
+          "line": 367,
+          "hash": "a6c1544baab7f695",
+          "text": "You can choose to ignore certain exceptions or throwables, s"
+        },
+        {
+          "line": 369,
+          "hash": "5cf47bf4ff702522",
+          "text": "If you don't need to catch exceptions in all threads you can"
+        },
+        {
+          "line": 372,
+          "hash": "ece39eea5db09f09",
+          "text": "Awaitility 1.6.2 automatically detect deadlocks and associat"
+        },
+        {
+          "line": 375,
+          "hash": "6dadbc7e12b73fe0",
+          "text": "If you don't specify any timeout Awaitility will wait for 10"
+        },
+        {
+          "line": 383,
+          "hash": "ba844f61f191b6a9",
+          "text": "You can also reset back to the default values using Awaitili"
+        },
+        {
+          "line": 387,
+          "hash": "8b5747d603981abf",
+          "text": "Awaitility 1.7.0 introduced non-fixed poll intervals complem"
+        },
+        {
+          "line": 389,
+          "hash": "10a3e854b86926d4",
+          "text": "Note that since Awaitility uses polling to verify that a con"
+        },
+        {
+          "line": 391,
+          "hash": "2b7473553add7bae",
+          "text": "Also note that Duration.ZERO is used as start value for all "
+        },
+        {
+          "line": 393,
+          "hash": "3c87939bf7ffa784",
+          "text": "Have a look at this blog for additional details."
+        },
+        {
+          "line": 396,
+          "hash": "f21432f1c2c06582",
+          "text": "This is the default poll interval mechanism of Awaitilty. Wh"
+        },
+        {
+          "line": 402,
+          "hash": "cad08646f68f8165",
+          "text": "Awaitility will use a FixedPollInterval. This means that Awa"
+        },
+        {
+          "line": 406,
+          "hash": "15180d3279e21f80",
+          "text": "The FibonacciPollInterval generates a non-linear poll interv"
+        },
+        {
+          "line": 412,
+          "hash": "e64f039d7915076e",
+          "text": "where fibonacci is statically imported from org.awaitility.p"
+        },
+        {
+          "line": 418,
+          "hash": "8339309583849480",
+          "text": "Or a bit more english-like:"
+        },
+        {
+          "line": 424,
+          "hash": "e27eaf6e7a220960",
+          "text": "Offset means that the fibonacci sequence is started from thi"
+        },
+        {
+          "line": 428,
+          "hash": "a88e6053ccb30b3c",
+          "text": "A poll interval that is generated by a function and a start "
+        },
+        {
+          "line": 435,
+          "hash": "2d1d5e15bd0fd707",
+          "text": "or a bit more english-like:"
+        },
+        {
+          "line": 441,
+          "hash": "e1eb765f486052d5",
+          "text": "This generates a poll interval sequence that looks like this"
+        },
+        {
+          "line": 443,
+          "hash": "fa424b75959bbe81",
+          "text": "Note that if you specify a poll delay this delay will take p"
+        },
+        {
+          "line": 447,
+          "hash": "10e66343b6bac95c",
+          "text": "It's possible to roll your own poll interval by implementing"
+        },
+        {
+          "line": 453,
+          "hash": "cae736b06684a7fa",
+          "text": "In this example we create a PollInterval that is implemented"
+        },
+        {
+          "line": 459,
+          "hash": "e50899d7ef8a79b2",
+          "text": "I most cases it shouldn't be necessary to implement a poll i"
+        },
+        {
+          "line": 462,
+          "hash": "53a9ca48feb347e1",
+          "text": "Awaitility 1.6.1 introduced the concept of Condition Evaluat"
+        },
+        {
+          "line": 468,
+          "hash": "ef1069625355e844",
+          "text": "will print the following to the console:"
+        },
+        {
+          "line": 478,
+          "hash": "5a27e787f97159ff",
+          "text": "There's a built-in ConditionEvaluationListener for logging c"
+        },
+        {
+          "line": 484,
+          "hash": "b6e1c1faa08d37cb",
+          "text": "Note that Awaitility 1.6.1 only support Hamcrest-based condi"
+        },
+        {
+          "line": 487,
+          "hash": "f3c9a3f31821d1ec",
+          "text": "Awaitility provides a Duration class that contains some pred"
+        },
+        {
+          "line": 492,
+          "hash": "1ff64ecc82abd44c",
+          "text": "which will return a new Duration of 5017 milliseconds. Note "
+        },
+        {
+          "line": 495,
+          "hash": "096d0cb371363c07",
+          "text": "Awaitility does nothing to ensure thread safety or thread sy"
+        },
+        {
+          "line": 499,
+          "hash": "748e3960b33193ca",
+          "text": "Awaitility test case"
+        },
+        {
+          "line": 500,
+          "hash": "82d044e7547b2317",
+          "text": "Awaitility test case Java 8"
+        },
+        {
+          "line": 501,
+          "hash": "f2620c0b1d204811",
+          "text": "Field supplier test case"
+        },
+        {
+          "line": 502,
+          "hash": "1fdf012c1089e4bc",
+          "text": "Atomic test case"
+        },
+        {
+          "line": 503,
+          "hash": "33478a44a012c29b",
+          "text": "Presentation from Jayway's KHelg 2011"
+        }
+      ],
+      "links": [
+        {
+          "line": 1,
+          "page": "Usage",
+          "anchor": null
+        },
+        {
+          "line": 6,
+          "page": "Scala",
+          "anchor": null
+        },
+        {
+          "line": 7,
+          "page": "Groovy",
+          "anchor": null
+        },
+        {
+          "line": 8,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 11,
+          "page": null,
+          "anchor": "static-imports"
+        },
+        {
+          "line": 12,
+          "page": null,
+          "anchor": "usage-examples"
+        },
+        {
+          "line": 13,
+          "page": null,
+          "anchor": "example-1---simple"
+        },
+        {
+          "line": 14,
+          "page": null,
+          "anchor": "example-2---better-reuse"
+        },
+        {
+          "line": 15,
+          "page": null,
+          "anchor": "example-3---proxy-based-conditions"
+        },
+        {
+          "line": 16,
+          "page": null,
+          "anchor": "example-4---fields"
+        },
+        {
+          "line": 17,
+          "page": null,
+          "anchor": "example-5---atomic"
+        },
+        {
+          "line": 18,
+          "page": null,
+          "anchor": "example-6---advanced"
+        },
+        {
+          "line": 19,
+          "page": null,
+          "anchor": "example-7---java-8"
+        },
+        {
+          "line": 20,
+          "page": null,
+          "anchor": "example-8---using-assertj-or-fest-assert"
+        },
+        {
+          "line": 21,
+          "page": null,
+          "anchor": "example-9---ignoring-exceptions"
+        },
+        {
+          "line": 22,
+          "page": null,
+          "anchor": "example-10---checked-exceptions-in-runnable-lambda-expressions"
+        },
+        {
+          "line": 23,
+          "page": null,
+          "anchor": "example-11---at-least"
+        },
+        {
+          "line": 24,
+          "page": null,
+          "anchor": "example-12---ignoring-uncaught-exceptions"
+        },
+        {
+          "line": 25,
+          "page": null,
+          "anchor": "thread-handling"
+        },
+        {
+          "line": 26,
+          "page": null,
+          "anchor": "exception-handling"
+        },
+        {
+          "line": 27,
+          "page": null,
+          "anchor": "deadlock-detection"
+        },
+        {
+          "line": 28,
+          "page": null,
+          "anchor": "defaults"
+        },
+        {
+          "line": 29,
+          "page": null,
+          "anchor": "polling"
+        },
+        {
+          "line": 30,
+          "page": null,
+          "anchor": "fixed-poll-interval"
+        },
+        {
+          "line": 31,
+          "page": null,
+          "anchor": "fibonacci-poll-interval"
+        },
+        {
+          "line": 32,
+          "page": null,
+          "anchor": "iterative-poll-interval"
+        },
+        {
+          "line": 33,
+          "page": null,
+          "anchor": "custom-poll-interval"
+        },
+        {
+          "line": 34,
+          "page": null,
+          "anchor": "condition-evaluation-listener"
+        },
+        {
+          "line": 35,
+          "page": null,
+          "anchor": "duration"
+        },
+        {
+          "line": 36,
+          "page": null,
+          "anchor": "important"
+        },
+        {
+          "line": 37,
+          "page": null,
+          "anchor": "links-and-code-examples"
+        },
+        {
+          "line": 185,
+          "page": null,
+          "anchor": "polling"
+        },
+        {
+          "line": 367,
+          "page": null,
+          "anchor": "example-9---ignoring-exceptions"
+        },
+        {
+          "line": 369,
+          "page": null,
+          "anchor": "example-12---ignoring-uncaught-exceptions"
+        },
+        {
+          "line": 459,
+          "page": null,
+          "anchor": "iterative-poll-interval"
+        },
+        {
+          "line": 492,
+          "page": null,
+          "anchor": "polling"
+        }
+      ],
+      "versionHits": []
+    },
+    "Usage": {
+      "anchors": [
+        {
+          "id": "contents",
+          "text": "Contents",
+          "depth": 1,
+          "line": 11
+        },
+        {
+          "id": "static-imports",
+          "text": "Static imports",
+          "depth": 1,
+          "line": 47
+        },
+        {
+          "id": "usage-examples",
+          "text": "Usage examples",
+          "depth": 1,
+          "line": 58
+        },
+        {
+          "id": "simple",
+          "text": "Simple",
+          "depth": 2,
+          "line": 60
+        },
+        {
+          "id": "example-1---simple",
+          "text": null,
+          "depth": null,
+          "line": 60
+        },
+        {
+          "id": "reusing-conditions",
+          "text": "Reusing Conditions",
+          "depth": 2,
+          "line": 93
+        },
+        {
+          "id": "example-2---better-reuse",
+          "text": null,
+          "depth": null,
+          "line": 93
+        },
+        {
+          "id": "fields",
+          "text": "Fields",
+          "depth": 2,
+          "line": 127
+        },
+        {
+          "id": "example-4---fields",
+          "text": null,
+          "depth": null,
+          "line": 127
+        },
+        {
+          "id": "atomic-adders-and-accumulators",
+          "text": "Atomic, Adders and Accumulators",
+          "depth": 2,
+          "line": 146
+        },
+        {
+          "id": "example-5---atomic",
+          "text": null,
+          "depth": null,
+          "line": 146
+        },
+        {
+          "id": "advanced",
+          "text": "Advanced",
+          "depth": 2,
+          "line": 195
+        },
+        {
+          "id": "example-6---advanced",
+          "text": null,
+          "depth": null,
+          "line": 195
+        },
+        {
+          "id": "timeout-message",
+          "text": "Timeout message",
+          "depth": 3,
+          "line": 210
+        },
+        {
+          "id": "lambdas",
+          "text": "Lambdas",
+          "depth": 2,
+          "line": 240
+        },
+        {
+          "id": "example-7---java-8",
+          "text": null,
+          "depth": null,
+          "line": 240
+        },
+        {
+          "id": "using-assertj-or-fest-assert",
+          "text": "Using AssertJ or Fest Assert",
+          "depth": 2,
+          "line": 267
+        },
+        {
+          "id": "example-8---using-assertj-or-fest-assert",
+          "text": null,
+          "depth": null,
+          "line": 267
+        },
+        {
+          "id": "ignoring-exceptions",
+          "text": "Ignoring Exceptions",
+          "depth": 2,
+          "line": 281
+        },
+        {
+          "id": "example-9---ignoring-exceptions",
+          "text": null,
+          "depth": null,
+          "line": 281
+        },
+        {
+          "id": "checked-exceptions-in-runnable-lambda-expressions",
+          "text": "Checked exceptions in Runnable lambda expressions",
+          "depth": 2,
+          "line": 307
+        },
+        {
+          "id": "example-10---checked-exceptions-in-runnable-lambda-expressions",
+          "text": null,
+          "depth": null,
+          "line": 307
+        },
+        {
+          "id": "at-least",
+          "text": "At Least",
+          "depth": 2,
+          "line": 333
+        },
+        {
+          "id": "example-11---at-least",
+          "text": null,
+          "depth": null,
+          "line": 333
+        },
+        {
+          "id": "ignoring-uncaught-exceptions",
+          "text": "Ignoring uncaught exceptions",
+          "depth": 3,
+          "line": 343
+        },
+        {
+          "id": "example-12---ignoring-uncaught-exceptions",
+          "text": null,
+          "depth": null,
+          "line": 343
+        },
+        {
+          "id": "assert-that-a-value-is-maintained",
+          "text": "Assert that a value is maintained",
+          "depth": 3,
+          "line": 377
+        },
+        {
+          "id": "assert-that-a-value-is-maintained",
+          "text": null,
+          "depth": null,
+          "line": 377
+        },
+        {
+          "id": "how-during-and-the-timeout-work-together",
+          "text": "How during and the timeout work together",
+          "depth": 4,
+          "line": 387
+        },
+        {
+          "id": "make-sure-something-does-not-happen",
+          "text": "Make sure something does not happen",
+          "depth": 4,
+          "line": 420
+        },
+        {
+          "id": "wait-until-an-exception-is-thrown",
+          "text": "Wait until an exception is thrown",
+          "depth": 2,
+          "line": 432
+        },
+        {
+          "id": "awaiting-without-throwing-on-timeout",
+          "text": "Awaiting without throwing on timeout",
+          "depth": 2,
+          "line": 481
+        },
+        {
+          "id": "thread-handling",
+          "text": "Thread Handling",
+          "depth": 1,
+          "line": 525
+        },
+        {
+          "id": "exception-handling",
+          "text": "Exception handling",
+          "depth": 1,
+          "line": 551
+        },
+        {
+          "id": "how-uncaught-exceptions-are-caught-and-parallel-tests",
+          "text": "How uncaught exceptions are caught, and parallel tests",
+          "depth": 2,
+          "line": 558
+        },
+        {
+          "id": "deadlock-detection",
+          "text": "Deadlock detection",
+          "depth": 1,
+          "line": 567
+        },
+        {
+          "id": "awaiting-in-a-static-initializer",
+          "text": "Awaiting in a static initializer",
+          "depth": 2,
+          "line": 570
+        },
+        {
+          "id": "defaults",
+          "text": "Defaults",
+          "depth": 1,
+          "line": 587
+        },
+        {
+          "id": "reading-the-default-values",
+          "text": "Reading the default values",
+          "depth": 2,
+          "line": 608
+        },
+        {
+          "id": "durations",
+          "text": "Durations",
+          "depth": 1,
+          "line": 640
+        },
+        {
+          "id": "polling",
+          "text": "Polling",
+          "depth": 1,
+          "line": 662
+        },
+        {
+          "id": "fixed-poll-interval",
+          "text": "Fixed Poll Interval",
+          "depth": 2,
+          "line": 670
+        },
+        {
+          "id": "fibonacci-poll-interval",
+          "text": "Fibonacci Poll Interval",
+          "depth": 2,
+          "line": 679
+        },
+        {
+          "id": "exponential-backoff-poll-interval",
+          "text": "Exponential Backoff Poll Interval",
+          "depth": 2,
+          "line": 701
+        },
+        {
+          "id": "iterative-poll-interval",
+          "text": "Iterative Poll Interval",
+          "depth": 2,
+          "line": 723
+        },
+        {
+          "id": "custom-poll-interval",
+          "text": "Custom Poll Interval",
+          "depth": 2,
+          "line": 742
+        },
+        {
+          "id": "condition-evaluation-listener",
+          "text": "Condition Evaluation Listener",
+          "depth": 1,
+          "line": 758
+        },
+        {
+          "id": "run-code-when-an-await-times-out",
+          "text": "Run code when an await times out",
+          "depth": 1,
+          "line": 800
+        },
+        {
+          "id": "fail-fast-conditions",
+          "text": "Fail-Fast Conditions",
+          "depth": 1,
+          "line": 840
+        },
+        {
+          "id": "fail-fast-reason-with-current-state",
+          "text": "Fail-fast reason with current state",
+          "depth": 2,
+          "line": 877
+        },
+        {
+          "id": "android",
+          "text": "Android",
+          "depth": 1,
+          "line": 910
+        },
+        {
+          "id": "important",
+          "text": "Important",
+          "depth": 1,
+          "line": 914
+        },
+        {
+          "id": "links-and-code-examples",
+          "text": "Links and code examples",
+          "depth": 1,
+          "line": 918
+        }
+      ],
+      "codeBlocks": [
+        {
+          "line": 63,
+          "lang": "java",
+          "hash": "1a37993a300017c3"
+        },
+        {
+          "line": 69,
+          "lang": "java",
+          "hash": "685e686b7c2c3adb"
+        },
+        {
+          "line": 75,
+          "lang": "java",
+          "hash": "258789d9330def71"
+        },
+        {
+          "line": 83,
+          "lang": "java",
+          "hash": "732579259fbad58d"
+        },
+        {
+          "line": 89,
+          "lang": "java",
+          "hash": "8652b70796f3522e"
+        },
+        {
+          "line": 97,
+          "lang": "java",
+          "hash": "e1f6732d302edbd0"
+        },
+        {
+          "line": 102,
+          "lang": "java",
+          "hash": "6501bb114700def9"
+        },
+        {
+          "line": 112,
+          "lang": "java",
+          "hash": "ea92117483706729"
+        },
+        {
+          "line": 117,
+          "lang": "java",
+          "hash": "23e2e64e9c5dbe09"
+        },
+        {
+          "line": 123,
+          "lang": "java",
+          "hash": "f8f280eef95af354"
+        },
+        {
+          "line": 130,
+          "lang": "java",
+          "hash": "ec16d4c114001c41"
+        },
+        {
+          "line": 136,
+          "lang": "java",
+          "hash": "99427f80f549f61a"
+        },
+        {
+          "line": 142,
+          "lang": "java",
+          "hash": "1422a5fdae5cb8af"
+        },
+        {
+          "line": 150,
+          "lang": "java",
+          "hash": "ed60e4683e6d228b"
+        },
+        {
+          "line": 158,
+          "lang": "java",
+          "hash": "6deae1579acf2fd1"
+        },
+        {
+          "line": 166,
+          "lang": "java",
+          "hash": "bbd0d609e6cc3586"
+        },
+        {
+          "line": 174,
+          "lang": "java",
+          "hash": "c2bdbe55051d8956"
+        },
+        {
+          "line": 180,
+          "lang": "java",
+          "hash": "1d6113c6016186a6"
+        },
+        {
+          "line": 186,
+          "lang": "java",
+          "hash": "4e1814d507ae3609"
+        },
+        {
+          "line": 191,
+          "lang": "java",
+          "hash": "d6d6946583daf462"
+        },
+        {
+          "line": 197,
+          "lang": "java",
+          "hash": "676f14d3a4029e02"
+        },
+        {
+          "line": 204,
+          "lang": "java",
+          "hash": "e19cfe0706faa9e5"
+        },
+        {
+          "line": 214,
+          "lang": "java",
+          "hash": "e05944e33cb7ad90"
+        },
+        {
+          "line": 222,
+          "lang": null,
+          "hash": "4c373c53921f0da2"
+        },
+        {
+          "line": 243,
+          "lang": "java",
+          "hash": "3167efaf5a421448"
+        },
+        {
+          "line": 249,
+          "lang": "java",
+          "hash": "48e2fc61b3e4f15e"
+        },
+        {
+          "line": 255,
+          "lang": "java",
+          "hash": "ac1af4234bc195c3"
+        },
+        {
+          "line": 261,
+          "lang": "java",
+          "hash": "7b7f6bdc67da4197"
+        },
+        {
+          "line": 271,
+          "lang": "java",
+          "hash": "77e6d8116e1ed9dc"
+        },
+        {
+          "line": 277,
+          "lang": "java",
+          "hash": "d74ff16c0d7c311e"
+        },
+        {
+          "line": 284,
+          "lang": "java",
+          "hash": "257958628e171138"
+        },
+        {
+          "line": 290,
+          "lang": "java",
+          "hash": "3974cf0850343cda"
+        },
+        {
+          "line": 296,
+          "lang": "java",
+          "hash": "718fe2ac395bba7a"
+        },
+        {
+          "line": 301,
+          "lang": "java",
+          "hash": "a4a3d1db0167ac6a"
+        },
+        {
+          "line": 311,
+          "lang": "java",
+          "hash": "36e2b3ba3102b941"
+        },
+        {
+          "line": 317,
+          "lang": "java",
+          "hash": "b767f3ef5db92fa0"
+        },
+        {
+          "line": 329,
+          "lang": "java",
+          "hash": "9f347a1592ea4619"
+        },
+        {
+          "line": 337,
+          "lang": "java",
+          "hash": "8d7f254b0f7061c3"
+        },
+        {
+          "line": 347,
+          "lang": "java",
+          "hash": "1beece52b1388cd2"
+        },
+        {
+          "line": 381,
+          "lang": "java",
+          "hash": "b299d6069793b950"
+        },
+        {
+          "line": 395,
+          "lang": "java",
+          "hash": "d403564c69bd3175"
+        },
+        {
+          "line": 403,
+          "lang": "java",
+          "hash": "533e8e96f9f8328f"
+        },
+        {
+          "line": 410,
+          "lang": null,
+          "hash": "2469477c3e118327"
+        },
+        {
+          "line": 424,
+          "lang": "java",
+          "hash": "648d9c340f8e9e38"
+        },
+        {
+          "line": 436,
+          "lang": "java",
+          "hash": "7273ad0a7ab0fdb1"
+        },
+        {
+          "line": 453,
+          "lang": "java",
+          "hash": "b39903c24cff0b69"
+        },
+        {
+          "line": 459,
+          "lang": "java",
+          "hash": "50d369c535c25f96"
+        },
+        {
+          "line": 467,
+          "lang": null,
+          "hash": "abfc195d10ed3f76"
+        },
+        {
+          "line": 475,
+          "lang": "java",
+          "hash": "395a132113ee85f4"
+        },
+        {
+          "line": 485,
+          "lang": "java",
+          "hash": "35ec343f9853d5ac"
+        },
+        {
+          "line": 506,
+          "lang": "java",
+          "hash": "1577f971454c8543"
+        },
+        {
+          "line": 529,
+          "lang": "java",
+          "hash": "c0682355222cc3bd"
+        },
+        {
+          "line": 535,
+          "lang": "java",
+          "hash": "144cefa3c1e7b4e1"
+        },
+        {
+          "line": 544,
+          "lang": "java",
+          "hash": "06d5457590d51754"
+        },
+        {
+          "line": 574,
+          "lang": "java",
+          "hash": "a03b175cb6d77129"
+        },
+        {
+          "line": 590,
+          "lang": "java",
+          "hash": "a34262c77ce25384"
+        },
+        {
+          "line": 598,
+          "lang": "text",
+          "hash": "f82986cb178242e3"
+        },
+        {
+          "line": 612,
+          "lang": "java",
+          "hash": "245ecefb8441074e"
+        },
+        {
+          "line": 624,
+          "lang": "java",
+          "hash": "aaaabcc1dcdfd4b5"
+        },
+        {
+          "line": 648,
+          "lang": "java",
+          "hash": "3e88bfc4c3d01cee"
+        },
+        {
+          "line": 654,
+          "lang": "java",
+          "hash": "4e70a3d227e349fe"
+        },
+        {
+          "line": 673,
+          "lang": "java",
+          "hash": "5a2a3f82cdfbe2de"
+        },
+        {
+          "line": 683,
+          "lang": "java",
+          "hash": "fbc0a6f5b398f7ef"
+        },
+        {
+          "line": 689,
+          "lang": "java",
+          "hash": "f4747d7bf8c48f7d"
+        },
+        {
+          "line": 695,
+          "lang": "java",
+          "hash": "67d94367a0fbd378"
+        },
+        {
+          "line": 705,
+          "lang": "java",
+          "hash": "030e00e76cc80e52"
+        },
+        {
+          "line": 717,
+          "lang": "java",
+          "hash": "d648c931e84a6d2a"
+        },
+        {
+          "line": 728,
+          "lang": "java",
+          "hash": "bb413ba336f7fa32"
+        },
+        {
+          "line": 734,
+          "lang": "java",
+          "hash": "ab42d33564ec7181"
+        },
+        {
+          "line": 746,
+          "lang": "java",
+          "hash": "f8406f3425eeefe8"
+        },
+        {
+          "line": 752,
+          "lang": "java",
+          "hash": "326706e765d2e258"
+        },
+        {
+          "line": 760,
+          "lang": "java",
+          "hash": "647690d44e3f63fc"
+        },
+        {
+          "line": 766,
+          "lang": "java",
+          "hash": "ceb77cf943fdaf63"
+        },
+        {
+          "line": 777,
+          "lang": "java",
+          "hash": "6d5657dd5d53731d"
+        },
+        {
+          "line": 792,
+          "lang": "java",
+          "hash": "9c2c0fa9f9cb323f"
+        },
+        {
+          "line": 804,
+          "lang": "java",
+          "hash": "20c5f93b9627b157"
+        },
+        {
+          "line": 812,
+          "lang": "java",
+          "hash": "ab91c87afc769d74"
+        },
+        {
+          "line": 844,
+          "lang": "java",
+          "hash": "0ae8b448d742a8f2"
+        },
+        {
+          "line": 854,
+          "lang": "java",
+          "hash": "ad9ee5805cf1466d"
+        },
+        {
+          "line": 860,
+          "lang": "java",
+          "hash": "b8f271a066ff90ff"
+        },
+        {
+          "line": 872,
+          "lang": "java",
+          "hash": "9e4623dac36a4df6"
+        },
+        {
+          "line": 881,
+          "lang": "java",
+          "hash": "07616a3eb89fbbb4"
+        },
+        {
+          "line": 893,
+          "lang": "java",
+          "hash": "1005ef81fbda8f93"
+        }
+      ],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "f9d9880785d5f847",
+          "text": "This is the documentation for Awaitility 4.x and above. For "
+        },
+        {
+          "line": 5,
+          "hash": "f9496e0de0edd64c",
+          "text": "For Scala documentation click here. For Groovy documentation"
+        },
+        {
+          "line": 12,
+          "hash": "c6bddc4a4c7dc0cd",
+          "text": "Static imports"
+        },
+        {
+          "line": 13,
+          "hash": "76250eb91058e0d8",
+          "text": "Usage examples"
+        },
+        {
+          "line": 14,
+          "hash": "3fee95da5ab69ebf",
+          "text": "Simple"
+        },
+        {
+          "line": 15,
+          "hash": "749bc3970df7e59e",
+          "text": "Reusing Conditions"
+        },
+        {
+          "line": 16,
+          "hash": "616f48c1db195b6f",
+          "text": "Fields"
+        },
+        {
+          "line": 17,
+          "hash": "26db9cd1b58f4c28",
+          "text": "Atomic, Adders and Accumulators"
+        },
+        {
+          "line": 18,
+          "hash": "9f088dbebd6c3c70",
+          "text": "Advanced"
+        },
+        {
+          "line": 19,
+          "hash": "796587b5e31735fb",
+          "text": "Timeout message"
+        },
+        {
+          "line": 20,
+          "hash": "96a25d1abb140844",
+          "text": "Lambdas"
+        },
+        {
+          "line": 21,
+          "hash": "6688d262af4480d7",
+          "text": "Using AssertJ or Fest Assert"
+        },
+        {
+          "line": 22,
+          "hash": "7edd897d83490ce2",
+          "text": "Ignoring Exceptions"
+        },
+        {
+          "line": 23,
+          "hash": "2b42118467710c9a",
+          "text": "Checked exceptions in Runnable lambda expressions"
+        },
+        {
+          "line": 24,
+          "hash": "0622ffbbf62e02ce",
+          "text": "At Least"
+        },
+        {
+          "line": 25,
+          "hash": "6982d8415b648d88",
+          "text": "Ignoring uncaught exceptions"
+        },
+        {
+          "line": 26,
+          "hash": "43384e6a41dbdb75",
+          "text": "Assert that a value is maintained (during)"
+        },
+        {
+          "line": 27,
+          "hash": "0169954c173eff04",
+          "text": "Wait until an exception is thrown"
+        },
+        {
+          "line": 28,
+          "hash": "11fea803f06c05b0",
+          "text": "Awaiting without throwing on timeout"
+        },
+        {
+          "line": 29,
+          "hash": "cf0a8d6322b4c7ce",
+          "text": "Thread Handling"
+        },
+        {
+          "line": 30,
+          "hash": "1408e071af201b75",
+          "text": "Exception handling"
+        },
+        {
+          "line": 31,
+          "hash": "e58449419ea8ae1e",
+          "text": "Deadlock detection"
+        },
+        {
+          "line": 32,
+          "hash": "610b7468ce69872f",
+          "text": "Defaults"
+        },
+        {
+          "line": 33,
+          "hash": "0e5672ed19fbb67f",
+          "text": "Durations"
+        },
+        {
+          "line": 34,
+          "hash": "78736a93bedae5ca",
+          "text": "Polling"
+        },
+        {
+          "line": 35,
+          "hash": "1246fc93bca00b90",
+          "text": "Fixed"
+        },
+        {
+          "line": 36,
+          "hash": "016be0f0bc3aacaa",
+          "text": "Fibonacci"
+        },
+        {
+          "line": 37,
+          "hash": "bc5383acbe963e3d",
+          "text": "Exponential backoff"
+        },
+        {
+          "line": 38,
+          "hash": "6eecd9cad5360e2b",
+          "text": "Iterative"
+        },
+        {
+          "line": 39,
+          "hash": "494ca78f7374e46f",
+          "text": "Custom"
+        },
+        {
+          "line": 40,
+          "hash": "919a581d7aadd84a",
+          "text": "Condition Evaluation Listener"
+        },
+        {
+          "line": 41,
+          "hash": "df8a182c23eb6380",
+          "text": "Run code when an await times out"
+        },
+        {
+          "line": 42,
+          "hash": "05e3cc55f8c6db52",
+          "text": "Fail-Fast Conditions"
+        },
+        {
+          "line": 43,
+          "hash": "6d612a86bee4b0a6",
+          "text": "Android"
+        },
+        {
+          "line": 44,
+          "hash": "ddca9a57e6760d26",
+          "text": "Important"
+        },
+        {
+          "line": 45,
+          "hash": "307ef6133c9c7728",
+          "text": "Links and code examples"
+        },
+        {
+          "line": 48,
+          "hash": "8abce4dce406824d",
+          "text": "In order to use Awaitility effectively it's recommended to s"
+        },
+        {
+          "line": 49,
+          "hash": "1280bb1e2c608d78",
+          "text": "org.awaitility.Awaitility.*"
+        },
+        {
+          "line": 51,
+          "hash": "bec42ccabf9bdf39",
+          "text": "It may also be useful to import these methods:"
+        },
+        {
+          "line": 53,
+          "hash": "89c5239fb4b32c38",
+          "text": "java.time.Duration.*"
+        },
+        {
+          "line": 54,
+          "hash": "acab9dd05fe26cc7",
+          "text": "java.util.concurrent.TimeUnit.*"
+        },
+        {
+          "line": 55,
+          "hash": "e43afdea62e9b52f",
+          "text": "org.hamcrest.Matchers.*"
+        },
+        {
+          "line": 56,
+          "hash": "2405e23c9b715b88",
+          "text": "org.junit.Assert.*"
+        },
+        {
+          "line": 61,
+          "hash": "f69f29482b157276",
+          "text": "Let's assume that we send a \"add user\" message to our asynch"
+        },
+        {
+          "line": 67,
+          "hash": "356bc89ba5cd9c36",
+          "text": "In your test case Awaitility can help you to easily verify t"
+        },
+        {
+          "line": 73,
+          "hash": "40bee47efb29f49e",
+          "text": "newUserIsAdded is a method that you implement yourself in yo"
+        },
+        {
+          "line": 81,
+          "hash": "78e1a0203018a728",
+          "text": "You can of course also inline the newUserIsAdded method and "
+        },
+        {
+          "line": 87,
+          "hash": "69b22d35a15863fc",
+          "text": "By default Awaitility will wait for 10 seconds and if the si"
+        },
+        {
+          "line": 95,
+          "hash": "529edbf9b4b2305d",
+          "text": "Awaitility also supports splitting up the condition into a s"
+        },
+        {
+          "line": 101,
+          "hash": "164ef1626cbafa3e",
+          "text": "The userRepositorySize method is now a Callable of type Inte"
+        },
+        {
+          "line": 108,
+          "hash": "a15804fec06d8a9c",
+          "text": "equalTo is a standard Hamcrest matcher specifying the matchi"
+        },
+        {
+          "line": 110,
+          "hash": "a3170424652ecd63",
+          "text": "Now we could reuse the userRepositorySize in a different tes"
+        },
+        {
+          "line": 116,
+          "hash": "cdb3bfcfdd2dd8a5",
+          "text": "We now reuse the userRepositorySize \"condition supplier\" and"
+        },
+        {
+          "line": 121,
+          "hash": "315cf6bcf86a3cf6",
+          "text": "In simple cases like this you could of course also make use "
+        },
+        {
+          "line": 128,
+          "hash": "7e51e14ee6c0ae1c",
+          "text": "You can also build the suppling part by referring to a field"
+        },
+        {
+          "line": 134,
+          "hash": "533fd7aab37e48dc",
+          "text": "or:"
+        },
+        {
+          "line": 140,
+          "hash": "533fd7aab37e48dc",
+          "text": "or:"
+        },
+        {
+          "line": 148,
+          "hash": "68b1389102a65d13",
+          "text": "If you're using Atomic structures Awaitility provides a simp"
+        },
+        {
+          "line": 156,
+          "hash": "112da40403a547f5",
+          "text": "or if you prefer AssertJ:"
+        },
+        {
+          "line": 164,
+          "hash": "653309c204de3330",
+          "text": "Waiting for an AtomicBoolean is even simpler:"
+        },
+        {
+          "line": 172,
+          "hash": "1e7bb33ba424f435",
+          "text": "If you're using Adders, such as LongAdder, Awaitility allows"
+        },
+        {
+          "line": 178,
+          "hash": "112da40403a547f5",
+          "text": "or if you prefer AssertJ:"
+        },
+        {
+          "line": 184,
+          "hash": "15a05787208be38f",
+          "text": "Likewise, if using Accumulators such as LongAccumulator, you"
+        },
+        {
+          "line": 189,
+          "hash": "112da40403a547f5",
+          "text": "or if you prefer AssertJ:"
+        },
+        {
+          "line": 196,
+          "hash": "432905aae0d00069",
+          "text": "Use a poll interval of 100 milliseconds with an initial dela"
+        },
+        {
+          "line": 202,
+          "hash": "3252e4ec0e6482be",
+          "text": "You can also specify an alias like this:"
+        },
+        {
+          "line": 208,
+          "hash": "52a4e6c4fd7adfad",
+          "text": "To use a non-fixed poll interval refer to the poll interval "
+        },
+        {
+          "line": 212,
+          "hash": "caf495e1742c3440",
+          "text": "An alias tells you which await failed. Sometimes you also wa"
+        },
+        {
+          "line": 220,
+          "hash": "4b8e48d7fb0e7e70",
+          "text": "If the condition is not fulfilled in time, your text is adde"
+        },
+        {
+          "line": 227,
+          "hash": "af8c53a0210ecab3",
+          "text": "Some things to know:"
+        },
+        {
+          "line": 229,
+          "hash": "a37e8748761e68d4",
+          "text": "The supplier is only called when the await times out (or an "
+        },
+        {
+          "line": 230,
+          "hash": "7d72e0faeca04cd8",
+          "text": "The text is added to the normal message. It does not replace"
+        },
+        {
+          "line": 231,
+          "hash": "2d6e4c2ed44d9f60",
+          "text": "It works with until, untilAsserted, untilAtomic, untilAdder "
+        },
+        {
+          "line": 232,
+          "hash": "281325e497cff567",
+          "text": "The same text is added when an atLeast constraint is violate"
+        },
+        {
+          "line": 233,
+          "hash": "248b9ed8074ed0df",
+          "text": "Fail-fast failures and exceptions thrown by the condition ke"
+        },
+        {
+          "line": 234,
+          "hash": "5cf26eb3b3b44599",
+          "text": "If the supplier returns null or an empty string, nothing is "
+        },
+        {
+          "line": 235,
+          "hash": "0b936dfc8cd19576",
+          "text": "If the supplier throws an exception, you still get the Condi"
+        },
+        {
+          "line": 236,
+          "hash": "62f93018776ae52e",
+          "text": "Calling timeoutMessage(null) removes a supplier you set earl"
+        },
+        {
+          "line": 238,
+          "hash": "ea0c0964374d7efc",
+          "text": "For a fixed name, use an alias instead. The Kotlin DSL has t"
+        },
+        {
+          "line": 241,
+          "hash": "50dff8b0279e586a",
+          "text": "You can use lambda expressions in your conditions:"
+        },
+        {
+          "line": 247,
+          "hash": "6b04e773290259ed",
+          "text": "Or method references:"
+        },
+        {
+          "line": 253,
+          "hash": "5a90c21f8af3381b",
+          "text": "Or a combination of method references and Hamcrest matchers:"
+        },
+        {
+          "line": 259,
+          "hash": "367e5b65eb502ce7",
+          "text": "You can also use a predicate:"
+        },
+        {
+          "line": 265,
+          "hash": "94104216aa080f10",
+          "text": "For examples refer to the Jayway team blog."
+        },
+        {
+          "line": 269,
+          "hash": "0c59618efc9a4b08",
+          "text": "You can use AssertJ or Fest Assert as an alternative to Hamc"
+        },
+        {
+          "line": 275,
+          "hash": "e82cdd64ea7e20a7",
+          "text": "As of Awaitility 4.3.0 you can also do:"
+        },
+        {
+          "line": 282,
+          "hash": "8063cab43b3f293a",
+          "text": "It's sometimes useful to ignore certain types of exceptions "
+        },
+        {
+          "line": 288,
+          "hash": "7de20014d5dd66f3",
+          "text": "This instruct Awaitility to ignore all caught exceptions dur"
+        },
+        {
+          "line": 294,
+          "hash": "dd20a676fd06f4b2",
+          "text": "or using a Hamcrest matcher:"
+        },
+        {
+          "line": 299,
+          "hash": "0f75d2fa803cebe1",
+          "text": "or a predicate (Java 8):"
+        },
+        {
+          "line": 305,
+          "hash": "52aad04d5d9a245d",
+          "text": "You can also ignore instances of Throwable."
+        },
+        {
+          "line": 309,
+          "hash": "5099bdd5d84051cf",
+          "text": "A Runnable interface in Java doesn't allow you to throw chec"
+        },
+        {
+          "line": 315,
+          "hash": "0e952b8f6f56fbb6",
+          "text": "that may throw an exception, you are forced you catch the ex"
+        },
+        {
+          "line": 327,
+          "hash": "25896b1379a5e984",
+          "text": "Luckily Awaitility gets around this by introducing a Throwin"
+        },
+        {
+          "line": 335,
+          "hash": "dccb0257f3256961",
+          "text": "You can instruct Awaitility wait at least a certain amount o"
+        },
+        {
+          "line": 341,
+          "hash": "37bef31cee98b90b",
+          "text": "In case the condition is fulfilled before the duration speci"
+        },
+        {
+          "line": 345,
+          "hash": "b13a515e6a85c3cb",
+          "text": "If you're migrating code from using Thread.sleep(..) to Awai"
+        },
+        {
+          "line": 379,
+          "hash": "bf2dc0971c5829b1",
+          "text": "As of Awaitility 4.0.2 you can assert that a value is mainta"
+        },
+        {
+          "line": 385,
+          "hash": "e703fab45a1b26b9",
+          "text": "Awaitility waits for at most 1500 milliseconds. During that "
+        },
+        {
+          "line": 389,
+          "hash": "898dc63686844bbf",
+          "text": "The during period starts at the first evaluation that succee"
+        },
+        {
+          "line": 391,
+          "hash": "849cc128fb403b58",
+          "text": "As of Awaitility 4.4.0:"
+        },
+        {
+          "line": 393,
+          "hash": "d81dfe9e8e68db1f",
+          "text": "If you don't set a timeout yourself, Awaitility adds the dur"
+        },
+        {
+          "line": 399,
+          "hash": "86d1022f96d66117",
+          "text": "This also applies to a default timeout set with Awaitility.s"
+        },
+        {
+          "line": 401,
+          "hash": "c0224aff39b09a86",
+          "text": "If you set a timeout yourself (atMost, timeout, between or w"
+        },
+        {
+          "line": 408,
+          "hash": "8f5fc4a0a88546e6",
+          "text": "The message tells you what to change:"
+        },
+        {
+          "line": 414,
+          "hash": "c110352603e3b768",
+          "text": "This failure goes through the normal timeout path, so a Cond"
+        },
+        {
+          "line": 416,
+          "hash": "2686d76f59d747e1",
+          "text": "Pick a timeout comfortably larger than the poll delay plus t"
+        },
+        {
+          "line": 418,
+          "hash": "c58469b62e7bceb6",
+          "text": "If the last poll before the timeout found the condition fulf"
+        },
+        {
+          "line": 422,
+          "hash": "94a568334bb9ecab",
+          "text": "during together with a fail-fast condition lets you check th"
+        },
+        {
+          "line": 430,
+          "hash": "2536d8561623b867",
+          "text": "Since no timeout is set, the default timeout is extended by "
+        },
+        {
+          "line": 434,
+          "hash": "bb9f10d4b8d696ed",
+          "text": "Sometimes the thing you wait for is a failure. A server that"
+        },
+        {
+          "line": 441,
+          "hash": "304a47cb3e21fda7",
+          "text": "Awaitility polls the code until it throws an IOException and"
+        },
+        {
+          "line": 443,
+          "hash": "f9e39127ee64bcae",
+          "text": "What happens on each poll:"
+        },
+        {
+          "line": 445,
+          "hash": "15a0a5f123a614c1",
+          "text": "The code throws the expected exception, or a subclass of it."
+        },
+        {
+          "line": 446,
+          "hash": "ede49772299b422f",
+          "text": "The code returns normally. Awaitility polls again."
+        },
+        {
+          "line": 447,
+          "hash": "bf5cc17b92cef76f",
+          "text": "The code throws some other exception. The wait fails right a"
+        },
+        {
+          "line": 449,
+          "hash": "65689ca79b31dc27",
+          "text": "The expected exception always ends the wait, even if you als"
+        },
+        {
+          "line": 451,
+          "hash": "d03539bedb5cf81d",
+          "text": "The code can return a value (a Callable) or nothing (a Throw"
+        },
+        {
+          "line": 457,
+          "hash": "e2e4cb1738622e6d",
+          "text": "untilThrown also accepts subclasses. If you wait for an IOEx"
+        },
+        {
+          "line": 463,
+          "hash": "f352edac9ac871c6",
+          "text": "With untilThrownExactly, a subclass is treated like any othe"
+        },
+        {
+          "line": 465,
+          "hash": "3eb5688ad62ccce2",
+          "text": "If the expected exception is not thrown in time you get a Co"
+        },
+        {
+          "line": 471,
+          "hash": "1ae8dc3c79f5208f",
+          "text": "If the last poll threw an ignored exception, the message say"
+        },
+        {
+          "line": 473,
+          "hash": "e59895fbd9fde418",
+          "text": "One thing to watch out for: a method reference to an overloa"
+        },
+        {
+          "line": 479,
+          "hash": "9320c8808615276d",
+          "text": "The Kotlin DSL has untilThrown<T> and untilThrownExactly<T>,"
+        },
+        {
+          "line": 483,
+          "hash": "60a54898460d8685",
+          "text": "Sometimes a timeout is not a test failure. You may want to l"
+        },
+        {
+          "line": 497,
+          "hash": "138b3bc50d98b0ee",
+          "text": "AwaitResult (in org.awaitility.core) has these methods:"
+        },
+        {
+          "line": 499,
+          "hash": "2ce79ef76e8387ea",
+          "text": "isSuccess() is true if the condition was fulfilled in time."
+        },
+        {
+          "line": 500,
+          "hash": "b903a8ed6f84e423",
+          "text": "getValue() is the matched value on success. On failure it is"
+        },
+        {
+          "line": 501,
+          "hash": "c6df635ef63b39fc",
+          "text": "getCause() is the ConditionTimeoutException that until would"
+        },
+        {
+          "line": 502,
+          "hash": "bfccf021c9988c44",
+          "text": "orElseThrow() returns the value on success and throws the Co"
+        },
+        {
+          "line": 504,
+          "hash": "36c4eb8b2363116b",
+          "text": "All the core forms are available:"
+        },
+        {
+          "line": 513,
+          "hash": "2d3a2b1ddb45b1b0",
+          "text": "Only the timeout becomes a failed result. A violated atLeast"
+        },
+        {
+          "line": 515,
+          "hash": "896e97484ca1bc15",
+          "text": "a TerminalFailureException from failFast(..),"
+        },
+        {
+          "line": 516,
+          "hash": "f68a324bedfe764f",
+          "text": "an exception thrown by the condition that you have not told "
+        },
+        {
+          "line": 517,
+          "hash": "2deded08f004910f",
+          "text": "an uncaught exception from another thread (when Awaitility c"
+        },
+        {
+          "line": 518,
+          "hash": "a3ef4e35d66d358f",
+          "text": "an IllegalArgumentException for invalid settings, such as a "
+        },
+        {
+          "line": 519,
+          "hash": "68d69aff49e10746",
+          "text": "a ConditionTimeoutException from another await nested inside"
+        },
+        {
+          "line": 521,
+          "hash": "2c81e1d65972620a",
+          "text": "A ConditionEvaluationListener and an onTimeout(..) callback "
+        },
+        {
+          "line": 523,
+          "hash": "f3d5b998ddce807a",
+          "text": "The Kotlin DSL has untilOrTimeout and untilAssertedOrTimeout"
+        },
+        {
+          "line": 527,
+          "hash": "457bd8f600d2992c",
+          "text": "Awaitility allows for fine-grained thread configuration. Thi"
+        },
+        {
+          "line": 533,
+          "hash": "0391580cc6479e03",
+          "text": "another way is to specify an ExecutorService:"
+        },
+        {
+          "line": 540,
+          "hash": "53a5ee9d44739f27",
+          "text": "This is useful for example if you need to wait for condition"
+        },
+        {
+          "line": 542,
+          "hash": "02f722a1e4ac594e",
+          "text": "In some situations it's important to be able to instruct Awa"
+        },
+        {
+          "line": 548,
+          "hash": "56af7584d74fc139",
+          "text": "This is an advanced feature and you should be careful when c"
+        },
+        {
+          "line": 552,
+          "hash": "511dfa1db3df35cc",
+          "text": "By default Awaitility catches uncaught throwables in all thr"
+        },
+        {
+          "line": 554,
+          "hash": "a6c1544baab7f695",
+          "text": "You can choose to ignore certain exceptions or throwables, s"
+        },
+        {
+          "line": 556,
+          "hash": "5cf47bf4ff702522",
+          "text": "If you don't need to catch exceptions in all threads you can"
+        },
+        {
+          "line": 560,
+          "hash": "05eb9feded9ac08c",
+          "text": "To catch exceptions from other threads, Awaitility replaces "
+        },
+        {
+          "line": 562,
+          "hash": "e086bf8dc2665b0e",
+          "text": "Any thread counts. While an await runs, an uncaught exceptio"
+        },
+        {
+          "line": 563,
+          "hash": "919982a929a767b6",
+          "text": "Awaits running at the same time share one global handler. If"
+        },
+        {
+          "line": 565,
+          "hash": "469d529261054d6b",
+          "text": "If you run tests in parallel, turn this off for all awaits w"
+        },
+        {
+          "line": 568,
+          "hash": "1e6b2bed8878e9b4",
+          "text": "Awaitility automatically detects deadlocks and associates th"
+        },
+        {
+          "line": 572,
+          "hash": "8b9613021e42146f",
+          "text": "There is one kind of deadlock that Awaitility cannot detect:"
+        },
+        {
+          "line": 583,
+          "hash": "55da9f7b1a74be43",
+          "text": "While the initializer runs, the JVM holds the initialization"
+        },
+        {
+          "line": 585,
+          "hash": "0b82cd2ae4475dc3",
+          "text": "The best fix is to move the await out of the initializer. If"
+        },
+        {
+          "line": 588,
+          "hash": "e05fdf990239a897",
+          "text": "If you don't specify any timeout Awaitility will wait for 10"
+        },
+        {
+          "line": 596,
+          "hash": "d262d6acc832c1a3",
+          "text": "You can also configure these defaults using JVM system prope"
+        },
+        {
+          "line": 604,
+          "hash": "cdb4d632b0728619",
+          "text": "If a system property cannot be parsed Awaitility falls back "
+        },
+        {
+          "line": 606,
+          "hash": "ba844f61f191b6a9",
+          "text": "You can also reset back to the default values using Awaitili"
+        },
+        {
+          "line": 610,
+          "hash": "85561f363ffa05fe",
+          "text": "Since 4.4.0 you can ask Awaitility what its current defaults"
+        },
+        {
+          "line": 618,
+          "hash": "9988b8579c67c2d7",
+          "text": "getDefaultTimeout() returns the maximum wait time."
+        },
+        {
+          "line": 619,
+          "hash": "a74dbd28f8f64881",
+          "text": "getDefaultPollInterval() returns the PollInterval itself, so"
+        },
+        {
+          "line": 620,
+          "hash": "418d5913f90cb56e",
+          "text": "getDefaultPollDelay() returns null when no default poll dela"
+        },
+        {
+          "line": 622,
+          "hash": "669a6bf69bab0a38",
+          "text": "setDefaultPollDelay(..) accepts null since 4.4.0, meaning \"n"
+        },
+        {
+          "line": 638,
+          "hash": "9f253a2a16612a7f",
+          "text": "The getters are also handy when a test needs to wait a bit l"
+        },
+        {
+          "line": 642,
+          "hash": "b91fd6e03d9617a7",
+          "text": "Awaitility uses java.time.Duration everywhere. The Durations"
+        },
+        {
+          "line": 644,
+          "hash": "4869b1dd711bb786",
+          "text": "ONE_MILLISECOND, ONE_HUNDRED_MILLISECONDS, TWO_HUNDRED_MILLI"
+        },
+        {
+          "line": 646,
+          "hash": "652744a2ab28954b",
+          "text": "For example:"
+        },
+        {
+          "line": 652,
+          "hash": "9311daba2f586d41",
+          "text": "These are plain java.time.Duration instances, so for anythin"
+        },
+        {
+          "line": 658,
+          "hash": "e92c8a2c097a148e",
+          "text": "Durations are immutable, so plus.., minus.. and multipliedBy"
+        },
+        {
+          "line": 660,
+          "hash": "d897330c1f131278",
+          "text": "Before Awaitility 4.0 there was a class called org.awaitilit"
+        },
+        {
+          "line": 664,
+          "hash": "10a3e854b86926d4",
+          "text": "Note that since Awaitility uses polling to verify that a con"
+        },
+        {
+          "line": 666,
+          "hash": "2b7473553add7bae",
+          "text": "Also note that Duration.ZERO is used as start value for all "
+        },
+        {
+          "line": 668,
+          "hash": "3c87939bf7ffa784",
+          "text": "Have a look at this blog for additional details."
+        },
+        {
+          "line": 671,
+          "hash": "f21432f1c2c06582",
+          "text": "This is the default poll interval mechanism of Awaitilty. Wh"
+        },
+        {
+          "line": 677,
+          "hash": "cad08646f68f8165",
+          "text": "Awaitility will use a FixedPollInterval. This means that Awa"
+        },
+        {
+          "line": 681,
+          "hash": "15180d3279e21f80",
+          "text": "The FibonacciPollInterval generates a non-linear poll interv"
+        },
+        {
+          "line": 687,
+          "hash": "e64f039d7915076e",
+          "text": "where fibonacci is statically imported from org.awaitility.p"
+        },
+        {
+          "line": 693,
+          "hash": "8339309583849480",
+          "text": "Or a bit more english-like:"
+        },
+        {
+          "line": 699,
+          "hash": "e27eaf6e7a220960",
+          "text": "Offset means that the fibonacci sequence is started from thi"
+        },
+        {
+          "line": 703,
+          "hash": "0a6f446a4d31e75e",
+          "text": "The ExponentialBackoffPollInterval (since 4.4.0) starts at a"
+        },
+        {
+          "line": 709,
+          "hash": "ef5c8d6c26c80122",
+          "text": "where exponential is statically imported from org.awaitility"
+        },
+        {
+          "line": 711,
+          "hash": "bb99a0bb94267590",
+          "text": "Both durations must be positive and finite, and the maximum "
+        },
+        {
+          "line": 713,
+          "hash": "3889782a51a41e32",
+          "text": "As with other poll intervals, an explicitly configured poll "
+        },
+        {
+          "line": 715,
+          "hash": "f12d612dee981bcf",
+          "text": "If you want doubling with no upper bound, use the iterative "
+        },
+        {
+          "line": 721,
+          "hash": "83500e7c2517bfcf",
+          "text": "Note that the iterative interval applies the function to the"
+        },
+        {
+          "line": 725,
+          "hash": "a88e6053ccb30b3c",
+          "text": "A poll interval that is generated by a function and a start "
+        },
+        {
+          "line": 732,
+          "hash": "2d1d5e15bd0fd707",
+          "text": "or a bit more english-like:"
+        },
+        {
+          "line": 738,
+          "hash": "1bc6e2d328a973bd",
+          "text": "The function is applied to the start duration as well, so th"
+        },
+        {
+          "line": 740,
+          "hash": "fa424b75959bbe81",
+          "text": "Note that if you specify a poll delay this delay will take p"
+        },
+        {
+          "line": 744,
+          "hash": "10e66343b6bac95c",
+          "text": "It's possible to roll your own poll interval by implementing"
+        },
+        {
+          "line": 750,
+          "hash": "f6ed019f3392e40e",
+          "text": "In this example we create a PollInterval that is implemented"
+        },
+        {
+          "line": 756,
+          "hash": "e50899d7ef8a79b2",
+          "text": "I most cases it shouldn't be necessary to implement a poll i"
+        },
+        {
+          "line": 759,
+          "hash": "53a9ca48feb347e1",
+          "text": "Awaitility 1.6.1 introduced the concept of Condition Evaluat"
+        },
+        {
+          "line": 765,
+          "hash": "ef1069625355e844",
+          "text": "will print the following to the console:"
+        },
+        {
+          "line": 775,
+          "hash": "5a27e787f97159ff",
+          "text": "There's a built-in ConditionEvaluationListener for logging c"
+        },
+        {
+          "line": 781,
+          "hash": "824a356ad2faaf24",
+          "text": "Awaitility 4.0.2 introduces three new hooks (default methods"
+        },
+        {
+          "line": 783,
+          "hash": "52a0f9b65b278850",
+          "text": "Method"
+        },
+        {
+          "line": 783,
+          "hash": "526e0087cc3f254d",
+          "text": "Description"
+        },
+        {
+          "line": 785,
+          "hash": "18f5107bf55f09ca",
+          "text": "beforeEvaluation"
+        },
+        {
+          "line": 785,
+          "hash": "a3cd080b5707774e",
+          "text": "Hook that is called before a condition is evaluated"
+        },
+        {
+          "line": 786,
+          "hash": "dcf20de3e2724950",
+          "text": "exceptionIgnored"
+        },
+        {
+          "line": 786,
+          "hash": "914e03e9e488fe8d",
+          "text": "Handle ignored exception that get thrown while condition eva"
+        },
+        {
+          "line": 787,
+          "hash": "bd4956baae165c0d",
+          "text": "onTimeout"
+        },
+        {
+          "line": 787,
+          "hash": "24442f79dfbe185d",
+          "text": "Hook that is called when a condition has timed out"
+        },
+        {
+          "line": 790,
+          "hash": "db46b56ca20a5ef0",
+          "text": "As of Awaitility 4.1.0 ConditionEvaluationLogger takes a Con"
+        },
+        {
+          "line": 796,
+          "hash": "f2ad4f17da00b0df",
+          "text": "This will log using the logger log instead of printing to th"
+        },
+        {
+          "line": 798,
+          "hash": "77543851a484cfa3",
+          "text": "If you only care about the timeout, onTimeout(..) is shorter"
+        },
+        {
+          "line": 802,
+          "hash": "eec8edeb926fb147",
+          "text": "Since 4.4.0 you can give Awaitility a callback that runs whe"
+        },
+        {
+          "line": 810,
+          "hash": "82d47d1d2e549b30",
+          "text": "The callback gets a TimeoutEvent. It has the same descriptio"
+        },
+        {
+          "line": 818,
+          "hash": "22ee334827052791",
+          "text": "The callback is called in the same cases as ConditionEvaluat"
+        },
+        {
+          "line": 820,
+          "hash": "c15facca10940cc7",
+          "text": "The condition was not fulfilled within the atMost time."
+        },
+        {
+          "line": 821,
+          "hash": "141a937c36b1f276",
+          "text": "The condition was fulfilled earlier than the atLeast time. T"
+        },
+        {
+          "line": 823,
+          "hash": "9e56110ad923aede",
+          "text": "It is not called when:"
+        },
+        {
+          "line": 825,
+          "hash": "5f9dd787d56c8755",
+          "text": "The condition is fulfilled in time."
+        },
+        {
+          "line": 826,
+          "hash": "1687e43233e0a6a9",
+          "text": "The condition throws an exception that is not ignored. That "
+        },
+        {
+          "line": 827,
+          "hash": "81db3215a7448f55",
+          "text": "A fail-fast condition fails. You get a TerminalFailureExcept"
+        },
+        {
+          "line": 829,
+          "hash": "2d41ef42d76e83fa",
+          "text": "Good to know:"
+        },
+        {
+          "line": 831,
+          "hash": "c9e76a4a0103a603",
+          "text": "The callback is kept when you call conditionEvaluationListen"
+        },
+        {
+          "line": 832,
+          "hash": "d20df0a175c418a9",
+          "text": "If you also have a condition evaluation listener, its onTime"
+        },
+        {
+          "line": 833,
+          "hash": "3038b28e076d4a19",
+          "text": "Calling onTimeout(..) again replaces the earlier callback. P"
+        },
+        {
+          "line": 834,
+          "hash": "4a736097a2b448e8",
+          "text": "If the callback throws an exception, you still get the Condi"
+        },
+        {
+          "line": 835,
+          "hash": "76094dfac916c912",
+          "text": "If the listener's onTimeout throws, your callback still runs"
+        },
+        {
+          "line": 836,
+          "hash": "286b8227bc78f589",
+          "text": "The callback is set per await. There is no global default fo"
+        },
+        {
+          "line": 838,
+          "hash": "877d849ea1b93aee",
+          "text": "The Kotlin DSL has onTimeout as an infix function, see Kotli"
+        },
+        {
+          "line": 842,
+          "hash": "6a1fe286acc7c2a7",
+          "text": "Awaitility (as of version 4.1.0) supports something called \""
+        },
+        {
+          "line": 850,
+          "hash": "16f26d627cb8f7fe",
+          "text": "This will fail-fast if the state of order 1234 is ever equal"
+        },
+        {
+          "line": 852,
+          "hash": "e388e43f9b04224c",
+          "text": "If you want a more descriptive error message you can supply "
+        },
+        {
+          "line": 858,
+          "hash": "65ad46585bae2fab",
+          "text": "As of 4.2.0, you can also use assertions for fail-fast condi"
+        },
+        {
+          "line": 867,
+          "hash": "3f2f139b4ba7997b",
+          "text": "This will include both the message (\"Order should never be c"
+        },
+        {
+          "line": 870,
+          "hash": "c4bd3e3113dee877",
+          "text": "It's also possible to configure a fail-fast reason globally "
+        },
+        {
+          "line": 879,
+          "hash": "7f13e679ba05bc9b",
+          "text": "A fixed reason like \"System crash\" tells you that the fail-f"
+        },
+        {
+          "line": 887,
+          "hash": "d6f99a913c0d6aaf",
+          "text": "If the order fails, you get a TerminalFailureException with "
+        },
+        {
+          "line": 889,
+          "hash": "6c1b252dcce2aa96",
+          "text": "The supplier is only called when the fail-fast condition tri"
+        },
+        {
+          "line": 891,
+          "hash": "e4dbbad949d68959",
+          "text": "It works the same way with a fail-fast assertion:"
+        },
+        {
+          "line": 900,
+          "hash": "70c1216902a934f3",
+          "text": "Here the assertion error is the cause of the TerminalFailure"
+        },
+        {
+          "line": 902,
+          "hash": "5fb0c8ed23e157ef",
+          "text": "Some details:"
+        },
+        {
+          "line": 904,
+          "hash": "528a8379c31bb2d8",
+          "text": "If the supplier is null or returns null, Awaitility uses the"
+        },
+        {
+          "line": 905,
+          "hash": "2fe06771732455e1",
+          "text": "If the supplier throws, you still get the TerminalFailureExc"
+        },
+        {
+          "line": 906,
+          "hash": "5625819aac8a1d4c",
+          "text": "The existing failFast(String, ..) methods work as before."
+        },
+        {
+          "line": 908,
+          "hash": "6573ffec5204570a",
+          "text": "The Kotlin DSL has failFast, failFastWithReason and failFast"
+        },
+        {
+          "line": 912,
+          "hash": "57b2b2eb341fd352",
+          "text": "Awaitility uses java.time (for example java.time.Duration an"
+        },
+        {
+          "line": 915,
+          "hash": "a1a95da495aa8464",
+          "text": "Awaitility does nothing to ensure thread safety or thread sy"
+        },
+        {
+          "line": 919,
+          "hash": "748e3960b33193ca",
+          "text": "Awaitility test case"
+        },
+        {
+          "line": 920,
+          "hash": "82d044e7547b2317",
+          "text": "Awaitility test case Java 8"
+        },
+        {
+          "line": 921,
+          "hash": "f2620c0b1d204811",
+          "text": "Field supplier test case"
+        },
+        {
+          "line": 922,
+          "hash": "1fdf012c1089e4bc",
+          "text": "Atomic test case"
+        },
+        {
+          "line": 923,
+          "hash": "33478a44a012c29b",
+          "text": "Presentation from Jayway's KHelg 2011"
+        }
+      ],
+      "links": [
+        {
+          "line": 1,
+          "page": "Usage-(Legacy)",
+          "anchor": null
+        },
+        {
+          "line": 5,
+          "page": "Scala",
+          "anchor": null
+        },
+        {
+          "line": 6,
+          "page": "Groovy",
+          "anchor": null
+        },
+        {
+          "line": 7,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 12,
+          "page": null,
+          "anchor": "static-imports"
+        },
+        {
+          "line": 13,
+          "page": null,
+          "anchor": "usage-examples"
+        },
+        {
+          "line": 14,
+          "page": null,
+          "anchor": "simple"
+        },
+        {
+          "line": 15,
+          "page": null,
+          "anchor": "reusing-conditions"
+        },
+        {
+          "line": 16,
+          "page": null,
+          "anchor": "fields"
+        },
+        {
+          "line": 17,
+          "page": null,
+          "anchor": "atomic-adders-and-accumulators"
+        },
+        {
+          "line": 18,
+          "page": null,
+          "anchor": "advanced"
+        },
+        {
+          "line": 19,
+          "page": null,
+          "anchor": "timeout-message"
+        },
+        {
+          "line": 20,
+          "page": null,
+          "anchor": "lambdas"
+        },
+        {
+          "line": 21,
+          "page": null,
+          "anchor": "using-assertj-or-fest-assert"
+        },
+        {
+          "line": 22,
+          "page": null,
+          "anchor": "ignoring-exceptions"
+        },
+        {
+          "line": 23,
+          "page": null,
+          "anchor": "checked-exceptions-in-runnable-lambda-expressions"
+        },
+        {
+          "line": 24,
+          "page": null,
+          "anchor": "at-least"
+        },
+        {
+          "line": 25,
+          "page": null,
+          "anchor": "ignoring-uncaught-exceptions"
+        },
+        {
+          "line": 26,
+          "page": null,
+          "anchor": "assert-that-a-value-is-maintained"
+        },
+        {
+          "line": 27,
+          "page": null,
+          "anchor": "wait-until-an-exception-is-thrown"
+        },
+        {
+          "line": 28,
+          "page": null,
+          "anchor": "awaiting-without-throwing-on-timeout"
+        },
+        {
+          "line": 29,
+          "page": null,
+          "anchor": "thread-handling"
+        },
+        {
+          "line": 30,
+          "page": null,
+          "anchor": "exception-handling"
+        },
+        {
+          "line": 31,
+          "page": null,
+          "anchor": "deadlock-detection"
+        },
+        {
+          "line": 32,
+          "page": null,
+          "anchor": "defaults"
+        },
+        {
+          "line": 33,
+          "page": null,
+          "anchor": "durations"
+        },
+        {
+          "line": 34,
+          "page": null,
+          "anchor": "polling"
+        },
+        {
+          "line": 35,
+          "page": null,
+          "anchor": "fixed-poll-interval"
+        },
+        {
+          "line": 36,
+          "page": null,
+          "anchor": "fibonacci-poll-interval"
+        },
+        {
+          "line": 37,
+          "page": null,
+          "anchor": "exponential-backoff-poll-interval"
+        },
+        {
+          "line": 38,
+          "page": null,
+          "anchor": "iterative-poll-interval"
+        },
+        {
+          "line": 39,
+          "page": null,
+          "anchor": "custom-poll-interval"
+        },
+        {
+          "line": 40,
+          "page": null,
+          "anchor": "condition-evaluation-listener"
+        },
+        {
+          "line": 41,
+          "page": null,
+          "anchor": "run-code-when-an-await-times-out"
+        },
+        {
+          "line": 42,
+          "page": null,
+          "anchor": "fail-fast-conditions"
+        },
+        {
+          "line": 43,
+          "page": null,
+          "anchor": "android"
+        },
+        {
+          "line": 44,
+          "page": null,
+          "anchor": "important"
+        },
+        {
+          "line": 45,
+          "page": null,
+          "anchor": "links-and-code-examples"
+        },
+        {
+          "line": 208,
+          "page": null,
+          "anchor": "polling"
+        },
+        {
+          "line": 238,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 422,
+          "page": null,
+          "anchor": "fail-fast-conditions"
+        },
+        {
+          "line": 479,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 523,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 554,
+          "page": null,
+          "anchor": "example-9---ignoring-exceptions"
+        },
+        {
+          "line": 556,
+          "page": null,
+          "anchor": "example-12---ignoring-uncaught-exceptions"
+        },
+        {
+          "line": 658,
+          "page": null,
+          "anchor": "polling"
+        },
+        {
+          "line": 660,
+          "page": "ReleaseNotes40",
+          "anchor": null
+        },
+        {
+          "line": 715,
+          "page": null,
+          "anchor": "iterative-poll-interval"
+        },
+        {
+          "line": 756,
+          "page": null,
+          "anchor": "iterative-poll-interval"
+        },
+        {
+          "line": 838,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 908,
+          "page": "Kotlin",
+          "anchor": null
+        }
+      ],
+      "versionHits": [
+        {
+          "line": 87,
+          "kind": "url"
+        },
+        {
+          "line": 212,
+          "kind": "text"
+        },
+        {
+          "line": 327,
+          "kind": "url"
+        },
+        {
+          "line": 391,
+          "kind": "text"
+        },
+        {
+          "line": 434,
+          "kind": "text"
+        },
+        {
+          "line": 483,
+          "kind": "text"
+        },
+        {
+          "line": 483,
+          "kind": "url"
+        },
+        {
+          "line": 542,
+          "kind": "url"
+        },
+        {
+          "line": 568,
+          "kind": "url"
+        },
+        {
+          "line": 568,
+          "kind": "url"
+        },
+        {
+          "line": 588,
+          "kind": "url"
+        },
+        {
+          "line": 610,
+          "kind": "text"
+        },
+        {
+          "line": 622,
+          "kind": "text"
+        },
+        {
+          "line": 642,
+          "kind": "url"
+        },
+        {
+          "line": 677,
+          "kind": "url"
+        },
+        {
+          "line": 681,
+          "kind": "url"
+        },
+        {
+          "line": 703,
+          "kind": "url"
+        },
+        {
+          "line": 703,
+          "kind": "text"
+        },
+        {
+          "line": 740,
+          "kind": "url"
+        },
+        {
+          "line": 744,
+          "kind": "url"
+        },
+        {
+          "line": 750,
+          "kind": "url"
+        },
+        {
+          "line": 750,
+          "kind": "url"
+        },
+        {
+          "line": 759,
+          "kind": "html"
+        },
+        {
+          "line": 775,
+          "kind": "html"
+        },
+        {
+          "line": 802,
+          "kind": "text"
+        },
+        {
+          "line": 879,
+          "kind": "text"
+        }
+      ]
+    },
+    "_Sidebar": {
+      "anchors": [],
+      "codeBlocks": [],
+      "textBlocks": [
+        {
+          "line": 1,
+          "hash": "d00eca1bae674280",
+          "text": "Getting Started"
+        },
+        {
+          "line": 2,
+          "hash": "d5fdc1af021e2d36",
+          "text": "Downloads"
+        },
+        {
+          "line": 3,
+          "hash": "f5e537a952d7633d",
+          "text": "Usage Guide"
+        },
+        {
+          "line": 4,
+          "hash": "21dce3f82b9db890",
+          "text": "Groovy Support"
+        },
+        {
+          "line": 5,
+          "hash": "dc7c4ebe5c6cd16d",
+          "text": "Scala Support"
+        },
+        {
+          "line": 6,
+          "hash": "c56a0f6e08b6c7c2",
+          "text": "Kotlin Support"
+        },
+        {
+          "line": 7,
+          "hash": "bd4702c187a9a655",
+          "text": "Release Notes"
+        },
+        {
+          "line": 8,
+          "hash": "d902033ce4314f5b",
+          "text": "Old News"
+        },
+        {
+          "line": 9,
+          "hash": "6fd553132e7785dc",
+          "text": "Change Log"
+        }
+      ],
+      "links": [
+        {
+          "line": 1,
+          "page": "Getting_started",
+          "anchor": null
+        },
+        {
+          "line": 2,
+          "page": "Downloads",
+          "anchor": null
+        },
+        {
+          "line": 3,
+          "page": "Usage",
+          "anchor": null
+        },
+        {
+          "line": 4,
+          "page": "Groovy",
+          "anchor": null
+        },
+        {
+          "line": 5,
+          "page": "Scala",
+          "anchor": null
+        },
+        {
+          "line": 6,
+          "page": "Kotlin",
+          "anchor": null
+        },
+        {
+          "line": 7,
+          "page": "Release-Notes",
+          "anchor": null
+        },
+        {
+          "line": 8,
+          "page": "OldNews",
+          "anchor": null
+        }
+      ],
+      "versionHits": []
+    }
+  },
+  "outsideLinks": {
+    "2016-05-16-intro.md": [
+      {
+        "line": 27,
+        "page": "Getting_Started",
+        "anchor": null
+      },
+      {
+        "line": 27,
+        "page": "Usage",
+        "anchor": null
+      }
+    ],
+    "2016-05-17-news.md": [
+      {
+        "line": 7,
+        "page": "Usage",
+        "anchor": "awaiting-without-throwing-on-timeout"
+      },
+      {
+        "line": 7,
+        "page": "Usage",
+        "anchor": "wait-until-an-exception-is-thrown"
+      },
+      {
+        "line": 7,
+        "page": "Usage",
+        "anchor": "assert-that-a-value-is-maintained"
+      },
+      {
+        "line": 7,
+        "page": "Usage",
+        "anchor": "defaults"
+      },
+      {
+        "line": 7,
+        "page": "ReleaseNotes44",
+        "anchor": null
+      },
+      {
+        "line": 8,
+        "page": "Usage",
+        "anchor": "using-assertj-or-fest-assert"
+      }
+    ],
+    "2016-05-18-release-notes.md": [
+      {
+        "line": 9,
+        "page": "ReleaseNotes44",
+        "anchor": null
+      },
+      {
+        "line": 10,
+        "page": "ReleaseNotes40",
+        "anchor": null
+      },
+      {
+        "line": 11,
+        "page": "ReleaseNotes30",
+        "anchor": null
+      },
+      {
+        "line": 12,
+        "page": "ReleaseNotes20",
+        "anchor": null
+      },
+      {
+        "line": 13,
+        "page": "ReleaseNotes13",
+        "anchor": null
+      }
+    ],
+    "2016-05-19-docs.md": [
+      {
+        "line": 8,
+        "page": "Getting_started",
+        "anchor": null
+      },
+      {
+        "line": 9,
+        "page": "Usage",
+        "anchor": null
+      },
+      {
+        "line": 10,
+        "page": "Downloads",
+        "anchor": null
+      }
+    ],
+    "README.md": [
+      {
+        "line": 20,
+        "page": "Usage",
+        "anchor": "awaiting-without-throwing-on-timeout"
+      },
+      {
+        "line": 20,
+        "page": "Usage",
+        "anchor": "wait-until-an-exception-is-thrown"
+      },
+      {
+        "line": 20,
+        "page": "Usage",
+        "anchor": "assert-that-a-value-is-maintained"
+      },
+      {
+        "line": 20,
+        "page": "ReleaseNotes44",
+        "anchor": null
+      },
+      {
+        "line": 21,
+        "page": "Usage",
+        "anchor": "using-assertj-or-fest-assert"
+      },
+      {
+        "line": 23,
+        "page": "OldNews",
+        "anchor": null
+      },
+      {
+        "line": 27,
+        "page": "Getting_started",
+        "anchor": null
+      },
+      {
+        "line": 28,
+        "page": "Usage",
+        "anchor": null
+      }
+    ]
+  }
+}

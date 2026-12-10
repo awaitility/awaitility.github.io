@@ -1,0 +1,302 @@
+{
+  "wikiSha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+  "pages": {
+    "Downloads": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/getting-started/#downloads",
+      "anchors": {
+        "current-downloads": "/docs/getting-started/#downloads",
+        "previous-versions": "/docs/getting-started/#downloads"
+      }
+    },
+    "Getting_started": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/getting-started/",
+      "anchors": {
+        "installation": "/docs/getting-started/",
+        "java-dsl": "/docs/getting-started/#java-dsl",
+        "kotlin-dsl": "/docs/getting-started/#kotlin-dsl",
+        "scala-dsl": "/docs/getting-started/#scala-dsl",
+        "groovy-dsl": "/docs/getting-started/#groovy-dsl",
+        "clojure": "/docs/getting-started/#clojure",
+        "non-maven--gradle-users": "/docs/getting-started/#non-maven--gradle-users",
+        "documentation": "/docs/getting-started/#documentation"
+      }
+    },
+    "Groovy": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/groovy/",
+      "anchors": {
+        "prior-to-200-using-groovy-23-and-above": "/docs/groovy/#prior-to-200-using-groovy-23-and-above",
+        "groovy-22-and-below": "/docs/groovy/#groovy-22-and-below",
+        "use-the-following-maven-dependency": "/docs/groovy/#use-the-following-maven-dependency",
+        "example": "/docs/groovy/#example"
+      }
+    },
+    "Home": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/",
+      "anchors": {
+        "menu": "/docs/"
+      }
+    },
+    "How_to_release": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "https://github.com/awaitility/awaitility/blob/master/RELEASING.md",
+      "anchors": {}
+    },
+    "Kotlin": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/kotlin/",
+      "anchors": {
+        "untilcallto": "/docs/kotlin/#untilcallto",
+        "untilnulluntilnotnull": "/docs/kotlin/#untilnulluntilnotnull",
+        "other-examples": "/docs/kotlin/#other-examples",
+        "during": "/docs/kotlin/#during",
+        "timeout-message": "/docs/kotlin/#timeout-message",
+        "ontimeout": "/docs/kotlin/#ontimeout",
+        "untilortimeout-and-untilassertedortimeout": "/docs/kotlin/#untilortimeout-and-untilassertedortimeout",
+        "untilthrown-and-untilthrownexactly": "/docs/kotlin/#untilthrown-and-untilthrownexactly",
+        "fail-fast": "/docs/kotlin/#fail-fast",
+        "example": "/docs/kotlin/#example"
+      }
+    },
+    "OldNews": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/news/",
+      "anchors": {}
+    },
+    "Release-Notes": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/release-notes/",
+      "anchors": {
+        "menu": "/release-notes/"
+      }
+    },
+    "Release-Notes-4.0.0": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/release-notes/4-0/",
+      "anchors": {
+        "release-notes-400": "/release-notes/4-0/",
+        "highlights": "/release-notes/4-0/#highlights",
+        "backward-incompatible-changes": "/release-notes/4-0/#backward-incompatible-changes",
+        "minor-changes": "/release-notes/4-0/#minor-changes"
+      }
+    },
+    "ReleaseNotes13": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/release-notes/1-3/",
+      "anchors": {
+        "release-notes-13": "/release-notes/1-3/",
+        "backward-incompatible-changes": "/release-notes/1-3/#backward-incompatible-changes",
+        "other-notable-changes": "/release-notes/1-3/#other-notable-changes",
+        "minor-changes": "/release-notes/1-3/#minor-changes"
+      }
+    },
+    "ReleaseNotes20": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/release-notes/2-0/",
+      "anchors": {
+        "release-notes-200": "/release-notes/2-0/",
+        "highlights": "/release-notes/2-0/#highlights",
+        "backward-incompatible-changes": "/release-notes/2-0/#backward-incompatible-changes",
+        "minor-changes": "/release-notes/2-0/#minor-changes"
+      }
+    },
+    "ReleaseNotes30": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/release-notes/3-0/",
+      "anchors": {
+        "release-notes-300": "/release-notes/3-0/",
+        "highlights": "/release-notes/3-0/#highlights",
+        "backward-incompatible-changes": "/release-notes/3-0/#backward-incompatible-changes",
+        "minor-changes": "/release-notes/3-0/#minor-changes"
+      }
+    },
+    "ReleaseNotes40": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/release-notes/4-0/",
+      "anchors": {
+        "release-notes-400": "/release-notes/4-0/",
+        "highlights": "/release-notes/4-0/#highlights",
+        "backward-incompatible-changes": "/release-notes/4-0/#backward-incompatible-changes",
+        "minor-changes": "/release-notes/4-0/#minor-changes"
+      }
+    },
+    "ReleaseNotes44": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/release-notes/4-4/",
+      "anchors": {
+        "release-notes-440": "/release-notes/4-4/",
+        "highlights": "/release-notes/4-4/#highlights",
+        "fixes": "/release-notes/4-4/#fixes",
+        "changes-that-might-affect-you-when-upgrading": "/release-notes/4-4/#changes-that-might-affect-you-when-upgrading",
+        "thanks": "/release-notes/4-4/#thanks",
+        "minor-changes": "/release-notes/4-4/#minor-changes"
+      }
+    },
+    "Scala": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/scala/",
+      "anchors": {
+        "example": "/docs/scala/#example"
+      }
+    },
+    "Usage": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/usage/",
+      "anchors": {
+        "contents": "/docs/usage/",
+        "links-and-code-examples": "/docs/usage/#links-and-code-examples",
+        "static-imports": "/docs/usage/basics/#static-imports",
+        "usage-examples": "/docs/usage/basics/",
+        "simple": "/docs/usage/basics/#simple",
+        "example-1---simple": "/docs/usage/basics/#example-1---simple",
+        "reusing-conditions": "/docs/usage/basics/#reusing-conditions",
+        "example-2---better-reuse": "/docs/usage/basics/#example-2---better-reuse",
+        "fields": "/docs/usage/basics/#fields",
+        "example-4---fields": "/docs/usage/basics/#example-4---fields",
+        "atomic-adders-and-accumulators": "/docs/usage/basics/#atomic-adders-and-accumulators",
+        "example-5---atomic": "/docs/usage/basics/#example-5---atomic",
+        "lambdas": "/docs/usage/basics/#lambdas",
+        "example-7---java-8": "/docs/usage/basics/#example-7---java-8",
+        "using-assertj-or-fest-assert": "/docs/usage/assertions/",
+        "example-8---using-assertj-or-fest-assert": "/docs/usage/assertions/",
+        "advanced": "/docs/usage/timeouts/#advanced",
+        "example-6---advanced": "/docs/usage/timeouts/#example-6---advanced",
+        "timeout-message": "/docs/usage/timeouts/#timeout-message",
+        "at-least": "/docs/usage/timeouts/#at-least",
+        "example-11---at-least": "/docs/usage/timeouts/#example-11---at-least",
+        "assert-that-a-value-is-maintained": "/docs/usage/timeouts/#assert-that-a-value-is-maintained",
+        "how-during-and-the-timeout-work-together": "/docs/usage/timeouts/#how-during-and-the-timeout-work-together",
+        "make-sure-something-does-not-happen": "/docs/usage/timeouts/#make-sure-something-does-not-happen",
+        "awaiting-without-throwing-on-timeout": "/docs/usage/timeouts/#awaiting-without-throwing-on-timeout",
+        "durations": "/docs/usage/timeouts/#durations",
+        "ignoring-exceptions": "/docs/usage/exceptions/#ignoring-exceptions",
+        "example-9---ignoring-exceptions": "/docs/usage/exceptions/#example-9---ignoring-exceptions",
+        "checked-exceptions-in-runnable-lambda-expressions": "/docs/usage/exceptions/#checked-exceptions-in-runnable-lambda-expressions",
+        "example-10---checked-exceptions-in-runnable-lambda-expressions": "/docs/usage/exceptions/#example-10---checked-exceptions-in-runnable-lambda-expressions",
+        "ignoring-uncaught-exceptions": "/docs/usage/exceptions/#ignoring-uncaught-exceptions",
+        "example-12---ignoring-uncaught-exceptions": "/docs/usage/exceptions/#example-12---ignoring-uncaught-exceptions",
+        "wait-until-an-exception-is-thrown": "/docs/usage/exceptions/#wait-until-an-exception-is-thrown",
+        "exception-handling": "/docs/usage/exceptions/#exception-handling",
+        "how-uncaught-exceptions-are-caught-and-parallel-tests": "/docs/usage/exceptions/#how-uncaught-exceptions-are-caught-and-parallel-tests",
+        "thread-handling": "/docs/usage/threads/#thread-handling",
+        "deadlock-detection": "/docs/usage/threads/#deadlock-detection",
+        "awaiting-in-a-static-initializer": "/docs/usage/threads/#awaiting-in-a-static-initializer",
+        "important": "/docs/usage/threads/#important",
+        "fixed-poll-interval": "/docs/usage/polling/#fixed-poll-interval",
+        "fibonacci-poll-interval": "/docs/usage/polling/#fibonacci-poll-interval",
+        "exponential-backoff-poll-interval": "/docs/usage/polling/#exponential-backoff-poll-interval",
+        "iterative-poll-interval": "/docs/usage/polling/#iterative-poll-interval",
+        "custom-poll-interval": "/docs/usage/polling/#custom-poll-interval",
+        "polling": "/docs/usage/polling/",
+        "reading-the-default-values": "/docs/usage/defaults/#reading-the-default-values",
+        "defaults": "/docs/usage/defaults/",
+        "condition-evaluation-listener": "/docs/usage/listeners/#condition-evaluation-listener",
+        "run-code-when-an-await-times-out": "/docs/usage/listeners/#run-code-when-an-await-times-out",
+        "fail-fast-reason-with-current-state": "/docs/usage/fail-fast/#fail-fast-reason-with-current-state",
+        "fail-fast-conditions": "/docs/usage/fail-fast/",
+        "android": "/docs/usage/android/"
+      }
+    },
+    "Usage-(Legacy)": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "address": "/docs/legacy/usage/",
+      "anchors": {
+        "contents": "/docs/legacy/usage/",
+        "static-imports": "/docs/legacy/usage/#static-imports",
+        "usage-examples": "/docs/legacy/usage/#usage-examples",
+        "example-1---simple": "/docs/legacy/usage/#example-1---simple",
+        "example-2---better-reuse": "/docs/legacy/usage/#example-2---better-reuse",
+        "example-3---proxy-based-conditions": "/docs/legacy/usage/#example-3---proxy-based-conditions",
+        "example-4---fields": "/docs/legacy/usage/#example-4---fields",
+        "example-5---atomic": "/docs/legacy/usage/#example-5---atomic",
+        "example-6---advanced": "/docs/legacy/usage/#example-6---advanced",
+        "example-7---java-8": "/docs/legacy/usage/#example-7---java-8",
+        "example-8---using-assertj-or-fest-assert": "/docs/legacy/usage/#example-8---using-assertj-or-fest-assert",
+        "version-3x-and-above": "/docs/legacy/usage/#version-3x-and-above",
+        "version-2x-and-below": "/docs/legacy/usage/#version-2x-and-below",
+        "example-9---ignoring-exceptions": "/docs/legacy/usage/#example-9---ignoring-exceptions",
+        "example-10---checked-exceptions-in-runnable-lambda-expressions": "/docs/legacy/usage/#example-10---checked-exceptions-in-runnable-lambda-expressions",
+        "version-3x-and-above-1": "/docs/legacy/usage/#version-3x-and-above-1",
+        "version-2x-and-below-1": "/docs/legacy/usage/#version-2x-and-below-1",
+        "example-11---at-least": "/docs/legacy/usage/#example-11---at-least",
+        "example-12---ignoring-uncaught-exceptions": "/docs/legacy/usage/#example-12---ignoring-uncaught-exceptions",
+        "thread-handling": "/docs/legacy/usage/#thread-handling",
+        "exception-handling": "/docs/legacy/usage/#exception-handling",
+        "deadlock-detection": "/docs/legacy/usage/#deadlock-detection",
+        "defaults": "/docs/legacy/usage/#defaults",
+        "polling": "/docs/legacy/usage/#polling",
+        "fixed-poll-interval": "/docs/legacy/usage/#fixed-poll-interval",
+        "fibonacci-poll-interval": "/docs/legacy/usage/#fibonacci-poll-interval",
+        "iterative-poll-interval": "/docs/legacy/usage/#iterative-poll-interval",
+        "custom-poll-interval": "/docs/legacy/usage/#custom-poll-interval",
+        "condition-evaluation-listener": "/docs/legacy/usage/#condition-evaluation-listener",
+        "duration": "/docs/legacy/usage/#duration",
+        "important": "/docs/legacy/usage/#important",
+        "links-and-code-examples": "/docs/legacy/usage/#links-and-code-examples"
+      }
+    },
+    "_Sidebar": {
+      "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
+      "skip": "navigation: replaced by a sidebar that points to the site"
+    }
+  },
+  "aliases": {
+    "Groovy": {
+      "groovy-23-and-above": "/docs/groovy/#prior-to-200-using-groovy-23-and-above"
+    },
+    "Usage": {
+      "duration": "/docs/usage/timeouts/#durations",
+      "example-3---proxy-based-conditions": "/docs/legacy/usage/#example-3---proxy-based-conditions",
+      "version-3x-and-above": "/docs/legacy/usage/#version-3x-and-above",
+      "version-2x-and-below": "/docs/legacy/usage/#version-2x-and-below",
+      "version-3x-and-above-1": "/docs/legacy/usage/#version-3x-and-above-1",
+      "version-2x-and-below-1": "/docs/legacy/usage/#version-2x-and-below-1",
+      "Example_8_-_Using_AssertJ_or_Fest_Assert": "/docs/usage/assertions/"
+    }
+  },
+  "textExceptions": [
+    {
+      "page": "Downloads",
+      "reason": "Bintray shut down in 2021. The site's Downloads section points to Maven Central instead."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        89,
+        91
+      ],
+      "reason": "Links to Bintray downloads. The site points to Maven Central instead."
+    },
+    {
+      "page": "Home",
+      "reason": "The wiki's menu. The site's sidebar replaces it."
+    },
+    {
+      "page": "Release-Notes",
+      "reason": "The wiki's release notes menu. /release-notes/ lists them."
+    },
+    {
+      "page": "Release-Notes-4.0.0",
+      "reason": "An earlier draft of ReleaseNotes40 with the same facts. ReleaseNotes40 is the one that moves."
+    },
+    {
+      "page": "Usage",
+      "lines": [
+        11,
+        45
+      ],
+      "reason": "Table of contents. Each page has its own."
+    },
+    {
+      "page": "Usage-(Legacy)",
+      "lines": [
+        10,
+        38
+      ],
+      "reason": "Table of contents. The page has its own."
+    }
+  ]
+}
