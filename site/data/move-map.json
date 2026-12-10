@@ -365,6 +365,14 @@
       "reason": "Table of contents. Each page has its own."
     },
     {
+      "page": "Usage",
+      "lines": [
+        81,
+        81
+      ],
+      "reason": "The basics page now starts with the lambda, so the sentence about inlining the method no longer fits. The method version moved to Reusing Conditions."
+    },
+    {
       "page": "Usage-(Legacy)",
       "lines": [
         10,
