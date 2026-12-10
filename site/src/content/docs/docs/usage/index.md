@@ -13,6 +13,8 @@ For Kotlin documentation click [here](/docs/kotlin/).<br>
 
 ---
 
+Awaitility does nothing to make your code thread-safe. See [thread safety](/docs/usage/threads/#important) before you write your first await.
+
 ## Links and code examples
 
   1. [Awaitility test case](https://github.com/awaitility/awaitility/blob/master/awaitility/src/test/java/org/awaitility/AwaitilityTest.java)

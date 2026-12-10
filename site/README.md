@@ -1,6 +1,6 @@
 # The new awaitility.org
 
-This folder will hold the new www.awaitility.org, an [Astro Starlight](https://starlight.astro.build) site, and the docs that move here from the [GitHub wiki](https://github.com/awaitility/awaitility/wiki). It isn't live. The live site is still the Jekyll site in the repository root, and `_config.yml` keeps this folder out of it.
+This folder holds the new www.awaitility.org, an [Astro Starlight](https://starlight.astro.build) site, with the docs that moved here from the [GitHub wiki](https://github.com/awaitility/awaitility/wiki). It isn't live yet. The live site is still the Jekyll site in the repository root, and `_config.yml` keeps this folder out of it.
 
 ## Run it locally
 
@@ -10,7 +10,8 @@ You need Node 22.23.4 or later.
 cd site
 npm install
 npm run dev       # http://localhost:4321, reloads as you edit
-npm run check     # tests the scripts, builds the site into dist/ and runs the move checks
+npm run check     # tests the scripts, builds the site into dist/ and checks that every wiki page, anchor,
+                  # code block and paragraph has a place on it
 npm run preview   # serves dist/ at http://localhost:4321
 ```
 
@@ -24,6 +25,21 @@ The build fails on a broken internal link.
 * `src/version.mjs` holds the current version. Write `%AWAITILITY_VERSION%` in a docs page and the build puts the version in.
 * `src/components/Dependency.astro` shows the Maven and Gradle dependency for a module, and `src/components/PollTimeline.astro` draws how Awaitility polls, on the landing page and the Polling page.
 * `src/styles/theme.css` and the `expressiveCode` settings in `astro.config.mjs` give the docs the same colours as the landing page: the crimson of the logo, on warm paper, with code on warm graphite.
+
+## The move from the wiki
+
+`scripts/convert.mjs` wrote the docs pages from a clone of the wiki at commit `26d65a6`. It cuts each wiki page at its headings, puts each part on the page that `data/move-map.json` names, points wiki links to the new addresses and writes the current version as `%AWAITILITY_VERSION%` in code and link URLs. The text is otherwise copied as it is.
+
+A few things were edited by hand after converting: the Downloads section of Getting started points to Maven Central instead of Bintray, the Polling page shows the poll timelines, and the usage guide points to thread safety. Running `convert` again would undo those, so check `git diff` after it. Before the wiki pages are replaced by stubs, wiki edits are picked up like this:
+
+```bash
+git clone https://github.com/awaitility/awaitility.wiki.git /tmp/wiki
+npm run sync-check -- /tmp/wiki   # lists wiki pages changed since the move
+npm run convert -- /tmp/wiki
+npm run check
+```
+
+After converting, set each converted page's `sha` in `data/move-map.json` to the wiki commit you converted from, so `sync-check` starts from there.
 
 ## What's here
 

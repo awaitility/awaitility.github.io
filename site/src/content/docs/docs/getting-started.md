@@ -104,7 +104,9 @@ There's a community-maintained Clojure wrapper, [awaitility-clj](https://github.
 
 ## Non-Maven / Gradle users
 
-[Download](/docs/getting-started/#downloads) <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-%AWAITILITY_VERSION%.zip">Awaitility</a> and put it in your class-path. You may also need to download the <a href="https://search.maven.org/remotecontent?filepath=org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar">Hamcrest 2.1</a> and put it in your classpath as well. Scala users must also download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-scala-%AWAITILITY_VERSION%.zip">awaitility-scala</a> and Groovy users must download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-groovy-%AWAITILITY_VERSION%.zip">awaitility-groovy</a>. Kotlin users may download <a href="http://dl.bintray.com/johanhaleby/generic/awaitility-kotlin-%AWAITILITY_VERSION%.zip">awaitility-kotlin</a> for additional extension functions.
+<a id="downloads"></a>
+
+Download the Awaitility jar from [Maven Central](https://repo1.maven.org/maven2/org/awaitility/awaitility/%AWAITILITY_VERSION%/) and put it in your class-path. You may also need to download [Hamcrest 2.1](https://repo1.maven.org/maven2/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar) and put it in your classpath as well. Scala users must also download [awaitility-scala](https://repo1.maven.org/maven2/org/awaitility/awaitility-scala/%AWAITILITY_VERSION%/) and Groovy users must download [awaitility-groovy](https://repo1.maven.org/maven2/org/awaitility/awaitility-groovy/%AWAITILITY_VERSION%/). Kotlin users may download [awaitility-kotlin](https://repo1.maven.org/maven2/org/awaitility/awaitility-kotlin/%AWAITILITY_VERSION%/) for additional extension functions. Older versions are on [Maven Central](https://central.sonatype.com/artifact/org.awaitility/awaitility/versions) too.
 
 ## Documentation
 

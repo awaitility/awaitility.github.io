@@ -3,11 +3,19 @@ title: "Polling"
 description: "How often Awaitility checks the condition: fixed, Fibonacci, exponential, iterative or your own interval."
 ---
 
+import PollTimeline from "../../../../components/PollTimeline.astro";
+
 Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
 Also note that [Duration.ZERO](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html#ZERO) is used as start value for all non-fixed poll intervals. For fixed poll intervals the poll delay is equal to the duration of the `FixedPollInterval` for backward compatibility reasons.
 
 Have a look at [this blog](http://code.haleby.se/2015/11/27/non-fixed-poll-intervals-in-awaitility/) for additional details.
+
+Each timeline below shows when an await checks its condition with a different poll interval: a cross where it doesn't hold yet, and a dot where it does. The times are only an illustration.
+
+<PollTimeline label="Fixed poll interval: the same gap between every poll" polls={[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300]} holdsAt={12} timeout={5000} caption="Fixed: the same gap between every poll." />
+<PollTimeline label="Fibonacci poll interval: the gaps grow like the Fibonacci sequence" polls={[100, 200, 400, 700, 1200, 2000, 3300]} holdsAt={6} timeout={5000} caption="Fibonacci: the gaps grow like the Fibonacci sequence." />
+<PollTimeline label="Exponential backoff poll interval: the gap doubles after each poll" polls={[100, 300, 700, 1500, 3100]} holdsAt={4} timeout={5000} caption="Exponential backoff: the gap doubles after each poll." />
 
 ## Fixed Poll Interval
 
