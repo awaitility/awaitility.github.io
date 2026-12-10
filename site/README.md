@@ -47,6 +47,21 @@ npm run check
 
 After converting, set each converted page's `sha` in `data/move-map.json` to the wiki commit you converted from, so `sync-check` starts from there.
 
+## Replace the wiki pages with stubs
+
+GitHub wikis can't redirect, so once the site is live each wiki page is replaced by a stub. A stub keeps every heading and `<a name>` anchor of the page, plus the aliases in `data/move-map.json`, so old links still land on the right heading, and each heading links to its new address. The sidebar and footer point to the site.
+
+Do this only after the site is live over HTTPS and `RELEASING.md` is on master in the awaitility repository, because the `How_to_release` stub links to it.
+
+```bash
+git clone https://github.com/awaitility/awaitility.wiki.git /tmp/wiki
+npm run sync-check -- /tmp/wiki   # nothing may have changed since the move
+npm run wiki-stubs -- /tmp/wiki
+cd /tmp/wiki && git diff          # check the stubs, then commit and push
+```
+
+Push `Usage.md` first, since most links point to it, then the rest. After that, consider turning off public editing of the wiki in the repository settings, so the stubs stay as they are.
+
 ## What's here
 
 * `data/wiki-inventory.json` lists every wiki page, every anchor a link can point to (each heading, with the id GitHub gives it, and each `<a name>`), every code block, paragraph and table cell, every place the current version is written out, and every link to a wiki page. Links from the old site's posts and the library's README are listed too. `scripts/inventory.mjs` writes it from a clone of the wiki.
