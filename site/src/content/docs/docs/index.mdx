@@ -1,0 +1,23 @@
+---
+title: "Documentation"
+description: "Everything about waiting for asynchronous systems in tests with Awaitility."
+---
+
+import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+
+Awaitility is a Java DSL for testing asynchronous systems. You say what should become true and how long that may take, and Awaitility polls until it is, or fails the test when it isn't. These pages describe Awaitility %AWAITILITY_VERSION%.
+
+<CardGrid>
+    <LinkCard title="Getting started" description="Add Awaitility to your Maven or Gradle build." href="/docs/getting-started/" />
+    <LinkCard title="Basics" description="Static imports and your first awaits: conditions, fields, atomics and lambdas." href="/docs/usage/basics/" />
+    <LinkCard title="Timeouts and durations" description="How long to wait, how long at least, and how long a value must hold." href="/docs/usage/timeouts/" />
+    <LinkCard title="Polling" description="How often Awaitility checks, and which thread does it." href="/docs/usage/polling/" />
+    <LinkCard title="Fail-fast conditions" description="Stop waiting as soon as you know the condition can never hold." href="/docs/usage/fail-fast/" />
+    <LinkCard title="Kotlin, Groovy and Scala" description="Extensions that make Awaitility read naturally in your language." href="/docs/kotlin/" />
+</CardGrid>
+
+## More
+
+- [Release notes](/release-notes/) for each major release, and the [change log](https://github.com/awaitility/awaitility/blob/master/changelog.txt) for every change.
+- The [Javadoc](https://javadoc.io/doc/org.awaitility/awaitility).
+- The [legacy usage guide](/docs/legacy/usage/) for Awaitility 1.x to 3.x.

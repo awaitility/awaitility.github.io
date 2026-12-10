@@ -1,0 +1,64 @@
+/* Awaitility's look for the docs pages: the crimson of the logo's "Await" on warm paper, and the warm graphite of the
+   hand for text and code. The landing page (src/pages/index.astro) uses the same colours. */
+
+:root {
+    --sl-font: "Source Sans 3 Variable", system-ui, sans-serif;
+    --sl-font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --aw-font-display: "Space Grotesk Variable", "Source Sans 3 Variable", system-ui, sans-serif;
+
+    /* Dark, Starlight's default. The crimson lifts to a coral red that reads on graphite. */
+    --sl-color-accent-low: #3a1513;
+    --sl-color-accent: #f26b5b;
+    --sl-color-accent-high: #ffd3cb;
+    --sl-color-white: #f6f1ec;
+    --sl-color-gray-1: #e6dfd8;
+    --sl-color-gray-2: #c3b9b0;
+    --sl-color-gray-3: #9a8f86;
+    --sl-color-gray-4: #6a605a;
+    --sl-color-gray-5: #3f3835;
+    --sl-color-gray-6: #26211f;
+    --sl-color-black: #171312;
+
+    --sl-color-blue-low: #2a2220;
+    --sl-color-blue: #e0a458;
+    --sl-color-blue-high: #f6dfc1;
+}
+
+:root[data-theme="light"] {
+    --sl-color-accent-low: #fbe4e1;
+    --sl-color-accent: #a2070f;
+    --sl-color-accent-high: #5c0409;
+    --sl-color-white: #1c1917;
+    --sl-color-gray-1: #292422;
+    --sl-color-gray-2: #44403c;
+    --sl-color-gray-3: #6b625c;
+    --sl-color-gray-4: #9c928a;
+    --sl-color-gray-5: #d9d1c8;
+    --sl-color-gray-6: #efe9e2;
+    --sl-color-gray-7: #f7f3ee;
+    --sl-color-black: #fbf8f4;
+
+    --sl-color-blue-low: #fbeedd;
+    --sl-color-blue: #9a5b0c;
+    --sl-color-blue-high: #4a2c06;
+}
+
+h1,
+h2,
+h3,
+.site-title {
+    font-family: var(--aw-font-display);
+    letter-spacing: -0.02em;
+}
+
+/* Inline code sits on the page's own warm tint. */
+.sl-markdown-content :not(pre) > code {
+    background: var(--sl-color-gray-6);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+}
+
+.sl-badge {
+    font-family: var(--sl-font-mono);
+    border-radius: 999px;
+}

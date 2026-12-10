@@ -1,0 +1,776 @@
+---
+// The landing page. It sits outside the Starlight shell so it can have its own layout, and uses the same colours and
+// fonts as the docs. The ids intro, news, release-notes, docs, documentation and who are the sections of the old
+// one-page site, so links such as www.awaitility.org/#news still land on the right section.
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/jetbrains-mono";
+import { getCollection } from "astro:content";
+import hand from "../assets/hand.png";
+import handDark from "../assets/hand-dark.png";
+import PollTimeline from "../components/PollTimeline.astro";
+import { AWAITILITY_VERSION as version } from "../version.mjs";
+
+const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const releaseNotes = (await getCollection("docs"))
+    .filter(({ id }) => id.startsWith("release-notes/") && id !== "release-notes")
+    .sort((a, b) => (a.data.sidebar.order ?? 0) - (b.data.sidebar.order ?? 0));
+const day = (date: Date) => date.toISOString().slice(0, 10);
+const summary = (body: string | undefined) => (body ?? "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/`/g, "").split(/(?<=\.)\s/).slice(0, 2).join(" ");
+
+// The language modules a reader can pick. Java needs only awaitility; the others add their own module next to it.
+const languages = [
+    ["java", "Java", []],
+    ["kotlin", "Kotlin", ["awaitility-kotlin"]],
+    ["groovy", "Groovy", ["awaitility-groovy"]],
+    ["scala", "Scala", ["awaitility-scala"]],
+] as const;
+
+// A poll every 250 ms. The condition holds at the 9th, after 2.25 seconds, inside the 5 second timeout.
+const polls = Array.from({ length: 9 }, (_, i) => (i + 1) * 250);
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Awaitility</title>
+        <meta name="description" content="Awaitility is a Java DSL for testing asynchronous systems. Say what should become true and how long it may take, and Awaitility waits for it." />
+        <link rel="icon" href="/favicon.png" />
+        <link rel="canonical" href="https://www.awaitility.org/" />
+        <script is:inline>
+            // Follows the theme the reader picked on the docs pages, which Starlight keeps in localStorage.
+            try {
+                const theme = localStorage.getItem("starlight-theme");
+                if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+            } catch {}
+        </script>
+    </head>
+    <body>
+        <header class="bar">
+            <div class="wrap bar-inner">
+                <a class="brand" href="/">
+                    <img class="on-light" src={hand.src} width="30" height="30" alt="" /><img class="on-dark" src={handDark.src} width="30" height="30" alt="" />
+                    <span><span class="await">Await</span>ility</span>
+                </a>
+                <nav class="nav" aria-label="Main">
+                    <a href="/docs/">Docs</a>
+                    <a href="/docs/getting-started/">Getting started</a>
+                    <a href="/release-notes/">Release notes</a>
+                    <a href="/news/">News</a>
+                </nav>
+                <div class="bar-end">
+                    <a class="pill" href="/release-notes/" title="The version these docs describe">v{version}</a>
+                    <a href="https://github.com/awaitility/awaitility">GitHub</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="intro" class="hero">
+                <div class="wrap hero-grid">
+                    <div class="hero-text">
+                        <p class="eyebrow">await · poll · until</p>
+                        <h1>Stop sleeping in your tests. <span class="await">Await</span> instead.</h1>
+                        <p class="lede">
+                            Testing asynchronous systems is hard. Awaitility is a small Java DSL that lets you say what should become true and how long that may
+                            take. It polls until it is, and fails the test with a clear message when it isn't.
+                        </p>
+                        <div class="actions">
+                            <a class="button primary" href="/docs/getting-started/">Get started</a>
+                            <a class="button" href="/docs/usage/">Read the usage guide</a>
+                        </div>
+                    </div>
+
+                    <figure class="await-panel" aria-label="An Awaitility test and how it polls">
+                        <div class="panel-head"><span class="file">CustomerStatusTest.java</span><span>test</span></div>
+                        <pre class="code"><span class="c">// Publish an asynchronous message to a broker</span>
+messageBroker.publishMessage(updateCustomerStatusMessage);
+
+<span class="c">// Wait until the asynchronous operation completes</span>
+<span class="k">await</span>().<span class="k">atMost</span>(<span class="n">5</span>, SECONDS)
+       .<span class="k">pollInterval</span>(<span class="n">250</span>, MILLISECONDS)
+       .<span class="k">until</span>(customerStatusIsUpdated());</pre>
+                        <div class="panel-mid"><span>9 polls · condition met</span><span class="status">✓ 2.25 s</span></div>
+                        <div class="timeline">
+                            <PollTimeline label="Awaitility polls every 250 ms and the condition holds after 2.25 seconds, inside the 5 second timeout" polls={polls} holdsAt={8} timeout={5000} />
+                        </div>
+                    </figure>
+                </div>
+            </section>
+
+            <section id="docs" class="band alt">
+                <div class="wrap">
+                    <h2 id="documentation" class="visually-hidden">Documentation</h2>
+                    <div class="features">
+                        <a class="feature" href="/docs/usage/basics/">
+                            <span class="eyebrow">until</span>
+                            <h3>Wait for anything</h3>
+                            <p>A lambda, a field, an atomic, a method call, or an AssertJ, Hamcrest or Kotlin assertion that has to pass.</p>
+                        </a>
+                        <a class="feature" href="/docs/usage/timeouts/">
+                            <span class="eyebrow">atMost · atLeast · during</span>
+                            <h3>Say how long</h3>
+                            <p>Upper and lower bounds, a value that must hold for a while, and awaits that return a result instead of throwing on timeout.</p>
+                        </a>
+                        <a class="feature" href="/docs/usage/fail-fast/">
+                            <span class="eyebrow">failFast · onTimeout</span>
+                            <h3>Fail with a reason</h3>
+                            <p>Stop as soon as a state shows the wait is hopeless, ignore the exceptions you expect, and run code when time runs out.</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="band" aria-labelledby="build-heading">
+                <div class="wrap split">
+                    <div class="split-text">
+                        <h2 id="build-heading">Add it to your build</h2>
+                        <p>Awaitility is on Maven Central. Pick your language and copy the dependencies.</p>
+                        <div class="chips" role="radiogroup" aria-label="Language">
+                            {
+                                languages.map(([id, label, artifacts], i) => (
+                                    <button type="button" class="chip" role="radio" data-artifacts={artifacts.join(" ")} aria-checked={i === 0 ? "true" : "false"}>
+                                        {label}
+                                    </button>
+                                ))
+                            }
+                        </div>
+                        <p class="small">The Kotlin, Groovy and Scala modules add language extensions on top of <code>awaitility</code>. You can use plain Awaitility from any JVM language.</p>
+                    </div>
+                    <div class="snippet">
+                        <div class="tabs" role="tablist">
+                            <button type="button" role="tab" class="tab" data-tool="maven" aria-selected="true">Maven</button>
+                            <button type="button" role="tab" class="tab" data-tool="gradle" aria-selected="false">Gradle</button>
+                        </div>
+                        <pre class="code" id="snippet" data-version={version}></pre>
+                        <button type="button" class="copy" id="copy">Copy</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="news" class="band alt">
+                <div class="wrap">
+                    <div class="heading-row">
+                        <h2>News</h2>
+                        <a href="/news/">All news</a>
+                    </div>
+                    <ol class="news">
+                        {
+                            news.map((item) => (
+                                <li>
+                                    <time datetime={day(item.data.date)}>{day(item.data.date)}</time>
+                                    <div>
+                                        <strong>{item.data.title}</strong>
+                                        <p>{summary(item.body)}</p>
+                                    </div>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </div>
+            </section>
+
+            <section id="release-notes" class="band">
+                <div class="wrap">
+                    <div class="heading-row">
+                        <h2>Release notes</h2>
+                        <a href="/release-notes/">All releases</a>
+                    </div>
+                    <ul class="releases">
+                        {releaseNotes.map((page) => <li><a href={`/${page.id}/`}>{page.data.title.replace("Awaitility ", "")}</a></li>)}
+                    </ul>
+                    <p class="small">Smaller changes are in the <a href="https://github.com/awaitility/awaitility/blob/master/changelog.txt">change log</a>.</p>
+                </div>
+            </section>
+
+            <section id="who" class="band alt">
+                <div class="wrap who">
+                    <h2>Who</h2>
+                    <p>
+                        Awaitility is developed and maintained by <a href="https://github.com/johanhaleby">Johan Haleby</a> with the help of many{" "}
+                        <a href="https://github.com/awaitility/awaitility/graphs/contributors">contributors</a>. Johan started the project with Jan Kronquist at
+                        Jayway in January 2010. It is now sponsored by <a href="https://www.parkster.se">Parkster</a>.
+                    </p>
+                    <p>
+                        Want to help? Open a <a href="https://github.com/awaitility/awaitility/pulls">pull request</a> or an{" "}
+                        <a href="https://github.com/awaitility/awaitility/issues">issue</a>, or ask on the{" "}
+                        <a href="https://groups.google.com/forum/#!forum/awaitility">mailing list</a>.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <div class="wrap foot-inner">
+                <span>Awaitility is open source under the Apache 2.0 license.</span>
+                <span class="foot-links">
+                    <a href="https://github.com/awaitility/awaitility">GitHub</a>
+                    <a href="https://github.com/awaitility/awaitility/issues">Issues</a>
+                    <a href="https://groups.google.com/forum/#!forum/awaitility">Mailing list</a>
+                    <a href="https://javadoc.io/doc/org.awaitility/awaitility">Javadoc</a>
+                </span>
+            </div>
+        </footer>
+        <script>
+            // The "add it to your build" snippet: awaitility, and the module of the language the reader picks.
+            const snippet = document.getElementById("snippet")!;
+            const version = snippet.dataset.version!;
+            const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
+            const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tab")];
+            let tool = "maven";
+            function render() {
+                const picked = chips.find((chip) => chip.getAttribute("aria-checked") === "true");
+                const artifacts = ["awaitility", ...(picked?.dataset.artifacts ?? "").split(" ").filter(Boolean)];
+                snippet.textContent =
+                    tool === "gradle"
+                        ? artifacts.map((a) => `testImplementation("org.awaitility:${a}:${version}")`).join("\n")
+                        : artifacts
+                              .map((a) => `<dependency>\n    <groupId>org.awaitility</groupId>\n    <artifactId>${a}</artifactId>\n    <version>${version}</version>\n    <scope>test</scope>\n</dependency>`)
+                              .join("\n");
+            }
+            for (const chip of chips) {
+                chip.addEventListener("click", () => {
+                    for (const other of chips) other.setAttribute("aria-checked", String(other === chip));
+                    render();
+                });
+            }
+            for (const tab of tabs) {
+                tab.addEventListener("click", () => {
+                    tool = tab.dataset.tool!;
+                    for (const other of tabs) other.setAttribute("aria-selected", String(other === tab));
+                    render();
+                });
+            }
+            document.getElementById("copy")!.addEventListener("click", async (event) => {
+                const button = event.currentTarget as HTMLButtonElement;
+                try {
+                    await navigator.clipboard.writeText(snippet.textContent ?? "");
+                    button.textContent = "Copied";
+                } catch {
+                    getSelection()?.selectAllChildren(snippet);
+                    button.textContent = "Press Ctrl+C";
+                }
+                setTimeout(() => (button.textContent = "Copy"), 2000);
+            });
+            render();
+        </script>
+    </body>
+</html>
+
+<style is:global>
+    :root {
+        --paper: #fbf8f4;
+        --paper-2: #f3ede6;
+        --ink: #1c1917;
+        --ink-2: #44403c;
+        --ink-3: #6b625c;
+        --line: #e4dcd2;
+        --crimson: #a2070f;
+        --crimson-bright: #c1121f;
+        --crimson-soft: #fbe4e1;
+        --panel: #1c1817;
+        --panel-2: #151211;
+        --panel-line: #2e2826;
+        --panel-ink: #ece5de;
+        --panel-quiet: #9a8f86;
+        --panel-key: #f26b5b;
+        --panel-num: #e0a458;
+        --font-display: "Space Grotesk Variable", "Source Sans 3 Variable", system-ui, sans-serif;
+        --font-body: "Source Sans 3 Variable", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+        --on-light: block;
+        --on-dark: none;
+        color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+            --on-light: none;
+            --on-dark: block;
+            --paper: #171312;
+            --paper-2: #1f1a19;
+            --ink: #f6f1ec;
+            --ink-2: #d2c9c1;
+            --ink-3: #a1968d;
+            --line: #2e2826;
+            --crimson: #f26b5b;
+            --crimson-bright: #d62f2f;
+            --crimson-soft: #3a1513;
+            --panel: #110e0d;
+            --panel-2: #0c0a09;
+            --panel-line: #2e2826;
+            color-scheme: dark;
+        }
+    }
+    :root[data-theme="dark"] {
+        --on-light: none;
+        --on-dark: block;
+        --paper: #171312;
+        --paper-2: #1f1a19;
+        --ink: #f6f1ec;
+        --ink-2: #d2c9c1;
+        --ink-3: #a1968d;
+        --line: #2e2826;
+        --crimson: #f26b5b;
+        --crimson-bright: #d62f2f;
+        --crimson-soft: #3a1513;
+        --panel: #110e0d;
+        --panel-2: #0c0a09;
+        --panel-line: #2e2826;
+        color-scheme: dark;
+    }
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+    body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 18px;
+        line-height: 1.55;
+    }
+    a {
+        color: var(--crimson);
+    }
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--crimson);
+        outline-offset: 2px;
+    }
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+        margin: 0;
+    }
+    code {
+        font-family: var(--font-mono);
+        font-size: 0.85em;
+    }
+    .await {
+        color: var(--crimson);
+    }
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    @media (min-width: 760px) {
+        .wrap {
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+    }
+    .bar {
+        border-bottom: 1px solid var(--line);
+    }
+    .bar-inner {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+        min-height: 64px;
+        padding-block: 10px;
+    }
+    .on-light {
+        display: var(--on-light);
+    }
+    .on-dark {
+        display: var(--on-dark);
+    }
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 21px;
+        letter-spacing: -0.02em;
+    }
+    .nav,
+    .bar-end {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        font-size: 16px;
+    }
+    .nav a,
+    .bar-end a {
+        color: var(--ink-2);
+        text-decoration: none;
+    }
+    .nav a:hover,
+    .bar-end a:hover {
+        color: var(--crimson);
+    }
+    .bar-end {
+        margin-left: auto;
+        align-items: center;
+    }
+    .bar-end .pill {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--crimson);
+        color: var(--crimson);
+    }
+    .hero {
+        padding-block: 72px 80px;
+    }
+    .hero-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 48px;
+    }
+    .hero-text {
+        flex: 1 1 400px;
+        min-width: 0;
+    }
+    .eyebrow {
+        margin: 0 0 16px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+    }
+    .hero h1 {
+        font-size: clamp(40px, 5.4vw, 66px);
+        line-height: 1;
+        font-weight: 700;
+    }
+    .lede {
+        margin: 24px 0 0;
+        font-size: 20px;
+        color: var(--ink-2);
+        max-width: 32em;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+    }
+    .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .button:hover {
+        border-color: var(--ink-3);
+    }
+    .button.primary {
+        background: var(--crimson-bright);
+        border-color: var(--crimson-bright);
+        color: #ffffff;
+    }
+    .await-panel {
+        flex: 1 1 520px;
+        min-width: 0;
+        margin: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+        box-shadow: 0 24px 60px -30px rgb(28 25 23 / 0.45);
+    }
+    .panel-head,
+    .panel-mid {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--panel-quiet);
+    }
+    .panel-head span:last-child,
+    .panel-mid .status {
+        margin-left: auto;
+    }
+    .panel-head {
+        border-bottom: 1px solid var(--panel-line);
+        background: var(--panel-2);
+    }
+    .file {
+        color: var(--panel-ink);
+        font-weight: 600;
+    }
+    .panel-mid {
+        border-top: 1px solid var(--panel-line);
+    }
+    .status {
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: #d62f2f;
+        color: #ffffff;
+        font-weight: 700;
+    }
+    .await-panel .code {
+        margin: 0;
+        padding: 20px 22px;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--panel-ink);
+    }
+    .c {
+        color: var(--panel-quiet);
+    }
+    .k {
+        color: var(--panel-key);
+        font-weight: 600;
+    }
+    .n {
+        color: var(--panel-num);
+    }
+    .timeline {
+        padding: 8px 22px 18px;
+        --poll-tick: #9a8f86;
+        --poll-held: #f26b5b;
+        --poll-axis: #3f3835;
+    }
+    .band {
+        padding-block: 64px;
+        border-top: 1px solid var(--line);
+    }
+    .band.alt {
+        background: var(--paper-2);
+    }
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 36px;
+    }
+    .feature {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 18px;
+        border-top: 3px solid var(--crimson);
+        color: inherit;
+        text-decoration: none;
+    }
+    .feature .eyebrow {
+        margin: 0;
+        font-size: 12px;
+        color: var(--crimson);
+        text-transform: none;
+        letter-spacing: 0;
+    }
+    .feature h3 {
+        font-size: 26px;
+    }
+    .feature p {
+        margin: 0;
+        color: var(--ink-2);
+    }
+    .feature:hover h3 {
+        color: var(--crimson);
+    }
+    .split {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        align-items: flex-start;
+    }
+    .split-text {
+        flex: 1 1 340px;
+    }
+    .split-text h2,
+    .heading-row h2,
+    .who h2 {
+        font-size: 34px;
+    }
+    .split-text p {
+        color: var(--ink-2);
+    }
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0;
+    }
+    .chip {
+        font: inherit;
+        font-size: 15px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink-2);
+        cursor: pointer;
+    }
+    .chip[aria-checked="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+    }
+    .small {
+        font-size: 15px;
+        color: var(--ink-3);
+    }
+    .snippet {
+        position: relative;
+        flex: 1 1 460px;
+        min-width: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+    }
+    .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 8px 10px 0;
+        background: var(--panel-2);
+        border-bottom: 1px solid var(--panel-line);
+    }
+    .tab {
+        font: inherit;
+        font-size: 14px;
+        padding: 6px 12px 8px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: var(--panel-quiet);
+        cursor: pointer;
+    }
+    .tab[aria-selected="true"] {
+        color: var(--panel-ink);
+        border-bottom-color: #f26b5b;
+    }
+    .snippet .code {
+        margin: 0;
+        padding: 18px 20px;
+        min-height: 180px;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--panel-ink);
+    }
+    .copy {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        font: inherit;
+        font-size: 13px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--panel-line);
+        background: var(--panel);
+        color: var(--panel-ink);
+        cursor: pointer;
+    }
+    .heading-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    .news {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 22px;
+    }
+    .news li {
+        display: grid;
+        grid-template-columns: minmax(110px, auto) 1fr;
+        gap: 6px 24px;
+    }
+    .news time {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--ink-3);
+        padding-top: 3px;
+    }
+    .news p {
+        margin: 4px 0 0;
+        color: var(--ink-2);
+    }
+    @media (max-width: 560px) {
+        .news li {
+            grid-template-columns: 1fr;
+        }
+    }
+    .releases {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .releases a {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 15px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        color: var(--ink);
+    }
+    .releases a:hover {
+        border-color: var(--crimson);
+        color: var(--crimson);
+    }
+    .who p {
+        max-width: 760px;
+    }
+    .who p {
+        color: var(--ink-2);
+    }
+    .foot {
+        border-top: 1px solid var(--line);
+        padding-block: 28px;
+        font-size: 15px;
+        color: var(--ink-3);
+    }
+    .foot-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        justify-content: space-between;
+    }
+    .foot-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+    .foot a {
+        color: var(--ink-2);
+    }
+</style>
