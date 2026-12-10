@@ -73,6 +73,32 @@ await withAlias "Kotlin Test" ignoreExceptionsInstanceOf
 
 The examples below use `import org.awaitility.kotlin.*` and `import kotlin.time.Duration.Companion.seconds`.
 
+## More of the DSL
+
+Most settings in the Java API have an infix version in Kotlin. Here are a few that the rest of this page doesn't show:
+
+```kotlin
+// Log each evaluation, here to an SLF4J logger
+await logging { log.info(it) } until { repository.count() == 2 }
+
+// Wait for an AtomicBoolean
+await atMost 5.seconds untilTrue ready
+await untilFalse busy
+
+// Ignore exceptions that match a predicate
+await ignoreExceptionsMatching { it is IOException } until { repository.count() == 2 }
+
+// Poll in a thread or executor of your own
+await pollThread { Thread(it, "poller") } until { repository.count() == 2 }
+await pollExecutorService executor until { repository.count() == 2 }
+```
+
+`with`, `given`, `then`, `and` and `forever` are properties, so they don't need parentheses. `forever` waits without a timeout (see [Wait without a timeout](/docs/usage/timeouts/#wait-without-a-timeout)):
+
+```kotlin
+await.forever failFast { job.failed } until { job.done }
+```
+
 ## during
 
 `during` checks that a condition holds continuously for a period of time (see [Assert that a value is maintained](/docs/usage/timeouts/#assert-that-a-value-is-maintained) for details):

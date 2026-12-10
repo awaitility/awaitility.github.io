@@ -54,3 +54,18 @@ try {
 ```
 
 The getters are also handy when a test needs to wait a bit longer than the configured default, for example `atMost(Awaitility.getDefaultTimeout().multipliedBy(2))`.
+
+## Other defaults
+
+Most things you can set on a single await can also be set for all of them. These are the static methods on `Awaitility` that do it:
+
+| What | Methods | More |
+| --- | --- | --- |
+| Log each evaluation | `setDefaultLogging()`, `setLogging(..)` | [Log each evaluation](/docs/usage/listeners/#log-each-evaluation) |
+| Listen to each evaluation | `setDefaultConditionEvaluationListener(..)` | [Listeners](/docs/usage/listeners/) |
+| Ignore exceptions | `ignoreExceptionsByDefault()`, `ignoreExceptionByDefault(..)`, `ignoreExceptionsByDefaultMatching(..)` | [Ignore exceptions in every await](/docs/usage/exceptions/#ignore-exceptions-in-every-await) |
+| Catch uncaught exceptions from other threads | `catchUncaughtExceptionsByDefault()`, `doNotCatchUncaughtExceptionsByDefault()` | [Uncaught exceptions](/docs/usage/exceptions/#ignoring-uncaught-exceptions) |
+| Fail fast | `setDefaultFailFastCondition(..)` | [Fail fast](/docs/usage/fail-fast/) |
+| Which thread polls | `pollInSameThread()`, `pollThread(..)`, `pollExecutorService(..)` | [Threads](/docs/usage/threads/) |
+
+A setting on a single await wins over the default. `Awaitility.reset()` puts all of these back, together with the timeout, poll interval and poll delay.

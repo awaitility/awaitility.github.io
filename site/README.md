@@ -36,7 +36,7 @@ The site keeps every address the old Jekyll site served. `/intro`, `/who` and th
 
 `scripts/convert.mjs` wrote the docs pages from a clone of the wiki at commit `26d65a6`. It cuts each wiki page at its headings, puts each part on the page that `data/move-map.json` names, points wiki links to the new addresses and writes the current version as `%AWAITILITY_VERSION%` in code and link URLs. The text is otherwise copied as it is.
 
-A few things were edited by hand after converting: the Downloads section of Getting started points to Maven Central instead of Bintray, the Polling page shows the poll timelines, and the usage guide points to thread safety. Running `convert` again would undo those, so check `git diff` after it. Before the wiki pages are replaced by stubs, wiki edits are picked up like this:
+A few things were edited by hand after converting: the Downloads section of Getting started points to Maven Central instead of Bintray, the Polling page shows the poll timelines, the usage guide points to thread safety, and sections were added for features the wiki never covered (logging, default exception handling, `forever()`, `untilFalse`, Java modules and more of the Kotlin DSL). Running `convert` again would undo those, so check `git diff` after it. Before the wiki pages are replaced by stubs, wiki edits are picked up like this:
 
 ```bash
 git clone https://github.com/awaitility/awaitility.wiki.git /tmp/wiki

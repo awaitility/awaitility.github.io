@@ -102,6 +102,18 @@ testImplementation 'org.awaitility:awaitility-groovy:%AWAITILITY_VERSION%'
 
 There's a community-maintained Clojure wrapper, [awaitility-clj](https://github.com/jordanrobinson/awaitility-clj) (on [Clojars](https://clojars.org/uk.co.jordanrobinson/awaitility-clj)). It's a separate project, so see its README for how to use it.
 
+## Java modules
+
+Since 4.4.0 the jars have fixed module names, so you can use them on the module path: `org.awaitility`, `org.awaitility.kotlin`, `org.awaitility.scala` and `org.awaitility.groovy`. If your tests are a named module, require the one you use:
+
+```java
+module com.example.tests {
+    requires org.awaitility;
+}
+```
+
+Before 4.4.0 the names came from the jar file names (`awaitility`, `awaitility.kotlin` and so on), so change your `requires` when you upgrade.
+
 ## Non-Maven / Gradle users
 
 <a id="downloads"></a>

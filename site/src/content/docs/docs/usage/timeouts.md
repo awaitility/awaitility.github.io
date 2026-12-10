@@ -165,6 +165,20 @@ A `ConditionEvaluationListener` and an `onTimeout(..)` callback are notified in 
 
 The Kotlin DSL has `untilOrTimeout` and `untilAssertedOrTimeout`, see [Kotlin](/docs/kotlin/).
 
+## Wait without a timeout
+
+`forever()` waits until the condition is fulfilled, however long that takes:
+
+```java
+await().forever().until(() -> job.isDone());
+```
+
+Be careful with it. If the condition is never fulfilled, the test hangs. It works best together with something else that can end the wait, such as a [fail-fast condition](/docs/usage/fail-fast/) or a timeout on the test itself, such as JUnit's `@Timeout`:
+
+```java
+await().forever().failFast("Job failed", () -> job.hasFailed()).until(() -> job.isDone());
+```
+
 ## Durations
 
 Awaitility uses `java.time.Duration` everywhere. The [Durations](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/Durations.html) class contains some predefined values that you can import statically from `org.awaitility.Durations`:

@@ -140,6 +140,14 @@ AtomicBoolean atomic = new AtomicBoolean(false);
 await().untilTrue(atomic);
 ```
 
+`untilFalse` waits for it to become false:
+
+```java
+AtomicBoolean busy = new AtomicBoolean(true);
+// Do some async stuff that eventually sets busy to false
+await().untilFalse(busy);
+```
+
 If you're using Adders, such as [LongAdder](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/atomic/LongAdder.html), Awaitility allows you to simply wait for it to reach a certain value:
 
 ```java

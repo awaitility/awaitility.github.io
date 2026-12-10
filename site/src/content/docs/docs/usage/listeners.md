@@ -87,3 +87,37 @@ Good to know:
 * The callback is set per await. There is no global default for it.
 
 The Kotlin DSL has `onTimeout` as an infix function, see [Kotlin](/docs/kotlin/).
+
+## Log each evaluation
+
+Since 4.2.1 you don't need to create the logger yourself. `logging()` prints each evaluation to `System.out`:
+
+```java
+await().logging().pollInterval(100, MILLISECONDS).until(() -> counter.get() >= 3);
+```
+
+The output looks like this:
+
+```text
+Starting evaluation
+Condition defined as a lambda expression in MyTest returned false (elapsed time 107 milliseconds, remaining time 9893 milliseconds (last poll interval was 100 milliseconds))
+Condition defined as a lambda expression in MyTest returned false (elapsed time 226 milliseconds, remaining time 9774 milliseconds (last poll interval was 100 milliseconds))
+Condition defined as a lambda expression in MyTest returned true after 328 milliseconds (remaining time 9672 milliseconds, last poll interval was 100 milliseconds)
+```
+
+Ignored exceptions show up as `Exception <message> has been ignored`. If the await times out, the timeout message is logged just before the `ConditionTimeoutException` is thrown.
+
+To log somewhere else, pass a `Consumer<String>`, such as an SLF4J logger:
+
+```java
+await().logging(log::info).until(() -> counter.get() >= 3);
+```
+
+To log every await in your tests, set it once:
+
+```java
+Awaitility.setDefaultLogging();     // to System.out
+Awaitility.setLogging(log::info);   // to your own logger
+```
+
+This sets the default condition evaluation listener, the same one that `Awaitility.setDefaultConditionEvaluationListener(..)` sets. So whichever of them you call last wins. A listener or `logging(..)` on a single await replaces the default for that await, and `Awaitility.reset()` turns the default logging off again.

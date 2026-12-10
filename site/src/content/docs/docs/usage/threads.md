@@ -28,6 +28,8 @@ with().pollInSameThread().await().atMost(1000, MILLISECONDS).until(...);
 
 This is an advanced feature and you should be careful when combining "pollInSameThread" with conditions that wait forever (or a long time) since Awaitility cannot interrupt the thread when it's using the same thread as the test.
 
+All three can also be set for every await, with `Awaitility.pollInSameThread()`, `Awaitility.pollThread(..)` and `Awaitility.pollExecutorService(..)`. Awaitility never shuts down an executor service that you give it, so do that yourself when your tests are done.
+
 ## Deadlock detection
 
 Awaitility automatically detects deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.

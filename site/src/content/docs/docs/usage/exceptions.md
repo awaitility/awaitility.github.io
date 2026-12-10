@@ -33,6 +33,35 @@ given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find 
 
 You can also ignore instances of `Throwable`.
 
+### Exact type or subclasses
+
+`ignoreException(..)` only ignores the exact type you give it, not its subclasses. So `ignoreException(RuntimeException.class)` still lets an `IllegalStateException` fail the test. To ignore a type and all of its subclasses, use `ignoreExceptionsInstanceOf(..)`:
+
+```java
+await().ignoreExceptionsInstanceOf(RuntimeException.class).until(() -> SocketUtils.findAvailableTcpPort(x,y));
+```
+
+### Ignore exceptions in every await
+
+If most of your awaits should ignore the same exceptions, you can set it once, for example in a `@BeforeAll` method:
+
+```java
+Awaitility.ignoreExceptionsByDefault();                                         // all exceptions
+Awaitility.ignoreExceptionByDefault(IllegalStateException.class);               // only this exact type
+Awaitility.ignoreExceptionsByDefaultMatching(e -> e instanceof IOException);    // a predicate
+Awaitility.ignoreExceptionsByDefaultMatching(instanceOf(IOException.class));    // or a Hamcrest matcher
+```
+
+Each call replaces the default set by the one before, so only the last one counts.
+
+An await that says which exceptions to ignore uses its own setting instead of the default. It doesn't add to it. If the default ignores `IllegalStateException` and an await calls `ignoreException(IllegalArgumentException.class)`, an `IllegalStateException` fails that await. To make one await fail on any exception while the default ignores them, use `ignoreNoExceptions()`:
+
+```java
+await().ignoreNoExceptions().until(() -> SocketUtils.findAvailableTcpPort(x,y));
+```
+
+`Awaitility.reset()` goes back to ignoring nothing.
+
 <a id="example-10---checked-exceptions-in-runnable-lambda-expressions"></a>
 
 ## Checked exceptions in Runnable lambda expressions
@@ -96,6 +125,8 @@ private static class ErrorTestTask implements Runnable {
     }
 }
 ```
+
+To stop catching uncaught exceptions in every await, call `Awaitility.doNotCatchUncaughtExceptionsByDefault()`. After that you can turn it back on for a single await with `catchUncaughtExceptions()`, or for all of them with `Awaitility.catchUncaughtExceptionsByDefault()`. Read [how uncaught exceptions are caught](#how-uncaught-exceptions-are-caught-and-parallel-tests) before you do that in tests that run in parallel.
 
 ## Wait until an exception is thrown
 
