@@ -4,6 +4,7 @@
     "Downloads": {
       "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
       "address": "/docs/getting-started/#downloads",
+      "redirectOnly": "Bintray shut down in 2021. Getting started has a Downloads section that points to Maven Central instead.",
       "anchors": {
         "current-downloads": "/docs/getting-started/#downloads",
         "previous-versions": "/docs/getting-started/#downloads"
@@ -81,7 +82,8 @@
         "highlights": "/release-notes/4-0/#highlights",
         "backward-incompatible-changes": "/release-notes/4-0/#backward-incompatible-changes",
         "minor-changes": "/release-notes/4-0/#minor-changes"
-      }
+      },
+      "redirectOnly": "An earlier draft of ReleaseNotes40 with the same facts. ReleaseNotes40 is the one that moves."
     },
     "ReleaseNotes13": {
       "sha": "26d65a60d910499ea9998a57c46bca0ec62c5968",
@@ -259,10 +261,6 @@
   },
   "textExceptions": [
     {
-      "page": "Downloads",
-      "reason": "Bintray shut down in 2021. The site's Downloads section points to Maven Central instead."
-    },
-    {
       "page": "Getting_started",
       "lines": [
         89,
@@ -277,10 +275,6 @@
     {
       "page": "Release-Notes",
       "reason": "The wiki's release notes menu. /release-notes/ lists them."
-    },
-    {
-      "page": "Release-Notes-4.0.0",
-      "reason": "An earlier draft of ReleaseNotes40 with the same facts. ReleaseNotes40 is the one that moves."
     },
     {
       "page": "Usage",

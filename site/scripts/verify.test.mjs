@@ -184,3 +184,15 @@ test("a text exception without a reason is a problem", () => {
     const map = { pages: {}, textExceptions: [{ page: "Home" }] };
     assert.deepEqual(checkText({ version: "4.4.0", pages: {} }, map, []), ["the text exception for Home gives no reason"]);
 });
+
+test("on a built site, an alias's address must exist too", () => {
+    const map = moveMap();
+    map.aliases = { Usage: { old: "/docs/usage/ssl/#gone" } };
+    const dir = builtSite({
+        "docs/usage": "",
+        "docs/usage/ssl": "<h1>SSL</h1>",
+        "docs/usage/request-data": '<h2 id="cookies">Cookies</h2>',
+        "docs/usage/verifying-responses": '<h2 id="cookies">Cookies</h2>',
+    });
+    assert.deepEqual(checkSite(dir, map), ["Usage#old moves to /docs/usage/ssl/#gone, which has no #gone"]);
+});
