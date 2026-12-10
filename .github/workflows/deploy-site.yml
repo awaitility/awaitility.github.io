@@ -1,0 +1,63 @@
+# Builds the new site in site/ and publishes it to GitHub Pages. For now it only runs when started by hand from the
+# Actions tab, so merging changes nothing on www.awaitility.org. To go live:
+#
+#   1. Make sure https://www.awaitility.org works: Settings > Pages shows the custom domain with a certificate, and
+#      "Enforce HTTPS" is on.
+#   2. Settings > Pages > Build and deployment > Source: "GitHub Actions".
+#   3. Actions > Deploy site > Run workflow, on master.
+#   4. Check that Settings > Pages still shows www.awaitility.org with HTTPS, and open https://www.awaitility.org.
+#
+# To roll back, set the source back to "Deploy from a branch" (master, / (root)). The Jekyll site is still there.
+# Once the new site has run for a few days, a follow-up change removes the Jekyll files and makes this workflow run on
+# every push to master.
+name: Deploy site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+
+      # The same check as on pull requests: tests, build, links, old addresses, CNAME, and every wiki page, anchor, code
+      # block and paragraph on the site.
+      - run: npm run check
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -10,8 +10,8 @@ You need Node 22.23.4 or later.
 cd site
 npm install
 npm run dev       # http://localhost:4321, reloads as you edit
-npm run check     # tests the scripts, builds the site into dist/ and checks that every wiki page, anchor,
-                  # code block and paragraph has a place on it
+npm run check     # tests the scripts, builds the site into dist/, checks links, old addresses and CNAME, and
+                  # that every wiki page, anchor, code block and paragraph has a place on it
 npm run preview   # serves dist/ at http://localhost:4321
 ```
 
@@ -25,6 +25,12 @@ The build fails on a broken internal link.
 * `src/version.mjs` holds the current version. Write `%AWAITILITY_VERSION%` in a docs page and the build puts the version in.
 * `src/components/Dependency.astro` shows the Maven and Gradle dependency for a module, and `src/components/PollTimeline.astro` draws how Awaitility polls, on the landing page and the Polling page.
 * `src/styles/theme.css` and the `expressiveCode` settings in `astro.config.mjs` give the docs the same colours as the landing page: the crimson of the logo, on warm paper, with code on warm graphite.
+
+## Deploy
+
+`.github/workflows/deploy-site.yml` builds the site, runs `npm run check` and publishes `dist/` to GitHub Pages. For now it only runs when started by hand; its header says how to go live and how to roll back.
+
+The site keeps every address the old Jekyll site served. `/intro`, `/who` and the `.html` forms are small pages in `public/` that point to where the content moved, and the front page keeps the old section ids. `npm run check-links` fails if one goes missing, if a link points to a page that isn't built, or if `CNAME` no longer names www.awaitility.org.
 
 ## The move from the wiki
 
