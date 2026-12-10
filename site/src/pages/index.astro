@@ -141,8 +141,9 @@ messageBroker.publishMessage(updateCustomerStatusMessage);
                     </div>
                     <div class="snippet">
                         <div class="tabs" role="tablist">
-                            <button type="button" role="tab" class="tab" data-tool="maven" aria-selected="true">Maven</button>
-                            <button type="button" role="tab" class="tab" data-tool="gradle" aria-selected="false">Gradle</button>
+                            <button type="button" role="tab" class="tab" data-tool="Maven" aria-selected="true">Maven</button>
+                            <button type="button" role="tab" class="tab" data-tool="Gradle (Kotlin)" aria-selected="false">Gradle (Kotlin)</button>
+                            <button type="button" role="tab" class="tab" data-tool="Gradle (Groovy)" aria-selected="false">Gradle (Groovy)</button>
                         </div>
                         <pre class="code" id="snippet" data-version={version}></pre>
                         <button type="button" class="copy" id="copy">Copy</button>
@@ -219,14 +220,26 @@ messageBroker.publishMessage(updateCustomerStatusMessage);
             const version = snippet.dataset.version!;
             const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
             const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tab")];
-            let tool = "maven";
+            // The build tool is shared with the tabs on the docs pages, which Starlight keeps under this key.
+            const toolKey = "starlight-synced-tabs__build-tool";
+            const storedTool = (() => {
+                try {
+                    return localStorage.getItem(toolKey);
+                } catch {
+                    return null;
+                }
+            })();
+            let tool = tabs.some((tab) => tab.dataset.tool === storedTool) ? storedTool! : "Maven";
+            for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.tool === tool));
             function render() {
                 const picked = chips.find((chip) => chip.getAttribute("aria-checked") === "true");
                 const artifacts = ["awaitility", ...(picked?.dataset.artifacts ?? "").split(" ").filter(Boolean)];
                 snippet.textContent =
-                    tool === "gradle"
+                    tool === "Gradle (Kotlin)"
                         ? artifacts.map((a) => `testImplementation("org.awaitility:${a}:${version}")`).join("\n")
-                        : artifacts
+                        : tool === "Gradle (Groovy)"
+                          ? artifacts.map((a) => `testImplementation 'org.awaitility:${a}:${version}'`).join("\n")
+                          : artifacts
                               .map((a) => `<dependency>\n    <groupId>org.awaitility</groupId>\n    <artifactId>${a}</artifactId>\n    <version>${version}</version>\n    <scope>test</scope>\n</dependency>`)
                               .join("\n");
             }
@@ -239,6 +252,11 @@ messageBroker.publishMessage(updateCustomerStatusMessage);
             for (const tab of tabs) {
                 tab.addEventListener("click", () => {
                     tool = tab.dataset.tool!;
+                    try {
+                        localStorage.setItem(toolKey, tool);
+                    } catch {
+                        // Private browsing can refuse storage. The choice then lasts until the page is left.
+                    }
                     for (const other of tabs) other.setAttribute("aria-selected", String(other === tab));
                     render();
                 });

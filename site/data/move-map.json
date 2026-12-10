@@ -269,6 +269,86 @@
       "reason": "Links to Bintray downloads. The site points to Maven Central instead."
     },
     {
+      "page": "Getting_started",
+      "lines": [
+        4,
+        4
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        15,
+        15
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        27,
+        27
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        37,
+        37
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        43,
+        43
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        53,
+        53
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        58,
+        58
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        64,
+        64
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        74,
+        74
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        81,
+        81
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
       "page": "Home",
       "reason": "The wiki's menu. The site's sidebar replaces it."
     },
