@@ -1,6 +1,6 @@
 ---
 title: "Basics"
-description: "Static imports and the first awaits: lambdas, method references, reusable conditions, fields and atomics."
+description: "Static imports and the first awaits: lambdas, method references, matchers, reusable conditions, fields and atomics."
 ---
 
 ## Static imports
@@ -38,6 +38,27 @@ By default Awaitility will wait for 10 seconds and if the size of the user repos
 await().atMost(5, SECONDS).until(() -> userRepository.size() == 1);
 ```
 
+<a id="example-7---java-8"></a>
+<a id="lambdas"></a>
+
+Instead of a lambda you can pass a method reference:
+
+```java
+await().atMost(5, SECONDS).until(userRepository::isNotEmpty);
+```
+
+To check a value rather than a boolean, pass the value as a method reference and say what it should match, with a Hamcrest matcher:
+
+```java
+await().atMost(5, SECONDS).until(userRepository::size, is(1));
+```
+
+or with a predicate:
+
+```java
+await().atMost(5, SECONDS).until(userRepository::size, size -> size == 1);
+```
+
 If you'd rather check it with an assertion, for example from AssertJ, use `untilAsserted`. Awaitility retries until the assertion passes:
 
 ```java
@@ -45,36 +66,6 @@ await().atMost(5, SECONDS).untilAsserted(() -> assertThat(userRepository.size())
 ```
 
 See [Assertions](/docs/usage/assertions/) for more.
-
-<a id="example-7---java-8"></a>
-
-## Lambdas
-
-You can use lambda expressions in your conditions:
-
-```java
-await().atMost(5, SECONDS).until(() -> userRepository.size() == 1);
-```
-
-Or method references:
-
-```java
-await().atMost(5, SECONDS).until(userRepository::isNotEmpty);
-```
-
-Or a combination of method references and Hamcrest matchers:
-
-```java
-await().atMost(5, SECONDS).until(userRepository::size, is(1));
-```
-
-You can also use a predicate:
-
-```java
-await().atMost(5, SECONDS).until(userRepository::size, size -> size == 1);
-```
-
-For examples refer to the <a href="http://www.jayway.com/2014/04/23/java-8-and-assertj-support-in-awaitility-1-6-0/">Jayway team blog</a>.
 
 <a id="example-2---better-reuse"></a>
 

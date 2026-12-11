@@ -373,6 +373,22 @@
       "reason": "The basics page now starts with the lambda, so the sentence about inlining the method no longer fits. The method version moved to Reusing Conditions."
     },
     {
+      "page": "Usage",
+      "lines": [
+        241,
+        241
+      ],
+      "reason": "The Lambdas section was folded into Simple on the basics page, which already shows the lambda, so its lead-in sentences were rewritten."
+    },
+    {
+      "page": "Usage",
+      "lines": [
+        259,
+        259
+      ],
+      "reason": "The Lambdas section was folded into Simple on the basics page, which already shows the lambda, so its lead-in sentences were rewritten."
+    },
+    {
       "page": "Usage-(Legacy)",
       "lines": [
         10,
