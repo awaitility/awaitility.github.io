@@ -36,7 +36,7 @@ The site keeps every address the old Jekyll site served. `/intro`, `/who` and th
 
 `scripts/convert.mjs` wrote the docs pages from a clone of the wiki at commit `26d65a6`. It cuts each wiki page at its headings, puts each part on the page that `data/move-map.json` names, points wiki links to the new addresses and writes the current version as `%AWAITILITY_VERSION%` in code and link URLs. The text is otherwise copied as it is.
 
-A few things were edited by hand after converting: the Downloads section of Getting started points to Maven Central instead of Bintray, the Polling page shows the poll timelines, and the usage guide points to thread safety. Running `convert` again would undo those, so check `git diff` after it. Before the wiki pages are replaced by stubs, wiki edits are picked up like this:
+A few things were edited by hand after converting: the Downloads section of Getting started points to Maven Central instead of Bintray, the Polling page shows the poll timelines, the usage guide points to thread safety, the basics page starts with lambdas instead of `Callable` methods, and sections were added for features the wiki never covered (logging, default exception handling, `forever()`, `untilFalse`, Java modules and more of the Kotlin DSL). Running `convert` again would undo those, so check `git diff` after it. Before the wiki pages are replaced by stubs, wiki edits are picked up like this:
 
 ```bash
 git clone https://github.com/awaitility/awaitility.wiki.git /tmp/wiki
@@ -46,6 +46,21 @@ npm run check
 ```
 
 After converting, set each converted page's `sha` in `data/move-map.json` to the wiki commit you converted from, so `sync-check` starts from there.
+
+## Replace the wiki pages with stubs
+
+GitHub wikis can't redirect, so once the site is live each wiki page is replaced by a stub. A stub keeps every heading and `<a name>` anchor of the page, plus the aliases in `data/move-map.json`, so old links still land on the right heading, and each heading links to its new address. The sidebar and footer point to the site.
+
+Do this only after the site is live over HTTPS and `RELEASING.md` is on master in the awaitility repository, because the `How_to_release` stub links to it.
+
+```bash
+git clone https://github.com/awaitility/awaitility.wiki.git /tmp/wiki
+npm run sync-check -- /tmp/wiki   # nothing may have changed since the move
+npm run wiki-stubs -- /tmp/wiki
+cd /tmp/wiki && git diff          # check the stubs, then commit and push
+```
+
+Push `Usage.md` first, since most links point to it, then the rest. After that, consider turning off public editing of the wiki in the repository settings, so the stubs stay as they are.
 
 ## What's here
 

@@ -18,9 +18,9 @@ ExecutorSerivce es = ...
 given().pollExecutorService(es).await().atMost(1000, MILLISECONDS).until(..);
 ```
 
-This is useful for example if you need to wait for conditions that poll a [ThreadLocal](https://docs.oracle.com/javase/7/docs/api/java/lang/ThreadLocal.html) variable. 
+This is useful for example if you need to wait for conditions that poll a [ThreadLocal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html) variable. 
 
-In some situations it's important to be able to instruct Awaitility to use the same thread as the test case that starts Awaitility. For this reason Awaitility 3.0.0 introduced the [pollInSameThread](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionFactory.html#pollInSameThread--) method:
+In some situations it's important to be able to instruct Awaitility to use the same thread as the test case that starts Awaitility. For this reason there is a [pollInSameThread](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionFactory.html#pollInSameThread--) method:
 
 ```java
 with().pollInSameThread().await().atMost(1000, MILLISECONDS).until(...);
@@ -28,9 +28,11 @@ with().pollInSameThread().await().atMost(1000, MILLISECONDS).until(...);
 
 This is an advanced feature and you should be careful when combining "pollInSameThread" with conditions that wait forever (or a long time) since Awaitility cannot interrupt the thread when it's using the same thread as the test.
 
+All three can also be set for every await, with `Awaitility.pollInSameThread()`, `Awaitility.pollThread(..)` and `Awaitility.pollExecutorService(..)`. Awaitility never shuts down an executor service that you give it, so do that yourself when your tests are done.
+
 ## Deadlock detection
 
-Awaitility automatically detects deadlocks and associates the cause of the [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
+Awaitility automatically detects deadlocks and associates the cause of the [ConditionTimeoutException](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionTimeoutException.html) with a [DeadlockException]( https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/DeadlockException.html). The `DeadlockException` contains information on what threads are causing the deadlock.
 
 ### Awaiting in a static initializer
 

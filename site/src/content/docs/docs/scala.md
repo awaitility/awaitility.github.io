@@ -41,4 +41,4 @@ Use the following Maven dependency:
 
 ## Example
 
-* [Scala example](http://github.com/awaitility/awaitility/blob/master/awaitility-scala/src/test/scala/org/awaitility/scala/AwaitilitySupportTest.scala)
+* [Scala example](https://github.com/awaitility/awaitility/blob/master/awaitility-scala/src/test/scala/org/awaitility/scala/AwaitilitySupportTest.scala)

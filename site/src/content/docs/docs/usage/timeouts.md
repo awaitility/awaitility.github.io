@@ -3,21 +3,38 @@ title: "Timeouts and durations"
 description: "Set how long to wait, how long at least, and how long a value must hold."
 ---
 
-<a id="example-6---advanced"></a>
+## At most
 
-## Advanced
-
-Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
+Every await has a timeout. If you don't set one, it's 10 seconds (see [Defaults](/docs/usage/defaults/)). Set your own with `atMost`:
 
 ```java
-with().pollInterval(ONE_HUNDRED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
-            customerStatus(), equalTo(REGISTERED));
+await().atMost(5, SECONDS).until(() -> orders.stateOf(orderId) == SHIPPED);
+```
+
+`atMost` also takes a `java.time.Duration`, such as `atMost(Duration.ofSeconds(5))`, and `timeout(..)` does the same thing. If the condition isn't fulfilled in time, Awaitility throws a `ConditionTimeoutException` and the test fails.
+
+<a id="example-6---advanced"></a>
+<a id="advanced"></a>
+
+## Name an await
+
+If a test has several awaits, give each one a name, an alias, so a timeout tells you which one failed. Pass it to `await(..)`:
+
+```java
+await("order shipped").atMost(5, SECONDS).until(() -> orders.stateOf(orderId) == SHIPPED);
 ```
 
 You can also specify an alias like this:
 
 ```java
 await().with().alias("my alias"). ..
+```
+
+Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
+
+```java
+with().pollInterval(ONE_HUNDRED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
+            customerStatus(), equalTo(REGISTERED));
 ```
 
 To use a non-fixed poll interval refer to the [poll interval](/docs/usage/polling/) documentation.
@@ -123,7 +140,7 @@ Since no timeout is set, the default timeout is extended by the `during` period,
 
 ## Awaiting without throwing on timeout
 
-Sometimes a timeout is not a test failure. You may want to log what you saw, retry something, or make a softer assertion. Before 4.4.0 you had to catch `ConditionTimeoutException` yourself. Now you can use `untilOrTimeout` instead of `until`. It waits in exactly the same way, but it returns an [AwaitResult](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/AwaitResult.html) instead of throwing when time runs out. It only changes what happens at the timeout. Exceptions thrown by your condition still end the await like with `until`, unless you ignore them with `ignoreExceptions()`:
+Sometimes a timeout is not a test failure. You may want to log what you saw, retry something, or make a softer assertion. Before 4.4.0 you had to catch `ConditionTimeoutException` yourself. Now you can use `untilOrTimeout` instead of `until`. It waits in exactly the same way, but it returns an [AwaitResult](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/AwaitResult.html) instead of throwing when time runs out. It only changes what happens at the timeout. Exceptions thrown by your condition still end the await like with `until`, unless you ignore them with `ignoreExceptions()`:
 
 ```java
 AwaitResult<Integer> result = await().atMost(Duration.ofSeconds(2))
@@ -165,9 +182,23 @@ A `ConditionEvaluationListener` and an `onTimeout(..)` callback are notified in 
 
 The Kotlin DSL has `untilOrTimeout` and `untilAssertedOrTimeout`, see [Kotlin](/docs/kotlin/).
 
+## Wait without a timeout
+
+`forever()` waits until the condition is fulfilled, however long that takes:
+
+```java
+await().forever().until(() -> job.isDone());
+```
+
+Be careful with it. If the condition is never fulfilled, the test hangs. It works best together with something else that can end the wait, such as a [fail-fast condition](/docs/usage/fail-fast/) or a timeout on the test itself, such as JUnit's `@Timeout`:
+
+```java
+await().forever().failFast("Job failed", () -> job.hasFailed()).until(() -> job.isDone());
+```
+
 ## Durations
 
-Awaitility uses `java.time.Duration` everywhere. The [Durations](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/Durations.html) class contains some predefined values that you can import statically from `org.awaitility.Durations`:
+Awaitility uses `java.time.Duration` everywhere. The [Durations](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/Durations.html) class contains some predefined values that you can import statically from `org.awaitility.Durations`:
 
 `ONE_MILLISECOND`, `ONE_HUNDRED_MILLISECONDS`, `TWO_HUNDRED_MILLISECONDS`, `FIVE_HUNDRED_MILLISECONDS`, `ONE_SECOND`, `TWO_SECONDS`, `FIVE_SECONDS`, `TEN_SECONDS`, `ONE_MINUTE`, `TWO_MINUTES`, `FIVE_MINUTES`, `TEN_MINUTES` and `FOREVER`.
 

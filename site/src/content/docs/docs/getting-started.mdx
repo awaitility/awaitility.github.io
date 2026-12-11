@@ -3,9 +3,14 @@ title: "Getting started"
 description: "Add Awaitility to your build."
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Add the module you need to your build. Pick Maven or Gradle in any of the tabs below and every snippet on the site shows that one.
+
 ## Java DSL
 
-Maven:
+<Tabs syncKey="build-tool">
+<TabItem label="Maven">
 
 ```xml
 <dependency>
@@ -16,11 +21,22 @@ Maven:
 </dependency>
 ```
 
-Gradle:
+</TabItem>
+<TabItem label="Gradle (Kotlin)">
+
+```kotlin
+testImplementation("org.awaitility:awaitility:%AWAITILITY_VERSION%")
+```
+
+</TabItem>
+<TabItem label="Gradle (Groovy)">
 
 ```groovy
 testImplementation 'org.awaitility:awaitility:%AWAITILITY_VERSION%'
 ```
+
+</TabItem>
+</Tabs>
 
 Note that Android developers may wish to replace `testImplementation` with `androidTestImplementation`. 
 Instrumented Android tests need API level 26 or higher, see [Android](/docs/usage/android/).
@@ -29,7 +45,8 @@ Instrumented Android tests need API level 26 or higher, see [Android](/docs/usag
 
 The [Kotlin DSL](/docs/kotlin/) adds some useful extension functions (it's not required to use Awaitility from Kotlin).
 
-Maven:
+<Tabs syncKey="build-tool">
+<TabItem label="Maven">
 
 ```xml
 <dependency>
@@ -40,15 +57,27 @@ Maven:
 </dependency>
 ```
 
-Gradle:
+</TabItem>
+<TabItem label="Gradle (Kotlin)">
+
+```kotlin
+testImplementation("org.awaitility:awaitility-kotlin:%AWAITILITY_VERSION%")
+```
+
+</TabItem>
+<TabItem label="Gradle (Groovy)">
 
 ```groovy
 testImplementation 'org.awaitility:awaitility-kotlin:%AWAITILITY_VERSION%'
 ```
 
+</TabItem>
+</Tabs>
+
 ## Scala DSL
 
-Maven:
+<Tabs syncKey="build-tool">
+<TabItem label="Maven">
 
 ```xml
 <dependency>
@@ -59,21 +88,34 @@ Maven:
 </dependency>
 ```
 
-SBT:
+</TabItem>
+<TabItem label="Gradle (Kotlin)">
 
-```scala
-val awaitility-scala = "org.awaitility" % "awaitility-scala" % "%AWAITILITY_VERSION%"
+```kotlin
+testImplementation("org.awaitility:awaitility-scala:%AWAITILITY_VERSION%")
 ```
 
-Gradle:
+</TabItem>
+<TabItem label="Gradle (Groovy)">
 
 ```groovy
 testImplementation 'org.awaitility:awaitility-scala:%AWAITILITY_VERSION%'
 ```
 
+</TabItem>
+<TabItem label="SBT">
+
+```scala
+val awaitility-scala = "org.awaitility" % "awaitility-scala" % "%AWAITILITY_VERSION%"
+```
+
+</TabItem>
+</Tabs>
+
 ## Groovy DSL
 
-Maven:
+<Tabs syncKey="build-tool">
+<TabItem label="Maven">
 
 ```xml
 <dependency>
@@ -84,7 +126,22 @@ Maven:
 </dependency>
 ```
 
-Grapes:
+</TabItem>
+<TabItem label="Gradle (Kotlin)">
+
+```kotlin
+testImplementation("org.awaitility:awaitility-groovy:%AWAITILITY_VERSION%")
+```
+
+</TabItem>
+<TabItem label="Gradle (Groovy)">
+
+```groovy
+testImplementation 'org.awaitility:awaitility-groovy:%AWAITILITY_VERSION%'
+```
+
+</TabItem>
+<TabItem label="Grapes">
 
 ```groovy
 @Grapes(
@@ -92,15 +149,24 @@ Grapes:
 ) 
 ```
 
-Gradle:
-
-```groovy
-testImplementation 'org.awaitility:awaitility-groovy:%AWAITILITY_VERSION%'
-```
+</TabItem>
+</Tabs>
 
 ## Clojure
 
 There's a community-maintained Clojure wrapper, [awaitility-clj](https://github.com/jordanrobinson/awaitility-clj) (on [Clojars](https://clojars.org/uk.co.jordanrobinson/awaitility-clj)). It's a separate project, so see its README for how to use it.
+
+## Java modules
+
+Since 4.4.0 the jars have fixed module names, so you can use them on the module path: `org.awaitility`, `org.awaitility.kotlin`, `org.awaitility.scala` and `org.awaitility.groovy`. If your tests are a named module, require the one you use:
+
+```java
+module com.example.tests {
+    requires org.awaitility;
+}
+```
+
+Before 4.4.0 the names came from the jar file names (`awaitility`, `awaitility.kotlin` and so on), so change your `requires` when you upgrade.
 
 ## Non-Maven / Gradle users
 

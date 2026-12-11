@@ -7,7 +7,7 @@ description: "Ignore exceptions while waiting, wait for one to be thrown, and ca
 
 ## Ignoring Exceptions
 
-It's sometimes useful to ignore certain types of exceptions during condition evaluation. For example if you're waiting for something that throws exceptions as an intermediate state before the final state is reached. As an example take Spring's [SocketUtils](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/SocketUtils.html) class that allows you to find an TCP port in a given range. It will throw an exception if no port is available in the given range. So let's say we know that some ports in a given range are not available but we want to wait for them to be so. This is an example where we may choose to ignore any exception thrown by `SocketUtils`. For example:
+It's sometimes useful to ignore certain types of exceptions during condition evaluation. For example if you're waiting for something that throws exceptions as an intermediate state before the final state is reached. As an example take Spring's [SocketUtils](https://docs.spring.io/spring-framework/docs/5.3.x/javadoc-api/org/springframework/util/SocketUtils.html) class that allows you to find an TCP port in a given range. It will throw an exception if no port is available in the given range. So let's say we know that some ports in a given range are not available but we want to wait for them to be so. This is an example where we may choose to ignore any exception thrown by `SocketUtils`. For example:
 
 ```java
 given().ignoreExceptions().await().until(() -> SocketUtils.findAvailableTcpPort(x,y));
@@ -25,7 +25,7 @@ or using a Hamcrest matcher:
 given().ignoreExceptionsMatching(instanceOf(RuntimeException.class)).await().until(() -> SocketUtils.findAvailableTcpPort(x,y));
 ```
 
-or a predicate (Java 8):
+or a predicate:
 
 ```java
 given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find an available")).await().until(something());
@@ -33,69 +33,34 @@ given().ignoreExceptionsMatching(e -> e.getMessage().startsWith("Could not find 
 
 You can also ignore instances of `Throwable`.
 
-<a id="example-10---checked-exceptions-in-runnable-lambda-expressions"></a>
+### Exact type or subclasses
 
-## Checked exceptions in Runnable lambda expressions
-
-A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So if you have a method like this:
+`ignoreException(..)` only ignores the exact type you give it, not its subclasses. So `ignoreException(RuntimeException.class)` still lets an `IllegalStateException` fail the test. To ignore a type and all of its subclasses, use `ignoreExceptionsInstanceOf(..)`:
 
 ```java
-public void waitUntilCompleted() throws Exception { ... }
+await().ignoreExceptionsInstanceOf(RuntimeException.class).until(() -> SocketUtils.findAvailableTcpPort(x,y));
 ```
 
-that may throw an exception, you are forced you catch the exception if `untilAsserted` took a `Runnable` as its parameter value:
+### Ignore exceptions in every await
+
+If most of your awaits should ignore the same exceptions, you can set it once, for example in a `@BeforeAll` method:
 
 ```java
-await().untilAsserted(() -> {
-   try {
-      waitUntilCompleted();
-   } catch(Exception e) {
-     // Handle exception
-   }
-});
+Awaitility.ignoreExceptionsByDefault();                                         // all exceptions
+Awaitility.ignoreExceptionByDefault(IllegalStateException.class);               // only this exact type
+Awaitility.ignoreExceptionsByDefaultMatching(e -> e instanceof IOException);    // a predicate
+Awaitility.ignoreExceptionsByDefaultMatching(instanceOf(IOException.class));    // or a Hamcrest matcher
 ```
 
-Luckily Awaitility gets around this by introducing a [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ThrowingRunnable.html) interface that you pass to `untilAsserted` instead of a `Runnable`. So the code you need to write simply looks like this:
+Each call replaces the default set by the one before, so only the last one counts.
+
+An await that says which exceptions to ignore uses its own setting instead of the default. It doesn't add to it. If the default ignores `IllegalStateException` and an await calls `ignoreException(IllegalArgumentException.class)`, an `IllegalStateException` fails that await. To make one await fail on any exception while the default ignores them, use `ignoreNoExceptions()`:
 
 ```java
-await().untilAsserted(() -> waitUntilCompleted());
+await().ignoreNoExceptions().until(() -> SocketUtils.findAvailableTcpPort(x,y));
 ```
 
-<a id="example-12---ignoring-uncaught-exceptions"></a>
-
-## Ignoring uncaught exceptions
-
-If you're migrating code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. So if you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with this behavior and don't want Awaitility to catch these exceptions you can disable this functionality by using `dontCatchUncaughtExceptions`:
-
-```java
-@Test
-public void dontCatchUncaughtExample() {
-    ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-    executor.setMaxPoolSize(1);
-    executor.afterPropertiesSet();
-
-    executor.execute(new ErrorTestTask());
-    ListenableFuture<?> future = executor.submitListenable(new ErrorTestTask());
-
-    Awaitility.await()
-              .dontCatchUncaughtExceptions()
-              .atMost(1, TimeUnit.SECONDS)
-              .pollInterval(10, TimeUnit.MILLISECONDS)
-              .until(future::isDone);
-}
-
-private static class ErrorTestTask implements Runnable {
-    @Override
-    public void run() {
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        throw new RuntimeException(Thread.currentThread().getName() + " -> Error");
-    }
-}
-```
+`Awaitility.reset()` goes back to ignoring nothing.
 
 ## Wait until an exception is thrown
 
@@ -146,13 +111,77 @@ NoSuchElementException e = await().untilThrown(() -> queue.remove(), NoSuchEleme
 
 The Kotlin DSL has `untilThrown<T>` and `untilThrownExactly<T>`, see [Kotlin](/docs/kotlin/).
 
-## Exception handling
+<a id="example-10---checked-exceptions-in-runnable-lambda-expressions"></a>
+
+## Checked exceptions in Runnable lambda expressions
+
+A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So if you have a method like this:
+
+```java
+public void waitUntilCompleted() throws Exception { ... }
+```
+
+that may throw an exception, you are forced you catch the exception if `untilAsserted` took a `Runnable` as its parameter value:
+
+```java
+await().untilAsserted(() -> {
+   try {
+      waitUntilCompleted();
+   } catch(Exception e) {
+     // Handle exception
+   }
+});
+```
+
+Luckily Awaitility gets around this by introducing a [ThrowingRunnable](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ThrowingRunnable.html) interface that you pass to `untilAsserted` instead of a `Runnable`. So the code you need to write simply looks like this:
+
+```java
+await().untilAsserted(() -> waitUntilCompleted());
+```
+
+<a id="example-12---ignoring-uncaught-exceptions"></a>
+<a id="ignoring-uncaught-exceptions"></a>
+<a id="exception-handling"></a>
+
+## Uncaught exceptions from other threads
 
 By default Awaitility catches uncaught throwables in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
 
 You can choose to ignore certain exceptions or throwables, see [here](/docs/usage/exceptions/#example-9---ignoring-exceptions).
 
-If you don't need to catch exceptions in all threads you can use [dontCatchUncaughtExceptions](/docs/usage/exceptions/#example-12---ignoring-uncaught-exceptions).
+If you're migrating code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. So if you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with this behavior and don't want Awaitility to catch these exceptions you can disable this functionality by using `dontCatchUncaughtExceptions`:
+
+```java
+@Test
+public void dontCatchUncaughtExample() {
+    ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+    executor.setMaxPoolSize(1);
+    executor.afterPropertiesSet();
+
+    executor.execute(new ErrorTestTask());
+    ListenableFuture<?> future = executor.submitListenable(new ErrorTestTask());
+
+    Awaitility.await()
+              .dontCatchUncaughtExceptions()
+              .atMost(1, TimeUnit.SECONDS)
+              .pollInterval(10, TimeUnit.MILLISECONDS)
+              .until(future::isDone);
+}
+
+private static class ErrorTestTask implements Runnable {
+    @Override
+    public void run() {
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        throw new RuntimeException(Thread.currentThread().getName() + " -> Error");
+    }
+}
+```
+
+To stop catching uncaught exceptions in every await, call `Awaitility.doNotCatchUncaughtExceptionsByDefault()`. After that you can turn it back on for a single await with `catchUncaughtExceptions()`, or for all of them with `Awaitility.catchUncaughtExceptionsByDefault()`. Read [how uncaught exceptions are caught](#how-uncaught-exceptions-are-caught-and-parallel-tests) before you do that in tests that run in parallel.
 
 ### How uncaught exceptions are caught, and parallel tests
 

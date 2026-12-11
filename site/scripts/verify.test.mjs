@@ -117,6 +117,14 @@ test("a wiki code block missing from the site's pages is reported, with the vers
     assert.deepEqual(checkCode(inventory, map, sources), ["the code block at Usage.md:9 isn't on any page of the site"]);
 });
 
+test("a wiki code block listed in codeExceptions isn't reported", async () => {
+    const { checkCode } = await import("./verify.mjs");
+    const { codeBlockHash } = await import("./inventory.mjs");
+    const inventory = { version: "7.0.0", pages: { Usage: { codeBlocks: [{ line: 9, hash: codeBlockHash("wrong();") }] } } };
+    const map = { pages: { Usage: { address: "/docs/usage/" } }, codeExceptions: [{ page: "Usage", lines: [9, 9], reason: "fixed" }] };
+    assert.deepEqual(checkCode(inventory, map, []), []);
+});
+
 const linkInventory = () => ({
     pages: {
         Usage: { anchors: [{ id: "durations" }, { id: "fields" }], links: [{ line: 3, page: null, anchor: "fields" }] },

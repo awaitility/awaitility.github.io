@@ -24,9 +24,11 @@ As of 4.2.0, you can also use assertions for fail-fast conditions:
 ```java
 await().timeout(Duration.ofSeconds(5))
        .failFast("Order should never be considered paid when it's voided", 
-                 () -> assertThat(orders.findById(1234).state).isEqualTo(PAID))
+                 () -> assertThat(orders.findById(1234).state).isNotEqualTo(PAID))
        .until(() -> orders.findById(1234).state == VOIDED);
 ```
+
+Note that this works the other way round from a boolean fail-fast condition. The assertion describes what must stay true, and Awaitility fails fast as soon as the assertion fails. So the example asserts that the state is *not* `PAID`.
 
 This will include both the message ("Order should never be considered paid when it's voided") and the `AssertionError` provided by assertj (or your assertion library of choice) for better error details.
 
@@ -34,7 +36,7 @@ It's also possible to configure a fail-fast reason globally for all tests:
 
 ```java
 Awaitility.setDefaultFailFastCondition(something::thatReturnsTrueOrFalse);
-Awaitility.setDefaultFailFastCondition(() -> assertThat(something).isEqualTo("error"));
+Awaitility.setDefaultFailFastCondition(() -> assertThat(something).isNotEqualTo("error"));
 ```
 
 ## Fail-fast reason with current state

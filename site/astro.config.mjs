@@ -13,7 +13,7 @@ const sidebar = [
         label: "Writing awaits",
         items: [
             "docs/usage",
-            ...["basics", "assertions", "timeouts", "exceptions", "threads", "polling", "defaults", "listeners", "fail-fast", "android"].map(usage),
+            ...["basics", "assertions", "timeouts", "exceptions", "threads", "polling", "defaults", "listeners", "fail-fast", "android", "pitfalls"].map(usage),
         ],
     },
     { label: "Languages", items: ["docs/kotlin", "docs/groovy", "docs/scala"] },

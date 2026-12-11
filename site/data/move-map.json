@@ -269,6 +269,86 @@
       "reason": "Links to Bintray downloads. The site points to Maven Central instead."
     },
     {
+      "page": "Getting_started",
+      "lines": [
+        4,
+        4
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        15,
+        15
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        27,
+        27
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        37,
+        37
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        43,
+        43
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        53,
+        53
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        58,
+        58
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        64,
+        64
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        74,
+        74
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
+      "page": "Getting_started",
+      "lines": [
+        81,
+        81
+      ],
+      "reason": "A \"Maven:\", \"Gradle:\", \"SBT:\" or \"Grapes:\" label. These became tab labels, so you pick the build tool once."
+    },
+    {
       "page": "Home",
       "reason": "The wiki's menu. The site's sidebar replaces it."
     },
@@ -285,12 +365,78 @@
       "reason": "Table of contents. Each page has its own."
     },
     {
+      "page": "Usage",
+      "lines": [
+        81,
+        81
+      ],
+      "reason": "The basics page now starts with the lambda, so the sentence about inlining the method no longer fits. The method version moved to Reusing Conditions."
+    },
+    {
+      "page": "Usage",
+      "lines": [
+        241,
+        241
+      ],
+      "reason": "The Lambdas section was folded into Simple on the basics page, which already shows the lambda, so its lead-in sentences were rewritten."
+    },
+    {
+      "page": "Usage",
+      "lines": [
+        259,
+        259
+      ],
+      "reason": "The Lambdas section was folded into Simple on the basics page, which already shows the lambda, so its lead-in sentences were rewritten."
+    },
+    {
+      "page": "Usage",
+      "lines": [
+        269,
+        269
+      ],
+      "reason": "The Assertions page was rewritten. It no longer recommends Fest Assert, which has not been maintained for years, and it links to the current AssertJ site."
+    },
+    {
       "page": "Usage-(Legacy)",
       "lines": [
         10,
         38
       ],
       "reason": "Table of contents. The page has its own."
+    },
+    {
+      "page": "Groovy",
+      "lines": [
+        7,
+        7
+      ],
+      "reason": "Named version 3.1.0 and linked to a 3.0.0 search page. The site links to Getting started, which always shows the current version."
+    },
+    {
+      "page": "Kotlin",
+      "lines": [
+        52,
+        52
+      ],
+      "reason": "Dropped the note about version 3.1.2, which is older than anything these docs describe."
+    }
+  ],
+  "codeExceptions": [
+    {
+      "page": "Usage",
+      "lines": [
+        860,
+        860
+      ],
+      "reason": "The fail-fast assertion example asserted isEqualTo(PAID), which fails fast at once for any other state. A fail-fast assertion fails fast when the assertion fails, so the site asserts isNotEqualTo(PAID)."
+    },
+    {
+      "page": "Usage",
+      "lines": [
+        872,
+        872
+      ],
+      "reason": "Same as above for the setDefaultFailFastCondition example. The site asserts isNotEqualTo(\"error\")."
     }
   ]
 }

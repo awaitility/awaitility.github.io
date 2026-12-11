@@ -72,7 +72,7 @@ const polls = Array.from({ length: 9 }, (_, i) => (i + 1) * 250);
                 <div class="wrap hero-grid">
                     <div class="hero-text">
                         <p class="eyebrow">await · poll · until</p>
-                        <h1>Stop sleeping in your tests. <span class="await">Await</span> instead.</h1>
+                        <h1>Stop sleeping, start <span class="await">Awaiting!</span></h1>
                         <p class="lede">
                             Testing asynchronous systems is hard. Awaitility is a small Java DSL that lets you say what should become true and how long that may
                             take. It polls until it is, and fails the test with a clear message when it isn't.
@@ -88,10 +88,10 @@ const polls = Array.from({ length: 9 }, (_, i) => (i + 1) * 250);
                         <pre class="code"><span class="c">// Publish an asynchronous message to a broker</span>
 messageBroker.publishMessage(updateCustomerStatusMessage);
 
-<span class="c">// Wait until the asynchronous operation completes</span>
+<span class="c">// Wait until the customer is active</span>
 <span class="k">await</span>().<span class="k">atMost</span>(<span class="n">5</span>, SECONDS)
        .<span class="k">pollInterval</span>(<span class="n">250</span>, MILLISECONDS)
-       .<span class="k">until</span>(customerStatusIsUpdated());</pre>
+       .<span class="k">until</span>(() -&gt; customers.statusOf(id), <span class="k">is</span>(ACTIVE));</pre>
                         <div class="panel-mid"><span>9 polls · condition met</span><span class="status">✓ 2.25 s</span></div>
                         <div class="timeline">
                             <PollTimeline label="Awaitility polls every 250 ms and the condition holds after 2.25 seconds, inside the 5 second timeout" polls={polls} holdsAt={8} timeout={5000} />
@@ -141,8 +141,9 @@ messageBroker.publishMessage(updateCustomerStatusMessage);
                     </div>
                     <div class="snippet">
                         <div class="tabs" role="tablist">
-                            <button type="button" role="tab" class="tab" data-tool="maven" aria-selected="true">Maven</button>
-                            <button type="button" role="tab" class="tab" data-tool="gradle" aria-selected="false">Gradle</button>
+                            <button type="button" role="tab" class="tab" data-tool="Maven" aria-selected="true">Maven</button>
+                            <button type="button" role="tab" class="tab" data-tool="Gradle (Kotlin)" aria-selected="false">Gradle (Kotlin)</button>
+                            <button type="button" role="tab" class="tab" data-tool="Gradle (Groovy)" aria-selected="false">Gradle (Groovy)</button>
                         </div>
                         <pre class="code" id="snippet" data-version={version}></pre>
                         <button type="button" class="copy" id="copy">Copy</button>
@@ -219,14 +220,26 @@ messageBroker.publishMessage(updateCustomerStatusMessage);
             const version = snippet.dataset.version!;
             const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
             const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tab")];
-            let tool = "maven";
+            // The build tool is shared with the tabs on the docs pages, which Starlight keeps under this key.
+            const toolKey = "starlight-synced-tabs__build-tool";
+            const storedTool = (() => {
+                try {
+                    return localStorage.getItem(toolKey);
+                } catch {
+                    return null;
+                }
+            })();
+            let tool = tabs.some((tab) => tab.dataset.tool === storedTool) ? storedTool! : "Maven";
+            for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.tool === tool));
             function render() {
                 const picked = chips.find((chip) => chip.getAttribute("aria-checked") === "true");
                 const artifacts = ["awaitility", ...(picked?.dataset.artifacts ?? "").split(" ").filter(Boolean)];
                 snippet.textContent =
-                    tool === "gradle"
+                    tool === "Gradle (Kotlin)"
                         ? artifacts.map((a) => `testImplementation("org.awaitility:${a}:${version}")`).join("\n")
-                        : artifacts
+                        : tool === "Gradle (Groovy)"
+                          ? artifacts.map((a) => `testImplementation 'org.awaitility:${a}:${version}'`).join("\n")
+                          : artifacts
                               .map((a) => `<dependency>\n    <groupId>org.awaitility</groupId>\n    <artifactId>${a}</artifactId>\n    <version>${version}</version>\n    <scope>test</scope>\n</dependency>`)
                               .join("\n");
             }
@@ -239,6 +252,11 @@ messageBroker.publishMessage(updateCustomerStatusMessage);
             for (const tab of tabs) {
                 tab.addEventListener("click", () => {
                     tool = tab.dataset.tool!;
+                    try {
+                        localStorage.setItem(toolKey, tool);
+                    } catch {
+                        // Private browsing can refuse storage. The choice then lasts until the page is left.
+                    }
                     for (const other of tabs) other.setAttribute("aria-selected", String(other === tab));
                     render();
                 });
