@@ -3,7 +3,7 @@ title: "Defaults"
 description: "Set the defaults for every await."
 ---
 
-If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. By default the poll interval and poll delay are 100 milliseconds. You can also specify the default values yourself using:
+If you don't specify any timeout Awaitility will wait for 10 seconds and then throw a [ConditionTimeoutException](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionTimeoutException.html) if the condition has not been fulfilled. By default the poll interval and poll delay are 100 milliseconds. You can also specify the default values yourself using:
 
 ```java
   Awaitility.setDefaultTimeout(..)

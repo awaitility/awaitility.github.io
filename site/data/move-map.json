@@ -403,6 +403,22 @@
         38
       ],
       "reason": "Table of contents. The page has its own."
+    },
+    {
+      "page": "Groovy",
+      "lines": [
+        7,
+        7
+      ],
+      "reason": "Named version 3.1.0 and linked to a 3.0.0 search page. The site links to Getting started, which always shows the current version."
+    },
+    {
+      "page": "Kotlin",
+      "lines": [
+        52,
+        52
+      ],
+      "reason": "Dropped the note about version 3.1.2, which is older than anything these docs describe."
     }
   ],
   "codeExceptions": [

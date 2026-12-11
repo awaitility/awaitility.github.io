@@ -5,7 +5,7 @@ description: "Follow each evaluation of a condition and run code when an await t
 
 ## Condition Evaluation Listener
 
-Awaitility 1.6.1 introduced the concept of <a href="http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a>. This can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
+A <a href="https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionEvaluationListener.html">Condition Evaluation Listener</a> can be used to get information each time a condition has been evaluated by Awaitility. You can for example use this to get the intermediate values of a condition before it is fulfilled. It can also be used for logging purposes. For example:
 
 ```java
 with().
@@ -24,7 +24,7 @@ will print the following to the console:
     org.awaitility.AwaitilityJava8Test$CountDown reached its end value of (<0> or a value less than <0>) (elapsed time 610ms, remaining time 1390ms)
 ```
 
-There's a built-in `ConditionEvaluationListener` for logging called <a href="http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
+There's a built-in `ConditionEvaluationListener` for logging called <a href="https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ConditionEvaluationLogger.html">ConditionEvaluationLogger</a> that you can use like this:
 
 ```java
 with().conditionEvaluationListener(new ConditionEvaluationLogger()).await(). ...

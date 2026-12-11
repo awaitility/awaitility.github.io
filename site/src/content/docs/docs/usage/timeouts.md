@@ -140,7 +140,7 @@ Since no timeout is set, the default timeout is extended by the `during` period,
 
 ## Awaiting without throwing on timeout
 
-Sometimes a timeout is not a test failure. You may want to log what you saw, retry something, or make a softer assertion. Before 4.4.0 you had to catch `ConditionTimeoutException` yourself. Now you can use `untilOrTimeout` instead of `until`. It waits in exactly the same way, but it returns an [AwaitResult](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/AwaitResult.html) instead of throwing when time runs out. It only changes what happens at the timeout. Exceptions thrown by your condition still end the await like with `until`, unless you ignore them with `ignoreExceptions()`:
+Sometimes a timeout is not a test failure. You may want to log what you saw, retry something, or make a softer assertion. Before 4.4.0 you had to catch `ConditionTimeoutException` yourself. Now you can use `untilOrTimeout` instead of `until`. It waits in exactly the same way, but it returns an [AwaitResult](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/AwaitResult.html) instead of throwing when time runs out. It only changes what happens at the timeout. Exceptions thrown by your condition still end the await like with `until`, unless you ignore them with `ignoreExceptions()`:
 
 ```java
 AwaitResult<Integer> result = await().atMost(Duration.ofSeconds(2))
@@ -198,7 +198,7 @@ await().forever().failFast("Job failed", () -> job.hasFailed()).until(() -> job.
 
 ## Durations
 
-Awaitility uses `java.time.Duration` everywhere. The [Durations](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/Durations.html) class contains some predefined values that you can import statically from `org.awaitility.Durations`:
+Awaitility uses `java.time.Duration` everywhere. The [Durations](https://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/Durations.html) class contains some predefined values that you can import statically from `org.awaitility.Durations`:
 
 `ONE_MILLISECOND`, `ONE_HUNDRED_MILLISECONDS`, `TWO_HUNDRED_MILLISECONDS`, `FIVE_HUNDRED_MILLISECONDS`, `ONE_SECOND`, `TWO_SECONDS`, `FIVE_SECONDS`, `TEN_SECONDS`, `ONE_MINUTE`, `TWO_MINUTES`, `FIVE_MINUTES`, `TEN_MINUTES` and `FOREVER`.
 

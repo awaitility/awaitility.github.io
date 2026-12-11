@@ -54,7 +54,7 @@ val data = await untilNotNull { myDataRepository.findById("id") }
 
 ## Other Examples
 
-As of version 3.1.2 you can also do for example:
+You can chain the settings, for example:
 
 ```kotlin
 await withPollInterval ONE_HUNDRED_MILLISECONDS ignoreException IllegalArgumentException::class untilAsserted  {
