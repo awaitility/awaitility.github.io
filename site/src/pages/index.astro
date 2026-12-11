@@ -88,10 +88,10 @@ const polls = Array.from({ length: 9 }, (_, i) => (i + 1) * 250);
                         <pre class="code"><span class="c">// Publish an asynchronous message to a broker</span>
 messageBroker.publishMessage(updateCustomerStatusMessage);
 
-<span class="c">// Wait until the asynchronous operation completes</span>
+<span class="c">// Wait until the customer is active</span>
 <span class="k">await</span>().<span class="k">atMost</span>(<span class="n">5</span>, SECONDS)
        .<span class="k">pollInterval</span>(<span class="n">250</span>, MILLISECONDS)
-       .<span class="k">until</span>(customerStatusIsUpdated());</pre>
+       .<span class="k">until</span>(() -&gt; customers.statusOf(id), <span class="k">is</span>(ACTIVE));</pre>
                         <div class="panel-mid"><span>9 polls · condition met</span><span class="status">✓ 2.25 s</span></div>
                         <div class="timeline">
                             <PollTimeline label="Awaitility polls every 250 ms and the condition holds after 2.25 seconds, inside the 5 second timeout" polls={polls} holdsAt={8} timeout={5000} />
