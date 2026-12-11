@@ -389,12 +389,38 @@
       "reason": "The Lambdas section was folded into Simple on the basics page, which already shows the lambda, so its lead-in sentences were rewritten."
     },
     {
+      "page": "Usage",
+      "lines": [
+        269,
+        269
+      ],
+      "reason": "The Assertions page was rewritten. It no longer recommends Fest Assert, which has not been maintained for years, and it links to the current AssertJ site."
+    },
+    {
       "page": "Usage-(Legacy)",
       "lines": [
         10,
         38
       ],
       "reason": "Table of contents. The page has its own."
+    }
+  ],
+  "codeExceptions": [
+    {
+      "page": "Usage",
+      "lines": [
+        860,
+        860
+      ],
+      "reason": "The fail-fast assertion example asserted isEqualTo(PAID), which fails fast at once for any other state. A fail-fast assertion fails fast when the assertion fails, so the site asserts isNotEqualTo(PAID)."
+    },
+    {
+      "page": "Usage",
+      "lines": [
+        872,
+        872
+      ],
+      "reason": "Same as above for the setDefaultFailFastCondition example. The site asserts isNotEqualTo(\"error\")."
     }
   ]
 }

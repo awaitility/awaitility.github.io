@@ -62,72 +62,6 @@ await().ignoreNoExceptions().until(() -> SocketUtils.findAvailableTcpPort(x,y));
 
 `Awaitility.reset()` goes back to ignoring nothing.
 
-<a id="example-10---checked-exceptions-in-runnable-lambda-expressions"></a>
-
-## Checked exceptions in Runnable lambda expressions
-
-A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So if you have a method like this:
-
-```java
-public void waitUntilCompleted() throws Exception { ... }
-```
-
-that may throw an exception, you are forced you catch the exception if `untilAsserted` took a `Runnable` as its parameter value:
-
-```java
-await().untilAsserted(() -> {
-   try {
-      waitUntilCompleted();
-   } catch(Exception e) {
-     // Handle exception
-   }
-});
-```
-
-Luckily Awaitility gets around this by introducing a [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ThrowingRunnable.html) interface that you pass to `untilAsserted` instead of a `Runnable`. So the code you need to write simply looks like this:
-
-```java
-await().untilAsserted(() -> waitUntilCompleted());
-```
-
-<a id="example-12---ignoring-uncaught-exceptions"></a>
-
-## Ignoring uncaught exceptions
-
-If you're migrating code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. So if you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with this behavior and don't want Awaitility to catch these exceptions you can disable this functionality by using `dontCatchUncaughtExceptions`:
-
-```java
-@Test
-public void dontCatchUncaughtExample() {
-    ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-    executor.setMaxPoolSize(1);
-    executor.afterPropertiesSet();
-
-    executor.execute(new ErrorTestTask());
-    ListenableFuture<?> future = executor.submitListenable(new ErrorTestTask());
-
-    Awaitility.await()
-              .dontCatchUncaughtExceptions()
-              .atMost(1, TimeUnit.SECONDS)
-              .pollInterval(10, TimeUnit.MILLISECONDS)
-              .until(future::isDone);
-}
-
-private static class ErrorTestTask implements Runnable {
-    @Override
-    public void run() {
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        throw new RuntimeException(Thread.currentThread().getName() + " -> Error");
-    }
-}
-```
-
-To stop catching uncaught exceptions in every await, call `Awaitility.doNotCatchUncaughtExceptionsByDefault()`. After that you can turn it back on for a single await with `catchUncaughtExceptions()`, or for all of them with `Awaitility.catchUncaughtExceptionsByDefault()`. Read [how uncaught exceptions are caught](#how-uncaught-exceptions-are-caught-and-parallel-tests) before you do that in tests that run in parallel.
-
 ## Wait until an exception is thrown
 
 Sometimes the thing you wait for is a failure. A server that you shut down should start refusing connections. A cache entry should expire and make a lookup throw. Use `untilThrown` for this (since 4.4.0):
@@ -177,13 +111,77 @@ NoSuchElementException e = await().untilThrown(() -> queue.remove(), NoSuchEleme
 
 The Kotlin DSL has `untilThrown<T>` and `untilThrownExactly<T>`, see [Kotlin](/docs/kotlin/).
 
-## Exception handling
+<a id="example-10---checked-exceptions-in-runnable-lambda-expressions"></a>
+
+## Checked exceptions in Runnable lambda expressions
+
+A `Runnable` interface in Java doesn't allow you to throw checked exceptions. So if you have a method like this:
+
+```java
+public void waitUntilCompleted() throws Exception { ... }
+```
+
+that may throw an exception, you are forced you catch the exception if `untilAsserted` took a `Runnable` as its parameter value:
+
+```java
+await().untilAsserted(() -> {
+   try {
+      waitUntilCompleted();
+   } catch(Exception e) {
+     // Handle exception
+   }
+});
+```
+
+Luckily Awaitility gets around this by introducing a [ThrowingRunnable](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/core/ThrowingRunnable.html) interface that you pass to `untilAsserted` instead of a `Runnable`. So the code you need to write simply looks like this:
+
+```java
+await().untilAsserted(() -> waitUntilCompleted());
+```
+
+<a id="example-12---ignoring-uncaught-exceptions"></a>
+<a id="ignoring-uncaught-exceptions"></a>
+<a id="exception-handling"></a>
+
+## Uncaught exceptions from other threads
 
 By default Awaitility catches uncaught throwables in all threads and propagates them to the awaiting thread. This means that your test-case will indicate failure even if it's not the test-thread that threw the uncaught exception.
 
 You can choose to ignore certain exceptions or throwables, see [here](/docs/usage/exceptions/#example-9---ignoring-exceptions).
 
-If you don't need to catch exceptions in all threads you can use [dontCatchUncaughtExceptions](/docs/usage/exceptions/#example-12---ignoring-uncaught-exceptions).
+If you're migrating code from using `Thread.sleep(..)` to Awaitility beware that in some cases the Awaitility test cases might fail due to exceptions being thrown from other threads. This is because the Awaitility catches all uncaught exceptions by default. So if you previously used `Thread.sleep(..)` then chances are that you didn't catch exceptions from other threads. If you're happy with this behavior and don't want Awaitility to catch these exceptions you can disable this functionality by using `dontCatchUncaughtExceptions`:
+
+```java
+@Test
+public void dontCatchUncaughtExample() {
+    ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+    executor.setMaxPoolSize(1);
+    executor.afterPropertiesSet();
+
+    executor.execute(new ErrorTestTask());
+    ListenableFuture<?> future = executor.submitListenable(new ErrorTestTask());
+
+    Awaitility.await()
+              .dontCatchUncaughtExceptions()
+              .atMost(1, TimeUnit.SECONDS)
+              .pollInterval(10, TimeUnit.MILLISECONDS)
+              .until(future::isDone);
+}
+
+private static class ErrorTestTask implements Runnable {
+    @Override
+    public void run() {
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        throw new RuntimeException(Thread.currentThread().getName() + " -> Error");
+    }
+}
+```
+
+To stop catching uncaught exceptions in every await, call `Awaitility.doNotCatchUncaughtExceptionsByDefault()`. After that you can turn it back on for a single await with `catchUncaughtExceptions()`, or for all of them with `Awaitility.catchUncaughtExceptionsByDefault()`. Read [how uncaught exceptions are caught](#how-uncaught-exceptions-are-caught-and-parallel-tests) before you do that in tests that run in parallel.
 
 ### How uncaught exceptions are caught, and parallel tests
 

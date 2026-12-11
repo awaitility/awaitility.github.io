@@ -3,21 +3,38 @@ title: "Timeouts and durations"
 description: "Set how long to wait, how long at least, and how long a value must hold."
 ---
 
-<a id="example-6---advanced"></a>
+## At most
 
-## Advanced
-
-Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
+Every await has a timeout. If you don't set one, it's 10 seconds (see [Defaults](/docs/usage/defaults/)). Set your own with `atMost`:
 
 ```java
-with().pollInterval(ONE_HUNDRED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
-            customerStatus(), equalTo(REGISTERED));
+await().atMost(5, SECONDS).until(() -> orders.stateOf(orderId) == SHIPPED);
+```
+
+`atMost` also takes a `java.time.Duration`, such as `atMost(Duration.ofSeconds(5))`, and `timeout(..)` does the same thing. If the condition isn't fulfilled in time, Awaitility throws a `ConditionTimeoutException` and the test fails.
+
+<a id="example-6---advanced"></a>
+<a id="advanced"></a>
+
+## Name an await
+
+If a test has several awaits, give each one a name, an alias, so a timeout tells you which one failed. Pass it to `await(..)`:
+
+```java
+await("order shipped").atMost(5, SECONDS).until(() -> orders.stateOf(orderId) == SHIPPED);
 ```
 
 You can also specify an alias like this:
 
 ```java
 await().with().alias("my alias"). ..
+```
+
+Use a poll interval of 100 milliseconds with an initial delay of 20 milliseconds until customer status is equal to "REGISTERED". This example also uses a named await by specifying an alias ("customer registration"). This makes it easy to find out which await statement that failed if you have multiple awaits in the same test.
+
+```java
+with().pollInterval(ONE_HUNDRED_MILLISECONDS).and().with().pollDelay(20, MILLISECONDS).await("customer registration").until(
+            customerStatus(), equalTo(REGISTERED));
 ```
 
 To use a non-fixed poll interval refer to the [poll interval](/docs/usage/polling/) documentation.

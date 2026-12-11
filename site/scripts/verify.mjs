@@ -135,12 +135,15 @@ export function checkCode(inventory, moveMap, sources) {
             onSite.add(codeBlockHash(node.value.replaceAll(VERSION_TOKEN, inventory.version)));
         });
     }
+    // codeExceptions lists wiki code that was fixed on the site, such as an example that did the opposite of what its text says.
+    const excepted = (page, line) =>
+        (moveMap.codeExceptions ?? []).some((exception) => exception.page === page && line >= exception.lines[0] && line <= exception.lines[1]);
     const problems = [];
     for (const [page, { codeBlocks }] of Object.entries(inventory.pages)) {
         const entry = moveMap.pages[page];
         if (!entry || entry.skip || entry.redirectOnly || !entry.address?.startsWith("/")) continue;
         for (const { line, hash } of codeBlocks) {
-            if (!onSite.has(hash)) problems.push(`the code block at ${page}.md:${line} isn't on any page of the site`);
+            if (!onSite.has(hash) && !excepted(page, line)) problems.push(`the code block at ${page}.md:${line} isn't on any page of the site`);
         }
     }
     return problems;
