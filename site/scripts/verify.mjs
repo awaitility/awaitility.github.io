@@ -114,7 +114,8 @@ export function checkSite(siteDir, moveMap) {
     };
     for (const [page, entry] of Object.entries(moveMap.pages)) {
         if (entry.skip) continue;
-        for (const [id, address] of [["", entry.address], ...Object.entries(entry.anchors ?? {})]) {
+        const aliases = Object.entries(moveMap.aliases?.[page] ?? {});
+        for (const [id, address] of [["", entry.address], ...Object.entries(entry.anchors ?? {}), ...aliases]) {
             if (typeof address !== "string" || !address.startsWith("/")) continue;
             const [path, anchor] = address.split("#");
             const html = read(path);
@@ -137,7 +138,7 @@ export function checkCode(inventory, moveMap, sources) {
     const problems = [];
     for (const [page, { codeBlocks }] of Object.entries(inventory.pages)) {
         const entry = moveMap.pages[page];
-        if (!entry || entry.skip || !entry.address?.startsWith("/")) continue;
+        if (!entry || entry.skip || entry.redirectOnly || !entry.address?.startsWith("/")) continue;
         for (const { line, hash } of codeBlocks) {
             if (!onSite.has(hash)) problems.push(`the code block at ${page}.md:${line} isn't on any page of the site`);
         }
@@ -178,7 +179,7 @@ export function checkText(inventory, moveMap, sources) {
     const problems = [];
     for (const [page, { textBlocks }] of Object.entries(inventory.pages)) {
         const entry = moveMap.pages[page];
-        if (!entry || entry.skip || !entry.address?.startsWith("/")) continue;
+        if (!entry || entry.skip || entry.redirectOnly || !entry.address?.startsWith("/")) continue;
         for (const { line, hash, text } of textBlocks ?? []) {
             if (!onSite.has(hash) && !excepted(page, line)) problems.push(`the text at ${page}.md:${line} isn't on any page of the site: ${text}`);
         }

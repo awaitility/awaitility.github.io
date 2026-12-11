@@ -5,8 +5,103 @@ description: "How often Awaitility checks the condition: fixed, Fibonacci, expon
 
 import PollTimeline from "../../../../components/PollTimeline.astro";
 
-This page will hold the docs that move here from the [wiki](https://github.com/awaitility/awaitility/wiki).
+Note that since Awaitility uses polling to verify that a condition matches it's not recommended to use it for precise performance testing. In these cases it's better to use an AOP framework such as AspectJ's compile-time weaving.
 
-<PollTimeline label="Fixed poll interval: a poll every 100 ms until the condition holds at 1.3 s" polls={[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300]} holdsAt={12} timeout={5000} caption="Fixed: the same interval between every poll." />
-<PollTimeline label="Fibonacci poll interval: the gaps grow as 1, 1, 2, 3, 5, 8 times 100 ms" polls={[100, 200, 400, 700, 1200, 2000, 3300]} holdsAt={6} timeout={5000} caption="Fibonacci: the gaps grow as 1, 1, 2, 3, 5, 8…" />
-<PollTimeline label="Exponential backoff: the gap doubles after each poll" polls={[100, 300, 700, 1500, 3100]} holdsAt={4} timeout={5000} caption="Exponential backoff: the gap doubles after each poll." />
+Also note that [Duration.ZERO](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html#ZERO) is used as start value for all non-fixed poll intervals. For fixed poll intervals the poll delay is equal to the duration of the `FixedPollInterval` for backward compatibility reasons.
+
+Have a look at [this blog](http://code.haleby.se/2015/11/27/non-fixed-poll-intervals-in-awaitility/) for additional details.
+
+Each timeline below shows when an await checks its condition with a different poll interval: a cross where it doesn't hold yet, and a dot where it does. The times are only an illustration.
+
+<PollTimeline label="Fixed poll interval: the same gap between every poll" polls={[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300]} holdsAt={12} timeout={5000} caption="Fixed: the same gap between every poll." />
+<PollTimeline label="Fibonacci poll interval: the gaps grow like the Fibonacci sequence" polls={[100, 200, 400, 700, 1200, 2000, 3300]} holdsAt={6} timeout={5000} caption="Fibonacci: the gaps grow like the Fibonacci sequence." />
+<PollTimeline label="Exponential backoff poll interval: the gap doubles after each poll" polls={[100, 300, 700, 1500, 3100]} holdsAt={4} timeout={5000} caption="Exponential backoff: the gap doubles after each poll." />
+
+## Fixed Poll Interval
+
+This is the default poll interval mechanism of Awaitilty. When using the DSL in the normal way such as:
+
+```java
+with().pollDelay(100, MILLISECONDS).and().pollInterval(200, MILLISECONDS).await().until(<condition>);
+```
+
+Awaitility will use a [FixedPollInterval](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/pollinterval/FixedPollInterval.html). This means that Awaitility will check if the specified condition is fulfilled for the first time after a "poll delay" (the initial delay before the polling begins, 100ms in the example above). Unless explicitly specified, Awaitility will use the same poll delay as poll interval (note that this is only true of fixed poll intervals like in the example above). This means that it checks the condition periodically first after the given poll delay, and subsequently with the given poll interval; that is conditions are checked after pollDelay then pollDelay+pollInterval, then pollDelay + (2 * pollInterval), and so on. If you change the poll interval the poll delay will also change to match the specified poll interval _unless_ you've specified a poll delay explicitly.
+
+## Fibonacci Poll Interval
+
+The [FibonacciPollInterval](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/pollinterval/FibonacciPollInterval.html) generates a non-linear poll interval based on the fibonacci sequence. Usage example:
+
+```java
+with().pollInterval(fibonacci()).await().until(..);
+```
+
+where `fibonacci` is statically imported from `org.awaitility.pollinterval.FibonacciPollInterval`. This will generate a poll interval of `1, 1, 2, 3, 5, 8, 13, ..` milliseconds. You can configure the time unit to use, for example seconds instead of milliseconds:
+
+```java
+with().pollInterval(fibonacci(TimeUnit.SECONDS)).await().until(..);
+```
+
+Or a bit more english-like:
+
+```java
+with().pollInterval(fibonacci().with().timeUnit(SECONDS).and().offset(5)).await().until(..);
+```
+
+Offset means that the fibonacci sequence is started from this offset (by default the offset is 0). The offset can also be negative (-1) to start with 0 (`fib(0)` = 0).
+
+## Exponential Backoff Poll Interval
+
+The [ExponentialBackoffPollInterval](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/pollinterval/ExponentialBackoffPollInterval.html) (since 4.4.0) starts at a given duration and doubles the poll interval after each poll until it reaches a maximum. Usage example:
+
+```java
+await().pollInterval(exponential(Duration.ofMillis(500), Duration.ofSeconds(5))).until(..);
+```
+
+where `exponential` is statically imported from `org.awaitility.pollinterval.ExponentialBackoffPollInterval`. This will generate poll intervals of 500ms, 1s, 2s, 4s, 5s, 5s, and so on. The interval never grows beyond the maximum.
+
+Both durations must be positive and finite, and the maximum must be at least as large as the start duration. Otherwise an `IllegalArgumentException` is thrown. If the start and the maximum are equal, the interval stays constant.
+
+As with other poll intervals, an explicitly configured poll delay happens first and does not change the start duration. Without an explicit poll delay, the poll delay is the same as the poll interval, so the first check happens after the start duration.
+
+If you want doubling with no upper bound, use the [iterative poll interval](/docs/usage/polling/#iterative-poll-interval) instead:
+
+```java
+await().pollInterval(iterative(d -> d.multipliedBy(2), Duration.ofMillis(500))).until(..);
+```
+
+Note that the iterative interval applies the function to the start duration, so the first interval there is 1s, not 500ms.
+
+## Iterative Poll Interval
+
+ A poll interval that is generated by a function and a start duration. The function is free to do anything with the duration.
+For example:
+
+```java
+await().with().pollInterval(iterative(duration -> duration.multipliedBy(2), FIVE_HUNDRED_MILLISECONDS)).until(..);
+```
+
+or a bit more english-like:
+
+```java
+await().with().pollInterval(iterative(duration -> duration.multipliedBy(2)).with().startDuration(FIVE_HUNDRED_MILLISECONDS)).until(..);
+```
+
+The function is applied to the start duration as well, so this generates a poll interval sequence that looks like this (ms): `1000, 2000, 4000, 8000, 16000, ...`
+
+Note that if you specify a poll delay this delay will take place <i>before</i> the first poll interval is generated by this poll interval. See [javadoc](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/pollinterval/IterativePollInterval.html) for more info. 
+
+## Custom Poll Interval
+
+It's possible to roll your own poll interval by implementing the [PollInterval](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/pollinterval/PollInterval.html) interface. This is a functional interface so in Java 8 you can just do like this:
+
+```java
+await().with().pollInterval((__, previous) -> previous.multipliedBy(2).plusMillis(1)).until(..);
+```
+
+In this example we create a `PollInterval` that is implemented as a (bi-) function that takes the previous poll interval duration and multiplies it by 2 and adds 1 millisecond. `__` just signals that we don't care about the poll count that is also provided by the [PollInterval](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/pollinterval/PollInterval.html) interface. Poll count is required when creating poll intervals that are not (only) interested in the previous duration but rather generates its duration based on the number of times it has been called. For example the [FibonacciPollInterval](http://static.javadoc.io/org.awaitility/awaitility/%AWAITILITY_VERSION%/org/awaitility/pollinterval/FibonacciPollInterval.html) uses only the poll count:
+
+```java
+await().with().pollInterval((pollCount, __) -> Duration.ofMillis(fib(pollCount))).until(..);
+```
+
+I most cases it shouldn't be necessary to implement a poll interval from scratch. Supply a function to the [IterativePollInterval](/docs/usage/polling/#iterative-poll-interval) instead.
