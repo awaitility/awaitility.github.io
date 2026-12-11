@@ -1,0 +1,116 @@
+---
+// Awaitility's idea in one picture: the condition is checked at each poll until it holds, inside the timeout. Each
+// tick is a poll. Crossed ticks are "not yet", the filled one is the poll where the condition held. The ticks appear one
+// after the other, unless the reader prefers reduced motion. The landing page shows a fixed interval, and the Polling
+// page shows how each poll interval spreads its polls.
+interface Props {
+    // Poll times in milliseconds, from the start of the await.
+    polls: number[];
+    // The poll where the condition holds, counted from 0. Leave it out for an await that times out.
+    holdsAt?: number;
+    timeout: number;
+    label: string;
+    caption?: string;
+}
+
+const { polls, holdsAt, timeout, label, caption } = Astro.props;
+const width = 600;
+const left = 16;
+const right = width - 64;
+const x = (ms: number) => left + ((right - left) * ms) / timeout;
+const shown = holdsAt === undefined ? polls.filter((ms) => ms <= timeout) : polls.slice(0, holdsAt + 1);
+const seconds = (ms: number) => `${ms / 1000} s`;
+---
+
+<figure class="poll-timeline" aria-label={label}>
+    <svg viewBox={`0 0 ${width} 84`} role="img" aria-label={label}>
+        <line class="axis" x1={left} y1="40" x2={right} y2="40"></line>
+        <line class="timeout" x1={right} y1="18" x2={right} y2="62"></line>
+        <text class="timeout-label" x={right + 6} y="44">{seconds(timeout)}</text>
+        <text class="start-label" x={left} y="76">0</text>
+        {
+            shown.map((ms, i) => {
+                const held = i === holdsAt;
+                return (
+                    <g class={held ? "poll held" : "poll"} style={`--i: ${i}`}>
+                        {held ? (
+                            <circle cx={x(ms)} cy="40" r="9" />
+                        ) : (
+                            <path d={`M ${x(ms) - 4} 36 l 8 8 m 0 -8 l -8 8`} />
+                        )}
+                    </g>
+                );
+            })
+        }
+        {holdsAt !== undefined && <text class="held-label" x={x(polls[holdsAt])} y="16" text-anchor="middle" style={`--held-delay: ${holdsAt}`}>{seconds(polls[holdsAt])}</text>}
+    </svg>
+    {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+    .poll-timeline {
+        margin: 0;
+        --tick: var(--poll-tick, #9a8f86);
+        --held: var(--poll-held, #f26b5b);
+        --axis: var(--poll-axis, #3f3835);
+    }
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+    .axis {
+        stroke: var(--axis);
+        stroke-width: 2;
+    }
+    .timeout {
+        stroke: var(--tick);
+        stroke-width: 2;
+        stroke-dasharray: 4 4;
+    }
+    text {
+        font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+        font-size: 12px;
+        fill: var(--tick);
+    }
+    .held-label {
+        fill: var(--held);
+        font-weight: 700;
+    }
+    .poll path {
+        stroke: var(--tick);
+        stroke-width: 2;
+        stroke-linecap: round;
+        fill: none;
+    }
+    .poll.held circle {
+        fill: var(--held);
+    }
+    figcaption {
+        margin-top: 6px;
+        font-size: 14px;
+        color: var(--tick);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .poll,
+        .held-label {
+            opacity: 0;
+            animation: poll-in 0.2s ease-out forwards;
+            animation-delay: calc(var(--i, 0) * 180ms + 300ms);
+        }
+        .held-label {
+            animation-delay: calc(var(--held-delay, 13) * 180ms + 300ms);
+        }
+    }
+    @keyframes poll-in {
+        from {
+            opacity: 0;
+            transform: translateY(4px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+</style>

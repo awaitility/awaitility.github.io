@@ -30,7 +30,9 @@ import { visit } from "unist-util-visit";
 import { toString } from "mdast-util-to-string";
 import { codeBlockHash, normalizeText, textHash } from "./inventory.mjs";
 
-export const VERSION_TOKEN = "%AWAITILITY_VERSION%";
+import { VERSION_TOKEN } from "../src/plugins/remark-version.mjs";
+
+export { VERSION_TOKEN };
 
 const parser = unified().use(remarkParse).use(remarkGfm);
 

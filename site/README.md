@@ -1,15 +1,29 @@
 # The new awaitility.org
 
-This folder will hold the new www.awaitility.org, an Astro Starlight site, and the docs that move here from the [GitHub wiki](https://github.com/awaitility/awaitility/wiki). It isn't live. The live site is still the Jekyll site in the repository root, and `_config.yml` keeps this folder out of it.
+This folder will hold the new www.awaitility.org, an [Astro Starlight](https://starlight.astro.build) site, and the docs that move here from the [GitHub wiki](https://github.com/awaitility/awaitility/wiki). It isn't live. The live site is still the Jekyll site in the repository root, and `_config.yml` keeps this folder out of it.
 
-For now it holds the checks that make sure nothing is lost in the move. You need Node 22 or later.
+## Run it locally
+
+You need Node 22.23.4 or later.
 
 ```bash
 cd site
 npm install
-npm test
-npm run verify
+npm run dev       # http://localhost:4321, reloads as you edit
+npm run check     # tests the scripts, builds the site into dist/ and runs the move checks
+npm run preview   # serves dist/ at http://localhost:4321
 ```
+
+The build fails on a broken internal link.
+
+## Where things are
+
+* `src/pages/index.astro` is the landing page. Its sections keep the ids of the old one-page site (`#intro`, `#news`, `#release-notes`, `#docs`, `#documentation`, `#who`), so old links still land on the right section.
+* `src/content/docs/` holds the docs and release notes, one Markdown or MDX file per page. The sidebar is in `astro.config.mjs`.
+* `src/content/news/` holds one file per news item. `/news/` lists them all and the landing page shows the latest three.
+* `src/version.mjs` holds the current version. Write `%AWAITILITY_VERSION%` in a docs page and the build puts the version in.
+* `src/components/Dependency.astro` shows the Maven and Gradle dependency for a module, and `src/components/PollTimeline.astro` draws how Awaitility polls, on the landing page and the Polling page.
+* `src/styles/theme.css` and the `expressiveCode` settings in `astro.config.mjs` give the docs the same colours as the landing page: the crimson of the logo, on warm paper, with code on warm graphite.
 
 ## What's here
 
